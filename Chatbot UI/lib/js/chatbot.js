@@ -106,8 +106,18 @@ let ChatBot = {
         },
 
         initialize: () => {
-            let sendButton = ChatBot.chat.sendButton;
-            sendButton.off("click").on("click", () => {
+            let input = ChatBot.chat;
+
+            input.textBox.keypress((e) => { 
+                var key = e.which;
+                let enterKey = 13;
+                if (key === enterKey) {
+                    input.sendButton.click();
+                    return false;  
+                }
+            });
+
+            input.sendButton.on("click", () => {
                 ChatBot.chat.functions.sendMessage();
             });
         }

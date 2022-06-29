@@ -88,6 +88,18 @@
                 "We are open 7am-4pm Monday-Friday!"
             ],
             "context_set": ""
+        },
+        {
+            "tag": "purpose",
+            "patterns": [
+                "What's my purpose?",
+                "What is my purpose?",
+                "purpose"
+            ],
+            "responses": [
+                "Pass the butter."
+            ],
+            "context_set": ""
         }
     ]
 }
