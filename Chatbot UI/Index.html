@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="../ABOT/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+<link href="../ABOT/lib/fontawesome/css/all.min.css" rel="stylesheet" type="text/css" />
+<link href="../ABOT/lib/css/chatbot.css" rel="stylesheet" type="text/css" />
+<title>ABoT</title>
+</head>
+<body>
+<iframe src="https://www.adamson.edu.ph/2018/"></iframe>
+
+<button class="btn btn-primary open-button" id="openChatButton">
+    <i class="fa-solid fa-message"></i>
+</button>
+
+<button type="button" class="btn btn-danger close-button hidden" id="closeChatButton">
+    <i class="fa-solid fa-circle-xmark"></i>
+</button>
+
+<div class="chat-popup" id="chatForm">
+    <div class="form-container card">
+        <div class="card-header">
+            <div class="card-title">
+                <h1>Chat</h1>
+            </div>
+        </div>
+        <div class="row card-body" id="chatMessages">
+            <div class="col-md-12 chat-message-pill">
+                <span class="badge chat-message text-bg-secondary">Bot message</span>
+            </div>
+            <div class="col-md-12 chat-message-pill">
+                <span class="badge chat-message user-message text-bg-primary">User message test long message can this be wrapped longer chat message</span>
+            </div>
+        </div>
+        <div class="row card-footer">
+            <div class="col-md-9">
+                <textarea id="chatTextBox" placeholder="Type message.." name="msg" required></textarea>
+            </div>
+            <div class="col-md-3 center">
+                <button id="sendChat" class="btn btn-primary">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="../ABOT/lib/bootstrap/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="../ABOT/lib/jquery/jquery-3.6.0.min.js"></script>
+<script type="text/javascript" src="../ABOT/lib/js/chatbot.js"></script>
+
+</body>
+</html>
