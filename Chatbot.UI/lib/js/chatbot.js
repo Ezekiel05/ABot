@@ -1,6 +1,6 @@
 let ChatBot = {
     urls: {
-        chatBot: "http://localhost:5000/endpoint"
+        chatBot: "http://localhost:81/endpoint"
     },
 
     buttons: {

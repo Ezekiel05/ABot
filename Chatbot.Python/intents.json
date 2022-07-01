@@ -100,6 +100,19 @@
                 "Pass the butter."
             ],
             "context_set": ""
+        },
+        {
+            "tag": "high",
+            "patterns": [
+                "how high are you?",
+                "how high are you",
+                "how high are u"
+            ],
+            "responses": [
+                "Hi how are you",
+                "Hi how are u"
+            ],
+            "context_set": ""
         }
     ]
 }
