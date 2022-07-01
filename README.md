@@ -11,7 +11,6 @@ Install python packages
    - pip install -t chatbotPackages tflearn
    - pip install -t chatbotPackages tensorflow
    - pip install -t chatbotPackages flask
-   - pip install -t chatbotPackages flask
    - pip install -t chatbotPackages flask-cors
    - pip install windows-curses
    - pip install scipy
