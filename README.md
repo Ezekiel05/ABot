@@ -3,7 +3,7 @@ Chatbot
 
 Install python packages
 
-- Open Command Prompt in Chatbot.UI/Python folder
+- Open Command Prompt in Chatbot.Python folder
 - Execute the following commands:
    - pip install -t chatbotPackages nltk
    - pip install -t chatbotPackages numpy
