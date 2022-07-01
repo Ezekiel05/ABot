@@ -1,0 +1,12 @@
+../../bin/wfastcgi-disable.exe,sha256=1QMPboJ8flE-oGSyWmNLcVugdZ6Wcq7SRdxzMzuLKgw,106323
+../../bin/wfastcgi-enable.exe,sha256=Dpa0WPsasDRkqmUx6JaLgL2ykIQ2mJYuGY9U2Ox0MWQ,106321
+../../bin/wfastcgi.exe,sha256=DMzlideLNXlSd_KlRYkjMVwRMl7wEuEUsheCXCQwO5Y,106317
+__pycache__/wfastcgi.cpython-39.pyc,,
+wfastcgi-3.0.0.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4
+wfastcgi-3.0.0.dist-info/METADATA,sha256=ToLl-olohaxbFnY4ruSN4VFiFNp-uS9wTlWZLj8t7Y0,8481
+wfastcgi-3.0.0.dist-info/RECORD,,
+wfastcgi-3.0.0.dist-info/REQUESTED,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0
+wfastcgi-3.0.0.dist-info/WHEEL,sha256=z9j0xAa_JmUKMpmz72K0ZGALSM_n-wQVmGbleXx2VHg,110
+wfastcgi-3.0.0.dist-info/entry_points.txt,sha256=K1bW-nZ_HaE5tnqo5gvhcuPcEgP7yegrNnY1Issu_4Q,113
+wfastcgi-3.0.0.dist-info/top_level.txt,sha256=1gxQEcsYytUDpUFYzpwdDh-9COVHplbP374xp0cVW2o,9
+wfastcgi.py,sha256=E-_SmIIP2DyPv6RHCtizHT3XH6OrFdsxjSbK4y-O2cM,33435

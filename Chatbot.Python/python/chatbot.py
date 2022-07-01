@@ -127,7 +127,11 @@ app = Flask(__name__)
 
 CORS(app)
 
-@app.route('/chatbot', methods=['GET'])
+@app.route('/')
+def index():
+    return 'Hello IIS from Flask framework.'
+    
+@app.route('/endpoint', methods=['GET'])
 def chatbot():
     inp = request.args["message"]
 
@@ -142,4 +146,4 @@ def chatbot():
     return random.choice(responses)
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port='8000', debug=True)
+    app.run()
