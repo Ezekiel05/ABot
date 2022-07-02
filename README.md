@@ -1,17 +1,16 @@
-# ABoT
+# ABot
 Chatbot
 
 Install python packages
 
-- Open Command Prompt in Chatbot UI folder
+- Open Command Prompt in Chatbot.Python folder
 - Execute the following commands:
-   - pip install -t python nltk
-   - pip install -t python numpy
-   - pip install -t python mkl
-   - pip install -t python tflearn
-   - pip install -t python tensorflow
-   - pip install -t python flask
-   - pip install -t python flask
-   - pip install -t python flask-cors
+   - pip install -t chatbotPackages nltk
+   - pip install -t chatbotPackages numpy
+   - pip install -t chatbotPackages mkl
+   - pip install -t chatbotPackages tflearn
+   - pip install -t chatbotPackages tensorflow
+   - pip install -t chatbotPackages flask
+   - pip install -t chatbotPackages flask-cors
    - pip install windows-curses
    - pip install scipy
