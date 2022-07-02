@@ -7,11 +7,11 @@ app = Flask(__name__)
 
 CORS(app)
 
-@app.route("/")
+@app.route("/chatbot/")
 def home():
     return "Hello, This is the Flask App in IIS Server."
     
-@app.route('/endpoint', methods=['GET'])
+@app.route('/chatbot/endpoint', methods=['GET'])
 def endpoint():
     inp = request.args["message"]
 

@@ -2,7 +2,7 @@ let ChatBot = {
     cacheData: {},
 
     urls: {
-        chatBot: "http://localhost:81/endpoint"
+        chatBot: "/chatbot/endpoint"
     },
 
     buttons: {
