@@ -1,4 +1,4 @@
-# ABoT
+# ABot
 Chatbot
 
 Install python packages
