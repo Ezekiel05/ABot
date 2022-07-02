@@ -14,6 +14,7 @@ Setup:
    - pip install flask-cors
    - pip install windows-curses
    - pip install scipy
+   - pip install wfastcgi
 
 - Enable IIS
 
