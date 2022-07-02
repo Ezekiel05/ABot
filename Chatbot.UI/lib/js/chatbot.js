@@ -139,7 +139,7 @@ let ChatBot = {
 
             let cardTitleText = $("<h3>Chat</h3>");
             let cardTitle  = $("<div>")
-                .addClass("card-title")
+                .addClass("card-title text-bg-primary")
                 .append(cardTitleText);
             let cardHeader = $("<div>")
                 .addClass("card-header bg-primary")
