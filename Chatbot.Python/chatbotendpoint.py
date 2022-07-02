@@ -1,7 +1,7 @@
 from flask import Flask
 from flask import request
 from flask_cors import CORS
-from chatbotPackages.chatbot import messageChatBot
+from chatbotCodes.training import messageChatBot
 
 app = Flask(__name__)
 
