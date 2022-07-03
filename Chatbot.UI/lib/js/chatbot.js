@@ -1,5 +1,53 @@
 let ChatBot = {
-    cacheData: {},
+    cache: {
+        id: "abot-chat-history",
+        chatExpiration: 24, //hours, as default
+        functions: {
+            save: () => {
+                let expirationDate = new Date();
+                let hours = ChatBot.cache.chatExpiration;
+                expirationDate.setHours(expirationDate.getHours() + hours);
+
+                let objectToSave = {
+                    dateOfExpiration: expirationDate,
+                    history: [],
+                    isChatbotOpen: ChatBot.chat.isOpen
+                };
+
+                let history = ChatBot.chat.history;
+                objectToSave.history = history;
+
+                let objectString = JSON.stringify(objectToSave);
+                localStorage[ChatBot.cache.id] = objectString;
+            },
+
+            reset: () => {
+                localStorage.removeItem(ChatBot.cache.id);
+            },
+
+            load: () => {
+                let storedObject = localStorage[ChatBot.cache.id];
+                if (!storedObject) {
+                    return;
+                }
+
+                let parsedObject = JSON.parse(storedObject);
+
+                let dateNow = new Date();
+                let expirationDate = new Date(parsedObject.dateOfExpiration);
+
+                if (dateNow > expirationDate) {
+                    ChatBot.cache.functions.reset();
+                    return;
+                }
+
+                if (parsedObject != null) {
+                    ChatBot.chat.history = parsedObject.history;
+                    ChatBot.chat.isOpen = parsedObject.isChatbotOpen;
+                }
+            }
+        }
+    },
 
     urls: {
         chatBot: "/chatbot/endpoint"
@@ -32,12 +80,15 @@ let ChatBot = {
                 chat.form.css("display", "block");
                 openChat.addClass("hidden");
                 closeChat.removeClass("hidden");
+                chat.isOpen = true;
             });
 
             closeChat.off("click").on("click", () => {
                 chat.form.css("display", "none");
                 openChat.removeClass("hidden");
                 closeChat.addClass("hidden");
+                chat.isOpen = false;
+                ChatBot.cache.functions.save();
             });
         }
     },
@@ -53,7 +104,26 @@ let ChatBot = {
             .addClass("row card-body"),
         sendButton: $("<button>").addClass("btn btn-primary"),
 
+        history: [],
+        isOpen: false,
+
         functions: {
+            saveMessageToHistory: (buildMessageParams) => {
+                let history = ChatBot.chat.history;
+                history.push(buildMessageParams);
+                ChatBot.cache.functions.save();
+            },
+
+            loadHistory: () => {
+                ChatBot.cache.functions.load();
+                let history = ChatBot.chat.history;
+                if (history.length > 0) {
+                    history.forEach((buildMessageParams) => {
+                        ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
+                    });
+                }
+            },
+
             messageChatBot: (message) => {
                 $.ajax({
                     type: "GET",
@@ -108,6 +178,7 @@ let ChatBot = {
                         error: null
                     };
                     
+                    ChatBot.chat.functions.saveMessageToHistory(buildMessageParams);
                     ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
                     ChatBot.chat.functions.messageChatBot(messageToSend);
                     textBox.val("");
@@ -121,6 +192,7 @@ let ChatBot = {
                     error: error
                 };
 
+                ChatBot.chat.functions.saveMessageToHistory(buildMessageParams);
                 ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
             }
         },
@@ -205,6 +277,16 @@ let ChatBot = {
     initialize: () => {
         ChatBot.buttons.initialize();
         ChatBot.chat.initialize();
+        ChatBot.chat.functions.loadHistory();
+        if (ChatBot.chat.isOpen) {
+            ChatBot.chat.form.css("display", "block");
+            ChatBot.buttons.openChat.addClass("hidden");
+            ChatBot.buttons.closeChat.removeClass("hidden");
+        }
+
+        let chatMessages = ChatBot.chat.messages;
+        let chatMessagesElement = document.getElementById(chatMessages.attr("id"));
+        chatMessagesElement.scrollTop = chatMessagesElement.scrollHeight;
     }
 };
 

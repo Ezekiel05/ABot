@@ -113,6 +113,19 @@
                 "Hi how are u"
             ],
             "context_set": ""
+        },
+        {
+            "tag": "emergency",
+            "patterns": [
+                "I have an emergency",
+                "emergency",
+                "suicide",
+                "suicidal"
+            ],
+            "responses": [
+                "/emergency"
+            ],
+            "context_set": ""
         }
     ]
 }
