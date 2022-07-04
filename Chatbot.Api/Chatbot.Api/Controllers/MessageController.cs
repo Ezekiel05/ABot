@@ -22,7 +22,16 @@ namespace Chatbot.Api.Controllers
         public async Task<IActionResult> Get()
         {
             IList<Message> messages = await _messageService.GetAll();
+
             return Ok(messages);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Post([FromBody] Message message)
+        {
+            bool isSaved = await _messageService.Save(message);
+
+            return Ok(isSaved);
         }
     }
 }

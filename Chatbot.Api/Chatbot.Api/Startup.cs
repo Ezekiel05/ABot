@@ -29,7 +29,16 @@ namespace Chatbot.Api
         public void ConfigureServices(IServiceCollection services)
         {
             Configuration.InitializeMigrationHelper();
-
+            services.AddCors(options =>
+            {
+                options.AddDefaultPolicy(
+                    policy =>
+                    {
+                        policy.WithOrigins("http://localhost")
+                              .AllowAnyHeader()
+                              .AllowAnyMethod();
+                    });
+            });
             services.RegisterContext();
             services.RegisterServices();
             services.AddControllers();
@@ -46,6 +55,8 @@ namespace Chatbot.Api
             app.UseHttpsRedirection();
 
             app.UseRouting();
+
+            app.UseCors();
 
             app.UseAuthorization();
 

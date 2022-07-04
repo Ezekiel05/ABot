@@ -1,12 +1,23 @@
 let ChatBot = {
     cache: {
         id: "abot-chat-history",
-        chatExpiration: 24, //hours, as default
+        chatExpiration: 1, //within the day, as default
         functions: {
-            save: () => {
+            save: (updateExpiration = false) => {
                 let expirationDate = new Date();
                 let hours = ChatBot.cache.chatExpiration;
-                expirationDate.setHours(expirationDate.getHours() + hours);
+
+                if (updateExpiration) {
+                    expirationDate.setDate(expirationDate.getDate() + hours);
+                } else {
+                    let storedObject = localStorage[ChatBot.cache.id];
+                    if (!storedObject) {
+                        return; 
+                    }
+
+                    let parsedObject = JSON.parse(storedObject);
+                    expirationDate = parsedObject.dateOfExpiration;
+                }
 
                 let objectToSave = {
                     dateOfExpiration: expirationDate,
@@ -50,7 +61,8 @@ let ChatBot = {
     },
 
     urls: {
-        chatBot: "/chatbot/endpoint"
+        chatBot: "/chatbot/endpoint",
+        messageApi: "http://localhost:5649/message"//"/chatbotmessage/message"
     },
 
     buttons: {
@@ -81,6 +93,8 @@ let ChatBot = {
                 openChat.addClass("hidden");
                 closeChat.removeClass("hidden");
                 chat.isOpen = true;
+                ChatBot.cache.functions.save();
+                ChatBot.chat.functions.goToLatestMessages();
             });
 
             closeChat.off("click").on("click", () => {
@@ -124,6 +138,12 @@ let ChatBot = {
                 }
             },
 
+            goToLatestMessages: () => {
+                let chatMessages = ChatBot.chat.messages;
+                let chatMessagesElement = document.getElementById(chatMessages.attr("id"));
+                chatMessagesElement.scrollTop = chatMessagesElement.scrollHeight;
+            },
+
             messageChatBot: (message) => {
                 $.ajax({
                     type: "GET",
@@ -139,6 +159,28 @@ let ChatBot = {
                             thrownError :
                             "Failed to communicate with chatbot. Please report to the dev. Thank you.";
                         ChatBot.chat.functions.botResponse(errMessage, true);
+                    }
+                });
+            },
+
+            saveMessageToApi: (buildMessageParams) => {
+                $.ajax({
+                    type: "POST",
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json' 
+                    },
+                    url: ChatBot.urls.messageApi,
+                    data: JSON.stringify({
+                        StudentId: "testId",
+                        ChatMessage: buildMessageParams.message,
+                        IsBot: buildMessageParams.isBot
+                    }),
+                    success: (response) => {
+                        
+                    },
+                    error: (xhr, ajaxOptions, thrownError) => {
+                        
                     }
                 });
             },
@@ -180,6 +222,7 @@ let ChatBot = {
                     
                     ChatBot.chat.functions.saveMessageToHistory(buildMessageParams);
                     ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
+                    ChatBot.chat.functions.saveMessageToApi(buildMessageParams);
                     ChatBot.chat.functions.messageChatBot(messageToSend);
                     textBox.val("");
                 }
@@ -194,6 +237,8 @@ let ChatBot = {
 
                 ChatBot.chat.functions.saveMessageToHistory(buildMessageParams);
                 ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
+                ChatBot.chat.functions.saveMessageToApi(buildMessageParams);
+                ChatBot.cache.functions.save(true);
             }
         },
 
@@ -209,12 +254,42 @@ let ChatBot = {
             let sendButtonIcon = $("<i>").addClass("fa-solid fa-paper-plane");
             sendButton.append(sendButtonIcon);
 
-            let cardTitleText = $("<h3>Chat</h3>");
-            let cardTitle  = $("<div>")
-                .addClass("card-title text-bg-primary")
+            let cardLogo = $("<i>").addClass("fa-solid fa-paper-plane");
+            let cardLogoDiv = $("<div>")
+                .addClass("chatbot-header-logo")
+                .append(cardLogo);
+
+            let cardTitleText = $("<h3>ABot</h3>");
+            let cardTitleTextDiv = $("<div>")
+                .addClass("chatbot-header-title")
                 .append(cardTitleText);
+
+            let cardActionMinimize = $("<button>")
+                .addClass("btn btn-light action text-bg-light")
+                .append(
+                    $("<i>").addClass("fa fa-window-minimize")
+                );
+            let cardActionClose = $("<button>")
+                .addClass("btn btn-light action text-bg-light")
+                .append(
+                    $("<i>").addClass("fa fa-times")
+                );
+            let cardActionsDiv = $("<div>")
+                .addClass("chatbot-header-action")
+                .append(cardActionMinimize)
+                .append(cardActionClose);
+
+            let cardTitleDiv = $("<div>")
+                .addClass("row")
+                .append(cardLogoDiv)
+                .append(cardTitleTextDiv)
+                .append(cardActionsDiv);
+
+            let cardTitle  = $("<div>")
+                .addClass("card-title")
+                .append(cardTitleDiv);
             let cardHeader = $("<div>")
-                .addClass("card-header bg-primary")
+                .addClass("card-header")
                 .append(cardTitle);
 
             let cardBodyText = $("<span>")
@@ -242,7 +317,7 @@ let ChatBot = {
                 .append(textBoxContainer)
                 .append(sendButtonContainer);
             let cardFooter = $("<div>")
-                .addClass("card-footer")
+                .addClass("card-footer chatbot-footer")
                 .append(cardFooterContent);
                 
             let formCard = $("<div>")
@@ -250,6 +325,14 @@ let ChatBot = {
                 .append(cardHeader)
                 .append(messages)
                 .append(cardFooter);
+
+            cardActionMinimize.on("click", () => {
+                ChatBot.buttons.closeChat.click();
+            });
+
+            cardActionClose.on("click", () => {
+                ChatBot.buttons.closeChat.click();
+            });
 
             form.append(formCard);
             body.append(form);
@@ -270,6 +353,7 @@ let ChatBot = {
 
             chat.sendButton.on("click", () => {
                 ChatBot.chat.functions.sendMessage();
+                ChatBot.cache.functions.save(true);
             });
         }
     },
@@ -282,11 +366,8 @@ let ChatBot = {
             ChatBot.chat.form.css("display", "block");
             ChatBot.buttons.openChat.addClass("hidden");
             ChatBot.buttons.closeChat.removeClass("hidden");
+            ChatBot.chat.functions.goToLatestMessages();
         }
-
-        let chatMessages = ChatBot.chat.messages;
-        let chatMessagesElement = document.getElementById(chatMessages.attr("id"));
-        chatMessagesElement.scrollTop = chatMessagesElement.scrollHeight;
     }
 };
 

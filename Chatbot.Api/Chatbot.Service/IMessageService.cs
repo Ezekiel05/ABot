@@ -7,5 +7,6 @@ namespace Chatbot.Service
     public interface IMessageService
     {
         Task<IList<Message>> GetAll();
+        Task<bool> Save(Message message);
     }
 }

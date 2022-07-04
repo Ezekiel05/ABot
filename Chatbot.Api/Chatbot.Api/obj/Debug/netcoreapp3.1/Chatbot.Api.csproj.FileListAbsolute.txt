@@ -72,3 +72,10 @@ C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Api\bin\Debug\netcoreapp3.1\runtimes\uni
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Api\bin\Debug\netcoreapp3.1\runtimes\win\lib\netcoreapp2.0\System.Runtime.Caching.dll
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Api\bin\Debug\netcoreapp3.1\Chatbot.Service.dll
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Api\bin\Debug\netcoreapp3.1\Chatbot.Service.pdb
+C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Api\bin\Debug\netcoreapp3.1\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Api\bin\Debug\netcoreapp3.1\Microsoft.Extensions.Configuration.Json.dll
+C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Api\bin\Debug\netcoreapp3.1\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Api\bin\Debug\netcoreapp3.1\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Api\bin\Debug\netcoreapp3.1\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Api\bin\Debug\netcoreapp3.1\System.Text.Encodings.Web.dll
+C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Api\bin\Debug\netcoreapp3.1\System.Text.Json.dll
