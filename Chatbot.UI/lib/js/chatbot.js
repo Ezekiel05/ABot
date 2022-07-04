@@ -67,7 +67,6 @@ let ChatBot = {
 
     buttons: {
         openChat: $("<button>").addClass("btn btn-primary chatbot-open-button"),
-        closeChat: $("<button>").addClass("btn btn-danger chatbot-close-button hidden"),
 
         initialize: () => {
             let chat = ChatBot.chat;
@@ -80,29 +79,14 @@ let ChatBot = {
             openIcon.addClass("fa-solid fa-message");
             openChat.append(openIcon);
 
-            let closeChat = ChatBot.buttons.closeChat;
-            let closeIcon = icon.clone();
-            closeIcon.addClass("fa-solid fa-circle-xmark");
-            closeChat.append(closeIcon);
-
             body.append(openChat);
-            body.append(closeChat);
 
             openChat.off("click").on("click", () => {
                 chat.form.css("display", "block");
                 openChat.addClass("hidden");
-                closeChat.removeClass("hidden");
                 chat.isOpen = true;
                 ChatBot.cache.functions.save();
                 ChatBot.chat.functions.goToLatestMessages();
-            });
-
-            closeChat.off("click").on("click", () => {
-                chat.form.css("display", "none");
-                openChat.removeClass("hidden");
-                closeChat.addClass("hidden");
-                chat.isOpen = false;
-                ChatBot.cache.functions.save();
             });
         }
     },
@@ -122,6 +106,14 @@ let ChatBot = {
         isOpen: false,
 
         functions: {
+            closeChat: () => {
+                let chat = ChatBot.chat;
+                chat.form.css("display", "none");
+                ChatBot.buttons.openChat.removeClass("hidden");
+                chat.isOpen = false;
+                ChatBot.cache.functions.save();
+            },
+
             saveMessageToHistory: (buildMessageParams) => {
                 let history = ChatBot.chat.history;
                 history.push(buildMessageParams);
@@ -327,11 +319,11 @@ let ChatBot = {
                 .append(cardFooter);
 
             cardActionMinimize.on("click", () => {
-                ChatBot.buttons.closeChat.click();
+                ChatBot.chat.functions.closeChat();
             });
 
             cardActionClose.on("click", () => {
-                ChatBot.buttons.closeChat.click();
+                ChatBot.chat.functions.closeChat();
             });
 
             form.append(formCard);
