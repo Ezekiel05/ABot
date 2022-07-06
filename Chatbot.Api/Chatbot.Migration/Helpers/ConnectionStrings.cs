@@ -9,7 +9,7 @@ namespace Chatbot.Migration.Helpers
             get
             {
                 string connStringValFromConfig = ConfigHelper.Configuration.GetConnectionString("Chatbot-DB");
-                string connStringForLocal = "data source=(LocalDb)\\MSSQLLocalDB;initial catalog=Chatbot;integrated security=True;MultipleActiveResultSets=True;App=EntityFramework";
+                string connStringForLocal = "Server=EDRIAN-BEA-PC\\SQLEXPRES;Database=Chatbot;User ID=cbdbl_rwx;Password=Baz1nga";
                 return string.IsNullOrEmpty(connStringValFromConfig) ? connStringForLocal : connStringValFromConfig;
             }
         }

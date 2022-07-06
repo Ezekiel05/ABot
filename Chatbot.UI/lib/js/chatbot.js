@@ -3,24 +3,8 @@ let ChatBot = {
         id: "abot-chat-history",
         chatExpiration: 1, //within the day, as default
         functions: {
-            save: (updateExpiration = false) => {
-                let expirationDate = new Date();
-                let hours = ChatBot.cache.chatExpiration;
-
-                if (updateExpiration) {
-                    expirationDate.setDate(expirationDate.getDate() + hours);
-                } else {
-                    let storedObject = localStorage[ChatBot.cache.id];
-                    if (!storedObject) {
-                        return; 
-                    }
-
-                    let parsedObject = JSON.parse(storedObject);
-                    expirationDate = parsedObject.dateOfExpiration;
-                }
-
+            save: () => {
                 let objectToSave = {
-                    dateOfExpiration: expirationDate,
                     history: [],
                     isChatbotOpen: ChatBot.chat.isOpen
                 };
@@ -44,17 +28,21 @@ let ChatBot = {
 
                 let parsedObject = JSON.parse(storedObject);
 
-                let dateNow = new Date();
-                let expirationDate = new Date(parsedObject.dateOfExpiration);
-
-                if (dateNow > expirationDate) {
-                    ChatBot.cache.functions.reset();
-                    return;
-                }
-
                 if (parsedObject != null) {
-                    ChatBot.chat.history = parsedObject.history;
                     ChatBot.chat.isOpen = parsedObject.isChatbotOpen;
+
+                    let history = parsedObject.history;
+
+                    console.log(history)
+
+                    history.forEach(message => {
+                        let dateNow = new Date();
+                        let expirationDate = new Date(message.expirationDate);
+
+                        if (dateNow < expirationDate) {
+                            ChatBot.chat.history.push(message);
+                        }
+                    });
                 }
             }
         }
@@ -62,7 +50,7 @@ let ChatBot = {
 
     urls: {
         chatBot: "/chatbot/endpoint",
-        messageApi: "http://localhost:5649/message"//"/chatbotmessage/message"
+        messageApi: "/chatbotapi/message"
     },
 
     buttons: {
@@ -79,7 +67,7 @@ let ChatBot = {
             openIcon.addClass("fa-solid fa-message");
             openChat.append(openIcon);
 
-            body.append(openChat);
+            body.append(openChat); 
 
             openChat.off("click").on("click", () => {
                 chat.form.css("display", "block");
@@ -92,7 +80,7 @@ let ChatBot = {
     },
 
     chat: {
-        form: $("<div>").addClass("chat-popup"),
+        form: $("<div>").addClass("bootstrap chat-popup"),
         textBox: $("<textarea>")
             .attr("type","text")
             .attr("placeholder", "Type message..")
@@ -115,6 +103,12 @@ let ChatBot = {
             },
 
             saveMessageToHistory: (buildMessageParams) => {
+                buildMessageParams.expirationDate = new Date();
+                let lengthOfExpiration = ChatBot.cache.chatExpiration;
+                buildMessageParams.expirationDate.setDate(
+                    buildMessageParams.expirationDate.getDate() + lengthOfExpiration
+                );
+
                 let history = ChatBot.chat.history;
                 history.push(buildMessageParams);
                 ChatBot.cache.functions.save();
@@ -181,6 +175,12 @@ let ChatBot = {
                 let chatMessages = ChatBot.chat.messages;
                 let chatMessagePill = $("<div>").clone();
                 let messageContent = $("<span>").clone();
+                let messageTime = $("<span>");
+                let messageTimeDiv = $("<div>");
+                let messageContentDiv = $("<div>");
+
+                let messageSentTime = moment(buildMessageParams.date).format("hh:mm A");
+                messageTime.append(messageSentTime);
 
                 chatMessagePill.addClass("col-md-12 chat-message-pill");
                 messageContent.addClass("badge chat-message");
@@ -191,10 +191,18 @@ let ChatBot = {
                     messageContent.addClass("text-bg-secondary");
                 } else {
                     messageContent.addClass("user-message text-bg-primary");
+                    messageTimeDiv
+                        .css("width", "100%")
+                        .css("text-align", "right")
+                        .css("display", "table");
                 }
 
+                messageTimeDiv.css("font-size", "13px");
                 messageContent.html(buildMessageParams.message);
-                chatMessagePill.append(messageContent);
+                messageContentDiv.append(messageContent);
+                chatMessagePill.append(messageContentDiv);
+                messageTimeDiv.append(messageTime);
+                chatMessagePill.append(messageTimeDiv);
                 chatMessages.append(chatMessagePill);
 
                 let chatMessagesElement = document.getElementById(chatMessages.attr("id"));
@@ -207,6 +215,7 @@ let ChatBot = {
 
                 if (messageToSend != "") {
                     let buildMessageParams = {
+                        date: new Date(),
                         isBot: false,
                         message: messageToSend,
                         error: null
@@ -222,6 +231,7 @@ let ChatBot = {
 
             botResponse: (response, error) => {
                 let buildMessageParams = {
+                    date: new Date(),
                     isBot: true,
                     message: response,
                     error: error
@@ -230,12 +240,12 @@ let ChatBot = {
                 ChatBot.chat.functions.saveMessageToHistory(buildMessageParams);
                 ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
                 ChatBot.chat.functions.saveMessageToApi(buildMessageParams);
-                ChatBot.cache.functions.save(true);
+                ChatBot.cache.functions.save();
             }
         },
 
         buildForm: () => {
-            let initialChatbotMessage = "Hi! I'm a chatbot :3";
+            let initialChatbotMessage = "Hi! I am ABot. How can I help you today?";
 
             let body = $("body");
             let chat = ChatBot.chat;
@@ -251,31 +261,56 @@ let ChatBot = {
                 .addClass("chatbot-header-logo")
                 .append(cardLogo);
 
-            let cardTitleText = $("<h3>ABot</h3>");
+            let cardTitleText = $("<h3>ABOT</h3>");
             let cardTitleTextDiv = $("<div>")
                 .addClass("chatbot-header-title")
                 .append(cardTitleText);
 
             let cardActionMinimize = $("<button>")
-                .addClass("btn btn-light action text-bg-light")
+                .addClass("btn btn-light text-bg-light")
                 .append(
                     $("<i>").addClass("fa fa-window-minimize")
                 );
+            let cardActionMinimizeDiv = $("<div>")
+                .addClass("chatbot-header-action")
+                .append(cardActionMinimize);
+
             let cardActionClose = $("<button>")
                 .addClass("btn btn-light action text-bg-light")
                 .append(
                     $("<i>").addClass("fa fa-times")
                 );
-            let cardActionsDiv = $("<div>")
+            let cardActionCloseDiv = $("<div>")
                 .addClass("chatbot-header-action")
-                .append(cardActionMinimize)
                 .append(cardActionClose);
+
+            let cardActionToggle = $("<button>")
+                .addClass("btn btn-light action text-bg-light dpToggle")
+                .append(
+                    $("<i>").addClass("fa fa-ellipsis-vertical")
+                );
+
+            let cardActionToggleContent = $("<div>")
+                .attr("id", "chatDropdown")
+                .addClass("chatbot-dropdown-content")
+                .append(
+                    $("<a>")
+                        .attr("href", "#")
+                        .append("Help")
+                );
+
+            let cardActionToggleDiv = $("<div>")
+                .addClass("chatbot-header-action-dropdown chatbot-dropdown")
+                .append(cardActionToggle)
+                .append(cardActionToggleContent);
 
             let cardTitleDiv = $("<div>")
                 .addClass("row")
                 .append(cardLogoDiv)
                 .append(cardTitleTextDiv)
-                .append(cardActionsDiv);
+                .append(cardActionMinimizeDiv)
+                .append(cardActionCloseDiv)
+                .append(cardActionToggleDiv);
 
             let cardTitle  = $("<div>")
                 .addClass("card-title")
@@ -326,6 +361,21 @@ let ChatBot = {
                 ChatBot.chat.functions.closeChat();
             });
 
+            cardActionToggle.on("click", () => {
+                document.getElementById("chatDropdown").classList.toggle("chatbot-show");
+            });
+
+            cardActionToggle.on("focusout", () => {
+                var dropdowns = document.getElementsByClassName("chatbot-dropdown-content");
+                var i;
+                for (i = 0; i < dropdowns.length; i++) {
+                var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('chatbot-show')) {
+                        openDropdown.classList.remove('chatbot-show');
+                    }
+                }
+            });
+
             form.append(formCard);
             body.append(form);
         },
@@ -345,7 +395,7 @@ let ChatBot = {
 
             chat.sendButton.on("click", () => {
                 ChatBot.chat.functions.sendMessage();
-                ChatBot.cache.functions.save(true);
+                ChatBot.cache.functions.save();
             });
         }
     },
@@ -357,7 +407,6 @@ let ChatBot = {
         if (ChatBot.chat.isOpen) {
             ChatBot.chat.form.css("display", "block");
             ChatBot.buttons.openChat.addClass("hidden");
-            ChatBot.buttons.closeChat.removeClass("hidden");
             ChatBot.chat.functions.goToLatestMessages();
         }
     }
