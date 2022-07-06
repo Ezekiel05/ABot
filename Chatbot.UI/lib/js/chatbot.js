@@ -33,8 +33,6 @@ let ChatBot = {
 
                     let history = parsedObject.history;
 
-                    console.log(history)
-
                     history.forEach(message => {
                         let dateNow = new Date();
                         let expirationDate = new Date(message.expirationDate);
