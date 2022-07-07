@@ -7,12 +7,16 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.1.26" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="3.1.26">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="3.1.26" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="6.0.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Chatbot.Migration\Chatbot.Migration.csproj" />
+    <ProjectReference Include="..\Chatbot.DatabaseMigration\Chatbot.DatabaseMigration.csproj" />
     <ProjectReference Include="..\Chatbot.Model\Chatbot.Model.csproj" />
     <ProjectReference Include="..\Chatbot.Service\Chatbot.Service.csproj" />
   </ItemGroup>

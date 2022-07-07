@@ -1,11 +1,7 @@
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\bin\Release\netcoreapp3.1\Chatbot.Service.deps.json
-C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\bin\Release\netcoreapp3.1\Chatbot.Service.runtimeconfig.json
-C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\bin\Release\netcoreapp3.1\Chatbot.Service.runtimeconfig.dev.json
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\bin\Release\netcoreapp3.1\Chatbot.Service.dll
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\bin\Release\netcoreapp3.1\Chatbot.Service.pdb
-C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\bin\Release\netcoreapp3.1\Chatbot.Migration.dll
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\bin\Release\netcoreapp3.1\Chatbot.Model.dll
-C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\bin\Release\netcoreapp3.1\Chatbot.Migration.pdb
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\bin\Release\netcoreapp3.1\Chatbot.Model.pdb
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\obj\Release\netcoreapp3.1\Chatbot.Service.csprojAssemblyReference.cache
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\obj\Release\netcoreapp3.1\Chatbot.Service.GeneratedMSBuildEditorConfig.editorconfig
@@ -15,4 +11,5 @@ C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\obj\Release\netcoreapp3.1\Chatbo
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\obj\Release\netcoreapp3.1\Chatbot.Service.csproj.CopyComplete
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\obj\Release\netcoreapp3.1\Chatbot.Service.dll
 C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\obj\Release\netcoreapp3.1\Chatbot.Service.pdb
-C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\obj\Release\netcoreapp3.1\Chatbot.Service.genruntimeconfig.cache
+C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\bin\Release\netcoreapp3.1\Chatbot.DatabaseMigration.dll
+C:\Github\Proj\ABoT\Chatbot.Api\Chatbot.Service\bin\Release\netcoreapp3.1\Chatbot.DatabaseMigration.pdb

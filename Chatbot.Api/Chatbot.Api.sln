@@ -3,13 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.31313.79
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chatbot.Api", "Chatbot.Api\Chatbot.Api.csproj", "{A94D1DF1-ADDD-4159-8AEB-F86F1AEBFECC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Chatbot.Api", "Chatbot.Api\Chatbot.Api.csproj", "{A94D1DF1-ADDD-4159-8AEB-F86F1AEBFECC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chatbot.Model", "Chatbot.Model\Chatbot.Model.csproj", "{DC9BE408-D1F1-4AF4-B4A8-8FFC645D2223}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Chatbot.Model", "Chatbot.Model\Chatbot.Model.csproj", "{DC9BE408-D1F1-4AF4-B4A8-8FFC645D2223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chatbot.Migration", "Chatbot.Migration\Chatbot.Migration.csproj", "{C0F22BE1-4368-49E0-9CDE-D352A19A62C6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Chatbot.Service", "Chatbot.Service\Chatbot.Service.csproj", "{253DF42E-C606-4D85-8684-8851B2A20840}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chatbot.Service", "Chatbot.Service\Chatbot.Service.csproj", "{253DF42E-C606-4D85-8684-8851B2A20840}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chatbot.DatabaseMigration", "Chatbot.DatabaseMigration\Chatbot.DatabaseMigration.csproj", "{1F27866F-6331-49E1-A05E-8E1842182E19}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -25,14 +25,14 @@ Global
 		{DC9BE408-D1F1-4AF4-B4A8-8FFC645D2223}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DC9BE408-D1F1-4AF4-B4A8-8FFC645D2223}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DC9BE408-D1F1-4AF4-B4A8-8FFC645D2223}.Release|Any CPU.Build.0 = Release|Any CPU
-		{C0F22BE1-4368-49E0-9CDE-D352A19A62C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C0F22BE1-4368-49E0-9CDE-D352A19A62C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C0F22BE1-4368-49E0-9CDE-D352A19A62C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{C0F22BE1-4368-49E0-9CDE-D352A19A62C6}.Release|Any CPU.Build.0 = Release|Any CPU
 		{253DF42E-C606-4D85-8684-8851B2A20840}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{253DF42E-C606-4D85-8684-8851B2A20840}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{253DF42E-C606-4D85-8684-8851B2A20840}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{253DF42E-C606-4D85-8684-8851B2A20840}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1F27866F-6331-49E1-A05E-8E1842182E19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1F27866F-6331-49E1-A05E-8E1842182E19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1F27866F-6331-49E1-A05E-8E1842182E19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1F27866F-6331-49E1-A05E-8E1842182E19}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -9,7 +9,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Chatbot.Migration\Chatbot.Migration.csproj" />
+    <ProjectReference Include="..\Chatbot.DatabaseMigration\Chatbot.DatabaseMigration.csproj" />
     <ProjectReference Include="..\Chatbot.Model\Chatbot.Model.csproj" />
   </ItemGroup>
 

@@ -4,14 +4,14 @@
     "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.Service\\Chatbot.Service.csproj": {}
   },
   "projects": {
-    "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.Migration\\Chatbot.Migration.csproj": {
+    "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.DatabaseMigration\\Chatbot.DatabaseMigration.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.Migration\\Chatbot.Migration.csproj",
-        "projectName": "Chatbot.Migration",
-        "projectPath": "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.Migration\\Chatbot.Migration.csproj",
+        "projectUniqueName": "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.DatabaseMigration\\Chatbot.DatabaseMigration.csproj",
+        "projectName": "Chatbot.DatabaseMigration",
+        "projectPath": "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.DatabaseMigration\\Chatbot.DatabaseMigration.csproj",
         "packagesPath": "C:\\Users\\edria_etkfpjr\\.nuget\\packages\\",
-        "outputPath": "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.Migration\\obj\\",
+        "outputPath": "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.DatabaseMigration\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -48,21 +48,23 @@
         "netcoreapp3.1": {
           "targetAlias": "netcoreapp3.1",
           "dependencies": {
-            "EntityFramework": {
+            "Microsoft.EntityFrameworkCore": {
               "target": "Package",
-              "version": "[6.4.4, )"
+              "version": "[3.1.26, )"
             },
-            "Microsoft.Extensions.Configuration.Abstractions": {
+            "Microsoft.EntityFrameworkCore.Relational": {
               "target": "Package",
-              "version": "[6.0.0, )"
+              "version": "[3.1.26, )"
             },
-            "Microsoft.Extensions.Configuration.Json": {
+            "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
-              "version": "[6.0.0, )"
+              "version": "[3.1.26, )"
             },
-            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
               "target": "Package",
-              "version": "[6.0.0, )"
+              "version": "[3.1.26, )"
             }
           },
           "imports": [
@@ -170,8 +172,8 @@
           "netcoreapp3.1": {
             "targetAlias": "netcoreapp3.1",
             "projectReferences": {
-              "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.Migration\\Chatbot.Migration.csproj": {
-                "projectPath": "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.Migration\\Chatbot.Migration.csproj"
+              "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.DatabaseMigration\\Chatbot.DatabaseMigration.csproj": {
+                "projectPath": "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.DatabaseMigration\\Chatbot.DatabaseMigration.csproj"
               },
               "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.Model\\Chatbot.Model.csproj": {
                 "projectPath": "C:\\Github\\Proj\\ABoT\\Chatbot.Api\\Chatbot.Model\\Chatbot.Model.csproj"

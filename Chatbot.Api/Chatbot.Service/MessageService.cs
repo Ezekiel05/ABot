@@ -1,8 +1,8 @@
-﻿using Chatbot.Migration;
+﻿using Chatbot.DatabaseMigration;
 using Chatbot.Model;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Threading.Tasks;
 
 namespace Chatbot.Service
