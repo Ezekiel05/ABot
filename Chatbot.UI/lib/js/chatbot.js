@@ -86,7 +86,7 @@ let ChatBot = {
         messages: $("<div>")
             .attr("id", "chatMessages")
             .addClass("row card-body"),
-        sendButton: $("<button>").addClass("btn btn-primary"),
+        sendButton: $("<button>").addClass("btn btn-primary send-button"),
 
         history: [],
         isOpen: false,

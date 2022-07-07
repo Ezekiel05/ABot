@@ -71,7 +71,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
 }
 
 /* Set a style for the submit/send button */
-.chatbot-form-container .btn {
+.chatbot-form-container .send-button {
   color: white;
   padding: 9px 14px;
   cursor: pointer;
@@ -81,7 +81,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
 }
 
 /* Add some hover effects to buttons */
-.chatbot-form-container .btn:hover, .open-button:hover {
+.chatbot-form-container .send-button:hover, .open-button:hover {
   opacity: 1;
 }
 
@@ -137,24 +137,31 @@ body {font-family: Arial, Helvetica, sans-serif;}
 
 .chatbot-header-logo {
   float: left;
-  width: 20%;
-  padding-top: 25px;
+  width: 22.5%;
+  padding-top: 15px;
 }
 
 .chatbot-header-title {
   float: left;
-  width: 40%;
-  padding-top: 20px;
+  width: 42.5%;
+  padding-top: 10px;
 }
 
 .chatbot-header-action {
   float: right;
   width: 15%;
+  padding-top: 10px;
 }
 
 .chatbot-header-action-dropdown {
   float: right;
-  width: 10%;
+  width: 5%;
+  padding-top: 10px;
+}
+
+.dpToggle {
+  padding-left: 3px;
+  padding-right: 3px;
 }
 
 .chatbot-footer {
@@ -162,7 +169,6 @@ body {font-family: Arial, Helvetica, sans-serif;}
 }
 
 .chatbot-dropdown {
-  float: right;
   position: relative;
   display: inline-block;
 }
