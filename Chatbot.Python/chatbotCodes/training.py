@@ -11,7 +11,7 @@ import pickle
 
 from tensorflow.python.framework import ops
 
-with open("intents.json") as file:
+with open("intents.json", encoding="utf8") as file:
     data = json.load(file)
 
 try:

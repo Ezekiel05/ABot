@@ -135,8 +135,8 @@ let ChatBot = {
                     data: {
                         message: message
                     },
-                    success: (response) => {
-                        ChatBot.chat.functions.botResponse(response, false);
+                    success: (result) => {
+                        ChatBot.chat.functions.botResponseInArray(result.responses);
                     },
                     error: (xhr, ajaxOptions, thrownError) => {
                         let errMessage = thrownError != "" ?
@@ -144,6 +144,16 @@ let ChatBot = {
                             "Failed to communicate with chatbot. Please report to the dev. Thank you.";
                         ChatBot.chat.functions.botResponse(errMessage, true);
                     }
+                });
+            },
+
+            botResponseInArray: (responses) => {
+                var delayInMilliseconds = 3000; //3 seconds
+                responses.forEach((response, index) => {
+                    setTimeout(() =>
+                        ChatBot.chat.functions.botResponse(response, false),
+                        (index + 1) * delayInMilliseconds
+                    );
                 });
             },
 

@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, jsonify
 from flask import request
 from flask_cors import CORS
 from chatbotCodes.training import messageChatBot
@@ -15,7 +15,10 @@ def home():
 def endpoint():
     inp = request.args["message"]
 
-    return messageChatBot(inp)
+    messageArray = messageChatBot(inp)
+    return jsonify(
+        responses=messageArray
+    )
 
 if __name__ == '__main__':
     app.run()
