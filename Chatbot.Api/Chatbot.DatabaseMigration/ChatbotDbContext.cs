@@ -8,5 +8,7 @@ namespace Chatbot.DatabaseMigration
         public ChatbotDbContext(DbContextOptions<ChatbotDbContext> options) : base(options) { }
 
         public virtual DbSet<Message> Messages { get; set; }
+
+        public virtual DbSet<Intent> Intents { get; set; }
     }
 }
