@@ -224,9 +224,9 @@ let ChatBot = {
                 if (buildMessageParams.isBot && buildMessageParams.error) {
                     messageContent.addClass("text-bg-danger");
                 } else if (buildMessageParams.isBot) {
-                    messageContent.addClass("text-bg-secondary");
+                    messageContent.addClass("text-bg-bot");
                 } else {
-                    messageContent.addClass("user-message text-bg-primary");
+                    messageContent.addClass("user-message text-bg-user");
                     messageTimeDiv
                         .css("width", "100%")
                         .css("text-align", "right")
@@ -433,7 +433,7 @@ let ChatBot = {
             });
 
             ChatBot.chat.functions.loadHistory();
-            
+
             if (ChatBot.chat.sessionExpiration == null) {
                 ChatBot.chat.functions.messageChatBot("Hi");
             }

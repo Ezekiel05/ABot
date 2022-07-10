@@ -96,6 +96,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
   text-align: left;
   white-space: pre-wrap;
   max-width: 250px;
+  font-weight: initial;
 }
 
 .user-message {
@@ -103,7 +104,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
 }
 
 .chatbot-close-button {
-  background-color: rgb(255, 0, 0);
+  background-color: rgb(100, 167, 230);
   color: white;
   padding: 16px 20px;
   border: none;
@@ -129,6 +130,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
   overflow-x: hidden;
   align-content: flex-start;
   --bs-gutter-x: 0;
+  background-color: rgb(223, 223, 223);
 }
 
 .chat-popup .row {

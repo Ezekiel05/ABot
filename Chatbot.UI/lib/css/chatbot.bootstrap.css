@@ -2501,6 +2501,16 @@ fieldset {
   --bs-border-opacity: 1;
 }
 
+.text-bg-user {
+  color: #000 !important;
+  background-color: RGBA(100, 167, 230, var(--bs-bg-opacity, 1)) !important;
+}
+
+.text-bg-bot {
+  color: #000 !important;
+  background-color: RGBA(255, 255, 255, var(--bs-bg-opacity, 1)) !important;
+}
+
 .text-bg-primary {
   color: #fff !important;
   background-color: RGBA(13, 110, 253, var(--bs-bg-opacity, 1)) !important;
