@@ -1,10 +1,18 @@
 let ChatBot = {
+
+    urls: {
+        chatBot: "/chatbot/endpoint",
+        messageApi: "/chatbotapi/message"
+    },
+
     cache: {
         id: "abot-chat-history",
-        chatExpiration: 1, //within the day, as default
+        chatMessageExpiration: 24, //hours
+        sessionExpiration: 12, //hours
         functions: {
             save: () => {
                 let objectToSave = {
+                    sessionExpiration: ChatBot.chat.sessionExpiration,
                     history: [],
                     isChatbotOpen: ChatBot.chat.isOpen
                 };
@@ -29,12 +37,25 @@ let ChatBot = {
                 let parsedObject = JSON.parse(storedObject);
 
                 if (parsedObject != null) {
-                    ChatBot.chat.isOpen = parsedObject.isChatbotOpen;
+                    let dateNow = new Date();
+                    
+                    if (parsedObject.sessionExpiration) {
+                        let sessionExpiration = new Date(parsedObject.sessionExpiration);
+                        if (dateNow < sessionExpiration) {
+                            ChatBot.chat.isOpen = parsedObject.isChatbotOpen;
+                            ChatBot.chat.sessionExpiration = sessionExpiration;
+                        } else {
+                            ChatBot.chat.isOpen = false;
+                            ChatBot.chat.sessionExpiration = null;
+                        }
+                    } else {
+                        ChatBot.chat.isOpen = false;
+                        ChatBot.chat.sessionExpiration = null;
+                    }
 
                     let history = parsedObject.history;
 
                     history.forEach(message => {
-                        let dateNow = new Date();
                         let expirationDate = new Date(message.expirationDate);
 
                         if (dateNow < expirationDate) {
@@ -44,11 +65,6 @@ let ChatBot = {
                 }
             }
         }
-    },
-
-    urls: {
-        chatBot: "/chatbot/endpoint",
-        messageApi: "/chatbotapi/message"
     },
 
     buttons: {
@@ -88,6 +104,7 @@ let ChatBot = {
             .addClass("row card-body"),
         sendButton: $("<button>").addClass("btn btn-primary send-button"),
 
+        sessionExpiration: null,
         history: [],
         isOpen: false,
 
@@ -102,14 +119,24 @@ let ChatBot = {
 
             saveMessageToHistory: (buildMessageParams) => {
                 buildMessageParams.expirationDate = new Date();
-                let lengthOfExpiration = ChatBot.cache.chatExpiration;
-                buildMessageParams.expirationDate.setDate(
-                    buildMessageParams.expirationDate.getDate() + lengthOfExpiration
+                let lengthOfExpiration = ChatBot.cache.chatMessageExpiration;
+                buildMessageParams.expirationDate.setHours(
+                    buildMessageParams.expirationDate.getHours() + lengthOfExpiration
                 );
 
                 let history = ChatBot.chat.history;
                 history.push(buildMessageParams);
+                ChatBot.chat.functions.updateSessionExpiration();
                 ChatBot.cache.functions.save();
+            },
+
+            updateSessionExpiration: () => {
+                let sessionExpiration = new Date();
+                let lengthOfExpiration = ChatBot.cache.sessionExpiration;
+                sessionExpiration.setHours(
+                    sessionExpiration.getHours() + lengthOfExpiration
+                );
+                ChatBot.chat.sessionExpiration = sessionExpiration;
             },
 
             loadHistory: () => {
@@ -181,8 +208,9 @@ let ChatBot = {
 
             buildMessageToDisplay: (buildMessageParams) => {
                 let chatMessages = ChatBot.chat.messages;
-                let chatMessagePill = $("<div>").clone();
-                let messageContent = $("<span>").clone();
+                let chatMessagePill = $("<div>");
+                let messageChatHead = $("<span>").addClass("chat-head-dot");
+                let messageContent = $("<span>");
                 let messageTime = $("<span>");
                 let messageTimeDiv = $("<div>");
                 let messageContentDiv = $("<div>");
@@ -207,6 +235,12 @@ let ChatBot = {
 
                 messageTimeDiv.css("font-size", "13px");
                 messageContent.html(buildMessageParams.message);
+
+                if (buildMessageParams.isBot) {
+                    messageContentDiv.append(messageChatHead);
+                    messageContentDiv.append($("<span>   </span>"));
+                }
+
                 messageContentDiv.append(messageContent);
                 chatMessagePill.append(messageContentDiv);
                 messageTimeDiv.append(messageTime);
@@ -253,8 +287,6 @@ let ChatBot = {
         },
 
         buildForm: () => {
-            let initialChatbotMessage = "Hi! I am ABot. How can I help you today?";
-
             let body = $("body");
             let chat = ChatBot.chat;
             let form = chat.form;
@@ -264,7 +296,7 @@ let ChatBot = {
             let sendButtonIcon = $("<i>").addClass("fa-solid fa-paper-plane");
             sendButton.append(sendButtonIcon);
 
-            let cardLogo = $("<i>").addClass("fa-solid fa-paper-plane");
+            let cardLogo = $("<div>").addClass("chat-head-dot");
             let cardLogoDiv = $("<div>")
                 .addClass("chatbot-header-logo")
                 .append(cardLogo);
@@ -326,14 +358,6 @@ let ChatBot = {
             let cardHeader = $("<div>")
                 .addClass("card-header")
                 .append(cardTitle);
-
-            let cardBodyText = $("<span>")
-                .addClass("badge chat-message text-bg-secondary")
-                .append(initialChatbotMessage);
-            let cardBodyContent  = $("<div>")
-                .addClass("col-md-12 chat-message-pill")
-                .append(cardBodyText);
-            messages.append(cardBodyContent);
 
             let textBoxContainer = $("<div>")
                 .addClass("col-xs-10")
@@ -412,6 +436,11 @@ let ChatBot = {
         ChatBot.buttons.initialize();
         ChatBot.chat.initialize();
         ChatBot.chat.functions.loadHistory();
+
+        if (ChatBot.chat.sessionExpiration == null) {
+            ChatBot.chat.functions.messageChatBot("Hi");
+        }
+
         if (ChatBot.chat.isOpen) {
             ChatBot.chat.form.css("display", "block");
             ChatBot.buttons.openChat.addClass("hidden");
