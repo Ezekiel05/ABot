@@ -431,23 +431,24 @@ let ChatBot = {
                 ChatBot.chat.functions.sendMessage();
                 ChatBot.cache.functions.save();
             });
+
+            ChatBot.chat.functions.loadHistory();
+            
+            if (ChatBot.chat.sessionExpiration == null) {
+                ChatBot.chat.functions.messageChatBot("Hi");
+            }
+
+            if (ChatBot.chat.isOpen) {
+                ChatBot.chat.form.css("display", "block");
+                ChatBot.buttons.openChat.addClass("hidden");
+                ChatBot.chat.functions.goToLatestMessages();
+            }
         }
     },
 
     initialize: () => {
         ChatBot.buttons.initialize();
         ChatBot.chat.initialize();
-        ChatBot.chat.functions.loadHistory();
-
-        if (ChatBot.chat.sessionExpiration == null) {
-            ChatBot.chat.functions.messageChatBot("Hi");
-        }
-
-        if (ChatBot.chat.isOpen) {
-            ChatBot.chat.form.css("display", "block");
-            ChatBot.buttons.openChat.addClass("hidden");
-            ChatBot.chat.functions.goToLatestMessages();
-        }
     }
 };
 
