@@ -141,13 +141,13 @@ body {font-family: Arial, Helvetica, sans-serif;}
 
 .chatbot-header-logo {
   float: left;
-  width: 22.5%;
+  width: 12.5%;
   padding-top: 15px;
 }
 
 .chatbot-header-title {
   float: left;
-  width: 42.5%;
+  width: 52.5%;
   padding-top: 10px;
 }
 
@@ -161,6 +161,15 @@ body {font-family: Arial, Helvetica, sans-serif;}
   float: right;
   width: 5%;
   padding-top: 10px;
+}
+
+.chat-head-dot {
+  height: 25px;
+  width: 25px;
+  background-color: rgb(16, 209, 223);
+  border-radius: 50%;
+  display: inline-block;
+  padding: 3px;
 }
 
 .dpToggle {
