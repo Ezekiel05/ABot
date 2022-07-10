@@ -233,7 +233,9 @@ let ChatBot = {
                         .css("display", "table");
                 }
 
-                messageTimeDiv.css("font-size", "13px");
+                messageTimeDiv
+                    .css("font-size", "13px")
+                    .css("padding-left", "35px");
                 messageContent.html(buildMessageParams.message);
 
                 if (buildMessageParams.isBot) {
