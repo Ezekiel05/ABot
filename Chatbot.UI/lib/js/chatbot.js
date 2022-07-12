@@ -206,13 +206,48 @@ let ChatBot = {
                 });
             },
 
+            botMessageTyping: () => {
+                let chatMessages = ChatBot.chat.messages;
+                let chatMessagePill = $("<div>").addClass("col-md-12 chat-message-pill");
+                let messageChatHead = $("<span>").addClass("chat-head-dot");
+                let messageContent = $('<span>')
+                    .addClass("badge chat-message")
+                    .addClass("text-bg-bot");
+                let iconContent = $('<i>').addClass("fa-solid fa-circle");
+                let messageContentDiv = $("<div>");
+
+                messageContentDiv.addClass("is-bot-message");
+                messageContentDiv.append(messageChatHead);
+                messageContentDiv.append($("<span>   </span>"));
+
+                messageContent
+                    .append(iconContent.clone().addClass("fa-beat-fade dot1"))
+                    .append(" ")
+                    .append(iconContent.clone().addClass("fa-beat-fade dot2"))
+                    .append(" ")
+                    .append(iconContent.clone().addClass("fa-beat-fade dot3"));
+                messageContentDiv.append(messageContent);
+                chatMessagePill.append(messageContentDiv);
+                chatMessages.append(chatMessagePill);
+
+                let loadingMessage = chatMessages.children().last();
+                ChatBot.chat.functions.goToLatestMessages();
+
+                return loadingMessage;
+            },
+
             botResponseInArray: (responses) => {
-                var delayInMilliseconds = 3000; //3 seconds
+                let delayInMilliseconds = 3000; //3 seconds
                 responses.forEach((response, index) => {
-                    setTimeout(() =>
-                        ChatBot.chat.functions.botResponse(response, false),
-                        (index + 1) * delayInMilliseconds
-                    );
+                    let loadingMessage;
+                    setTimeout(() => {
+                        loadingMessage = ChatBot.chat.functions.botMessageTyping();
+                    }, (index + 1) * delayInMilliseconds);
+                    
+                    setTimeout(() => {
+                        loadingMessage.remove();
+                        ChatBot.chat.functions.botResponse(response, false);
+                    }, (index + 2) * delayInMilliseconds);
                 });
             },
 
@@ -240,18 +275,15 @@ let ChatBot = {
 
             buildMessageToDisplay: (buildMessageParams) => {
                 let chatMessages = ChatBot.chat.messages;
-                let chatMessagePill = $("<div>");
+                let chatMessagePill = $("<div>").addClass("col-md-12 chat-message-pill");
                 let messageChatHead = $("<span>").addClass("chat-head-dot");
-                let messageContent = $("<span>");
+                let messageContent = $("<span>").addClass("badge chat-message");
                 let messageTime = $("<span>");
                 let messageTimeDiv = $("<div>").addClass("message-time-display");
                 let messageContentDiv = $("<div>");
 
                 let messageSentTime = moment(buildMessageParams.date).format("hh:mm A");
                 messageTime.append(messageSentTime);
-
-                chatMessagePill.addClass("col-md-12 chat-message-pill");
-                messageContent.addClass("badge chat-message");
 
                 if (buildMessageParams.isBot && buildMessageParams.error) {
                     messageContent.addClass("text-bg-danger");
