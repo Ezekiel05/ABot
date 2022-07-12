@@ -156,13 +156,14 @@ let ChatBot = {
 
             updateMessageDisplay: () => {
                 let chatMessages = ChatBot.chat.messages.children();
-                if (chatMessages.length < 2) {
+                let lastIndex = chatMessages.length - 1;
+                
+                if (lastIndex < 0) {
                     return;
                 }
 
-                let lastIndex = chatMessages.length - 1;
-
-                let latestMessageContent = $(chatMessages[lastIndex]).children()[0];
+                let latestMessageParentContent = $(chatMessages[lastIndex]);
+                let latestMessageContent = $(latestMessageParentContent).children()[0];
                 let lastMessageBeforeLatestContent = $(chatMessages[lastIndex - 1]).children()[0];
                 let lastTimeDisplayBeforeLatestContent = $(chatMessages[lastIndex - 1]).children()[1];
                 
@@ -177,13 +178,13 @@ let ChatBot = {
                     return;
                 }
 
+                $(lastTimeDisplayBeforeLatestContent).css("display", "none");
+
                 if (!isPreviousBot) {
                     return;
                 } else {
                     $(lastMessageBeforeLatestContent.firstChild).css("visibility", "hidden");
                 }
-
-                $(lastTimeDisplayBeforeLatestContent).css("display", "none");
             },
 
             messageChatBot: (message) => {
