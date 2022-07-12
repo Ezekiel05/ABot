@@ -212,7 +212,7 @@ let ChatBot = {
                 let messageChatHead = $("<span>").addClass("chat-head-dot");
                 let messageContent = $("<span>");
                 let messageTime = $("<span>");
-                let messageTimeDiv = $("<div>");
+                let messageTimeDiv = $("<div>").addClass("message-time-display");
                 let messageContentDiv = $("<div>");
 
                 let messageSentTime = moment(buildMessageParams.date).format("hh:mm A");
@@ -227,15 +227,9 @@ let ChatBot = {
                     messageContent.addClass("text-bg-bot");
                 } else {
                     messageContent.addClass("user-message text-bg-user");
-                    messageTimeDiv
-                        .css("width", "100%")
-                        .css("text-align", "right")
-                        .css("display", "table");
+                    messageTime.addClass("user");
                 }
-
-                messageTimeDiv
-                    .css("font-size", "13px")
-                    .css("padding-left", "35px");
+                
                 messageContent.html(buildMessageParams.message);
 
                 if (buildMessageParams.isBot) {
