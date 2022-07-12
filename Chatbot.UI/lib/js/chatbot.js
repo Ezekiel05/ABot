@@ -140,7 +140,6 @@ let ChatBot = {
             },
 
             loadHistory: () => {
-                ChatBot.cache.functions.load();
                 let history = ChatBot.chat.history;
                 if (history.length > 0) {
                     history.forEach((buildMessageParams) => {
@@ -153,6 +152,38 @@ let ChatBot = {
                 let chatMessages = ChatBot.chat.messages;
                 let chatMessagesElement = document.getElementById(chatMessages.attr("id"));
                 chatMessagesElement.scrollTop = chatMessagesElement.scrollHeight;
+            },
+
+            updateMessageDisplay: () => {
+                let chatMessages = ChatBot.chat.messages.children();
+                if (chatMessages.length < 2) {
+                    return;
+                }
+
+                let lastIndex = chatMessages.length - 1;
+
+                let latestMessageContent = $(chatMessages[lastIndex]).children()[0];
+                let lastMessageBeforeLatestContent = $(chatMessages[lastIndex - 1]).children()[0];
+                let lastTimeDisplayBeforeLatestContent = $(chatMessages[lastIndex - 1]).children()[1];
+                
+                if (!lastMessageBeforeLatestContent || !lastTimeDisplayBeforeLatestContent) {
+                    return;
+                }
+
+                let isPreviousBot = $(lastMessageBeforeLatestContent).hasClass("is-bot-message");
+                let isLatestBot = $(latestMessageContent).hasClass("is-bot-message");
+
+                if (isPreviousBot != isLatestBot) {
+                    return;
+                }
+
+                if (!isPreviousBot) {
+                    return;
+                } else {
+                    $(lastMessageBeforeLatestContent.firstChild).css("visibility", "hidden");
+                }
+
+                $(lastTimeDisplayBeforeLatestContent).css("display", "none");
             },
 
             messageChatBot: (message) => {
@@ -233,6 +264,7 @@ let ChatBot = {
                 messageContent.html(buildMessageParams.message);
 
                 if (buildMessageParams.isBot) {
+                    messageContentDiv.addClass("is-bot-message");
                     messageContentDiv.append(messageChatHead);
                     messageContentDiv.append($("<span>   </span>"));
                 }
@@ -243,8 +275,8 @@ let ChatBot = {
                 chatMessagePill.append(messageTimeDiv);
                 chatMessages.append(chatMessagePill);
 
-                let chatMessagesElement = document.getElementById(chatMessages.attr("id"));
-                chatMessagesElement.scrollTop = chatMessagesElement.scrollHeight;
+                ChatBot.chat.functions.updateMessageDisplay();
+                ChatBot.chat.functions.goToLatestMessages();
             },
 
             sendMessage: () => {
@@ -426,7 +458,7 @@ let ChatBot = {
                 ChatBot.cache.functions.save();
             });
 
-            ChatBot.chat.functions.loadHistory();
+            ChatBot.cache.functions.load();
 
             if (ChatBot.chat.sessionExpiration == null) {
                 ChatBot.chat.functions.messageChatBot("Hi");
@@ -437,6 +469,8 @@ let ChatBot = {
                 ChatBot.buttons.openChat.addClass("hidden");
                 ChatBot.chat.functions.goToLatestMessages();
             }
+
+            ChatBot.chat.functions.loadHistory();
         }
     },
 
