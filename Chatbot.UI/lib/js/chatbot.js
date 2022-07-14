@@ -310,11 +310,25 @@ let ChatBot = {
 
                 ChatBot.chat.functions.updateMessageDisplay();
                 ChatBot.chat.functions.goToLatestMessages();
+                ChatBot.chat.functions.bindOptionEventOnResponseButtons();
             },
 
-            sendMessage: () => {
+            bindOptionEventOnResponseButtons: () => {
+                let btnRespOption = $(".bot-response-option");
+                if (btnRespOption.length > 0) {
+                    btnRespOption.each((_, button) => {
+                        let btn = $(button);
+                        btn.off("click").on("click", () => {
+                            let buttonText = btn.text();
+                            ChatBot.chat.functions.sendMessage(buttonText);
+                        });
+                    });
+                }
+            },
+
+            sendMessage: (message = "") => {
                 let textBox = ChatBot.chat.textBox;
-                let messageToSend = textBox.val();
+                let messageToSend = message == "" ? textBox.val() : message;
 
                 if (messageToSend != "") {
                     let buildMessageParams = {
@@ -339,6 +353,24 @@ let ChatBot = {
                     message: response,
                     error: error
                 };
+
+                let optionString = "options:";
+                if (response.includes(optionString)) {
+                    let optionListString = response.replace(optionString, "");
+                    let optionsList = optionListString.split(";");
+                    let optionsButtonList = [];
+
+                    optionsList.forEach(option => {
+                        let button = $("<button>")
+                            .addClass("btn btn-outline-primary")
+                            .addClass("bot-response-option");
+                        button.append(option);
+                        optionsButtonList.push(button.prop("outerHTML"));
+                        optionsButtonList.push("  ");
+                    });
+
+                    buildMessageParams.message = optionsButtonList.join("");
+                }
 
                 ChatBot.chat.functions.saveMessageToHistory(buildMessageParams);
                 ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
