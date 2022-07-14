@@ -31,23 +31,97 @@
             ],
             "responses": [
                 [
-                    "I wish I could tell you “I feel you”, or “I know where you’re coming from”, my friend. But apparently, I am a chatbot and we both know that we don’t feel anything like you do.☹;",
+                    "I wish I could tell you “I feel you”, or “I know where you’re coming from”, my friend. But apparently, I am a chatbot and we both know that we don’t feel anything like you do.☹",
                     "Nevertheless, you can always count on me to help you out, klasmeyt! So cheer up and let’s get started!☺",
-                    "Among these physical discomforts, which one are you experiencing right now, klasmeyt?"
+                    "Among these physical discomforts, which one are you experiencing right now, klasmeyt?",
+                    "options:Physical Exhaustion;Neck Pain;Shoulder Pain;Back Pain;Muscle Pain;Headache;Eye Strain or Fatigue"
                 ]
             ],
             "context_set": ""
         },
         {
-            "tag": "emergency",
+            "tag": "physical_exhaustion",
             "patterns": [
-                "I have an emergency",
-                "emergency",
-                "suicide",
-                "suicidal"
+                "physical exhaustion",
+                "Physical Exhaustion"
             ],
             "responses": [
-                ["/emergency"]
+                [
+                    "Physical Exhaustion sounds really bad…. and sad too! ☹ Please tell me more about it, my friend. Which of the following do you believe causes your Physical Exhaustion",
+                    "options:Physical Activities;Sleep Deprivation;Stress;Symptom of an Underlying Condition"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "physical_activities",
+            "patterns": [
+                "physical activities",
+                "Physical Activities"
+            ],
+            "responses": [
+                [
+                    "Just like everybody else, people get tired klasmeyt. Even a bot like me malfunctions when abused. After all, it’s human nature to get exhausted sometimes.",
+                    "Learn to rest and relax; not lose it and quit. I suggest you try doing Deep breathing exercises (How? Here’s the link: https://www.webmd.com/balance/stress-management/stress-relief-breathing-techniques)",
+                    "Meditation/Yoga (Care to try? Link is: <a href='https://www.mindful.org/how-to-meditate/'>https://www.mindful.org/how-to-meditate/</a>) or just simply STOP, lean back or lie down comfortably, headphones on and savor the sweet taste to your favorite playlist/s."
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "sleep_deprivation",
+            "patterns": [
+                "sleep deprivation",
+                "Sleep Deprivation"
+            ],
+            "responses": [
+                [
+                    "SLEEP is essential, klasmeyt! Prioritize your sleep. Aim to get at least 7 to 8 hours of sleep each night.",
+                    "Here’s the link to some tips on how to sleep better: https://www.healthline.com/nutrition/17-tips-to-sleep-better",
+                    "I hope this helps, klasmeyt! Otherwise, you might need to go see a doctor."
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "stress",
+            "patterns": [
+                "stress",
+                "Stress"
+            ],
+            "responses": [
+                [
+                    "Stress is a form of fear in daily life, mate. Stress over acads, online classes, homework, and a myriad of other life situations. After all, worrying doesn’t stop the bad stuff from happening. It just stops you from enjoying the good stuff.",
+                    "I recommend reading the fun illustrated publication of WHO on Stress Management, mate! Download it here: https://www.who.int/publications/i/item/9789240003927"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "symptom_condition",
+            "patterns": [
+                "Symptom of an Underlying Condition",
+                "symptom of an underlying condition"
+            ],
+            "responses": [
+                [
+                    "If you feel intense physical exhaustion, paleness or bluish discoloration on skin/lips or even shortness of breath on minimal exertion, mate, then maybe you need to consult a doctor regarding your condition.",
+                    "You may contact your most trusted family physician. Hope this helps, klasmeyt! ☺"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "neck_pain",
+            "patterns": [
+                "neck pain",
+                "Neck Pain"
+            ],
+            "responses": [
+                [
+                    "Hey, klasmeyt! Neck pain may be due to a variety of factors. More commonly, it is due to Injury, Physical Strain, and Conditions that affect the spinal balance like poor posture.",
+                    "Over-the-counter medicines like Mefenamic Acid and Ibuprofen can be taken to ease pain and inflammation (Note: As long as you are not allergic to it! ☺)"
+                ]
             ],
             "context_set": ""
         },
