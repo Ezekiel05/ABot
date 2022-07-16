@@ -89,11 +89,16 @@ let ChatBot = {
                 chat.isOpen = true;
                 ChatBot.cache.functions.save();
                 ChatBot.chat.functions.goToLatestMessages();
+
+                if (ChatBot.chat.sessionExpiration == null) {
+                    ChatBot.chat.functions.messageChatBot("Hi");
+                }
             });
         }
     },
 
     chat: {
+        modal: $("<div>").addClass("chatbot-modal"),
         form: $("<div>").addClass("bootstrap chat-popup"),
         textBox: $("<textarea>")
             .attr("type","text")
@@ -109,12 +114,17 @@ let ChatBot = {
         isOpen: false,
 
         functions: {
+            reset: () => {
+                ChatBot.chat.sessionExpiration = null;
+                ChatBot.chat.messages.html(null);
+                ChatBot.chat.history = [];
+            },
+
             closeChat: () => {
                 let chat = ChatBot.chat;
                 chat.form.css("display", "none");
                 ChatBot.buttons.openChat.removeClass("hidden");
                 chat.isOpen = false;
-                ChatBot.cache.functions.save();
             },
 
             saveMessageToHistory: (buildMessageParams) => {
@@ -289,6 +299,7 @@ let ChatBot = {
                     messageContent.addClass("text-bg-danger");
                 } else if (buildMessageParams.isBot) {
                     messageContent.addClass("text-bg-bot");
+                    ChatBot.chat.functions.parseBotResponse(buildMessageParams);
                 } else {
                     messageContent.addClass("user-message text-bg-user");
                     messageTime.addClass("user");
@@ -339,8 +350,8 @@ let ChatBot = {
                     };
                     
                     ChatBot.chat.functions.saveMessageToHistory(buildMessageParams);
-                    ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
                     ChatBot.chat.functions.saveMessageToApi(buildMessageParams);
+                    ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
                     ChatBot.chat.functions.messageChatBot(messageToSend);
                     textBox.val("");
                 }
@@ -415,12 +426,45 @@ let ChatBot = {
                     error: error
                 };
 
-                ChatBot.chat.functions.parseBotResponse(buildMessageParams);
                 ChatBot.chat.functions.saveMessageToHistory(buildMessageParams);
-                ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
                 ChatBot.chat.functions.saveMessageToApi(buildMessageParams);
-                ChatBot.cache.functions.save();
+                ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
             }
+        },
+
+        buildModal: () => {
+            let modal = ChatBot.chat.modal;
+            let modalContent = $("<div>").addClass("chatbot-modal-content");
+            let modalButtonsContainer = $("<div>").css("float", "right");
+
+            let message = $("<span>").append("Are you sure you want to close chatbot?");
+            let btnYes = $("<button>").addClass("btn btn-primary").append("Yes");
+            let btnNo = $("<button>").addClass("btn btn-secondary").append("No");
+
+            let hideModal = () => {
+                modal.css("display", "none");
+            }
+
+            btnYes.on('click', () => {
+                ChatBot.chat.functions.closeChat();
+                ChatBot.chat.functions.reset();
+                ChatBot.cache.functions.reset();
+                hideModal();
+            });
+
+            btnNo.on('click', () => {
+                hideModal();
+            });
+
+            modalContent.append(message);
+            modalContent.append($("<br/>"));
+
+            modalButtonsContainer.append(btnYes);
+            modalButtonsContainer.append(btnNo);
+            modalContent.append(modalButtonsContainer);
+
+            modal.append(modalContent);
+            ChatBot.chat.form.append(modal);
         },
 
         buildForm: () => {
@@ -524,10 +568,12 @@ let ChatBot = {
 
             cardActionMinimize.on("click", () => {
                 ChatBot.chat.functions.closeChat();
+                ChatBot.cache.functions.save();
             });
 
             cardActionClose.on("click", () => {
-                ChatBot.chat.functions.closeChat();
+                let modal = ChatBot.chat.modal;
+                modal.css("display", "block");
             });
 
             cardActionToggle.on("click", () => {
@@ -552,6 +598,7 @@ let ChatBot = {
         initialize: () => {
             let chat = ChatBot.chat;
             chat.buildForm();
+            chat.buildModal();
             
             chat.textBox.keypress((e) => { 
                 var key = e.which;
@@ -568,10 +615,6 @@ let ChatBot = {
             });
 
             ChatBot.cache.functions.load();
-
-            if (ChatBot.chat.sessionExpiration == null) {
-                ChatBot.chat.functions.messageChatBot("Hi");
-            }
 
             if (ChatBot.chat.isOpen) {
                 ChatBot.chat.form.css("display", "block");
