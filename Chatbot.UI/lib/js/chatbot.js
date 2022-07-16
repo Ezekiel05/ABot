@@ -346,6 +346,67 @@ let ChatBot = {
                 }
             },
 
+            parseBotResponse: (buildMessageParams) => {
+                let optionString = "options:";
+                let urlIndicator = "http";
+                let emailIndicator = "email:";
+
+                let parseButtonOptions = () => {
+                    let optionListString = buildMessageParams.message.replace(optionString, "");
+                    let optionsList = optionListString.split(";");
+                    let optionsButtonList = [];
+
+                    optionsList.forEach(option => {
+                        let button = $("<button>")
+                            .addClass("btn btn-outline-primary")
+                            .addClass("bot-response-option")
+                            .append(option);
+                        optionsButtonList.push(button.prop("outerHTML"));
+                        optionsButtonList.push("  ");
+                    });
+
+                    buildMessageParams.message = optionsButtonList.join("");
+                };
+
+                let parseUrl = () => {
+                    let urlList = buildMessageParams.message.split(" ").filter(u => u.includes(urlIndicator));
+
+                    urlList.forEach(url => {
+                        let urlHtml = $("<a>")
+                            .attr("href", url)
+                            .attr("target", "_blank")
+                            .append(url);
+                            
+                        buildMessageParams.message = buildMessageParams.message.replace(url, urlHtml.prop("outerHTML"));
+                    });
+                };
+
+                let parseEmail = () => {
+                    let emailList = buildMessageParams.message.split(" ").filter(u => u.includes(emailIndicator));
+
+                    emailList.forEach(email => {
+                        let emailString = email.replace("email:", "");
+                        let emailHtml = $("<a>")
+                            .attr("href", "mailto:" + emailString)
+                            .append(emailString);
+                            
+                        buildMessageParams.message = buildMessageParams.message.replace(email, emailHtml.prop("outerHTML"));
+                    });
+                };
+
+                if (buildMessageParams.message.includes(optionString)) {
+                    parseButtonOptions();
+                }
+
+                if (buildMessageParams.message.includes(urlIndicator)) {
+                    parseUrl();
+                }
+
+                if (buildMessageParams.message.includes(emailIndicator)) {
+                    parseEmail();
+                }
+            },
+
             botResponse: (response, error) => {
                 let buildMessageParams = {
                     date: new Date(),
@@ -354,24 +415,7 @@ let ChatBot = {
                     error: error
                 };
 
-                let optionString = "options:";
-                if (response.includes(optionString)) {
-                    let optionListString = response.replace(optionString, "");
-                    let optionsList = optionListString.split(";");
-                    let optionsButtonList = [];
-
-                    optionsList.forEach(option => {
-                        let button = $("<button>")
-                            .addClass("btn btn-outline-primary")
-                            .addClass("bot-response-option");
-                        button.append(option);
-                        optionsButtonList.push(button.prop("outerHTML"));
-                        optionsButtonList.push("  ");
-                    });
-
-                    buildMessageParams.message = optionsButtonList.join("");
-                }
-
+                ChatBot.chat.functions.parseBotResponse(buildMessageParams);
                 ChatBot.chat.functions.saveMessageToHistory(buildMessageParams);
                 ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
                 ChatBot.chat.functions.saveMessageToApi(buildMessageParams);

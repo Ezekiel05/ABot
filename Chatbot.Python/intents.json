@@ -62,8 +62,8 @@
             "responses": [
                 [
                     "Just like everybody else, people get tired klasmeyt. Even a bot like me malfunctions when abused. After all, it’s human nature to get exhausted sometimes.",
-                    "Learn to rest and relax; not lose it and quit. I suggest you try doing Deep breathing exercises (How? Here’s the link: https://www.webmd.com/balance/stress-management/stress-relief-breathing-techniques)",
-                    "Meditation/Yoga (Care to try? Link is: <a href='https://www.mindful.org/how-to-meditate/' target='_blank'>https://www.mindful.org/how-to-meditate/</a>) or just simply STOP, lean back or lie down comfortably, headphones on and savor the sweet taste to your favorite playlist/s."
+                    "Learn to rest and relax; not lose it and quit. I suggest you try doing <b><u>Deep breathing exercises</b></u> (How? Here’s the link: https://www.webmd.com/balance/stress-management/stress-relief-breathing-techniques )",
+                    "<b><u>Meditation/Yoga</b></u> (Care to try? Link is: https://www.mindful.org/how-to-meditate/ ) or just simply STOP, lean back or lie down comfortably, headphones on and savor the sweet taste to your favorite playlist/s."
                 ]
             ],
             "context_set": ""
@@ -119,14 +119,274 @@
             ],
             "responses": [
                 [
-                    "Hey, klasmeyt! Neck pain may be due to a variety of factors. More commonly, it is due to Injury, Physical Strain, and Conditions that affect the spinal balance like poor posture.",
-                    "Over-the-counter medicines like Mefenamic Acid and Ibuprofen can be taken to ease pain and inflammation (Note: As long as you are not allergic to it! ☺)"
+                    "Hey, klasmeyt! Neck pain may be due to a variety of factors. More commonly, it is due to <b>Injury, Physical Strain,</b> and <b>Conditions that affect the spinal balance like poor posture.</b>",
+                    "Over-the-counter medicines like Mefenamic Acid and Ibuprofen can be taken to ease pain and inflammation (Note: As long as you are not allergic to it! ☺)",
+                    "Using heat or ice packs, doing gentle stretches or exercises, resting, and consider Ergonomics!",
+                    "This may just do the trick, klasmeyt! Here is the link: https://www.spine-health.com/video/4-easy-stretches-neck-and-shoulder-pain-video",
+                    "Might be Ergonomics too, klasmeyt! Link here: https://www.nytimes.com/wirecutter/blog/7-things-you-need-for-an-ergonomically-correct-workstation/",
+                    "Do you want to learn more about neck pain, klasmeyt?",
+                    "options:Yes, more about neck pain;No"
                 ]
             ],
             "context_set": ""
         },
         {
-            "tag": "no_response",
+            "tag": "yes_neck_pain",
+            "patterns": [
+                "Yes",
+                "yes",
+                "Yes, more about neck pain"
+            ],
+            "responses": [
+                [
+                    "Oh, klasmeyt! No one wants these to happen to anyone, but in case it escalates, please do note that you need to see your doctor <b>ASAP</b> when neck pain:",
+                    "● Occurs after an accident;",
+                    "● With numbness or tingling in the arms, shoulders or legs;",
+                    "● Headache, dizziness, nausea or vomiting;",
+                    "● Stays the same when resting and moving;",
+                    "● Does not respond to over-the-counter medication and ",
+                    "● Does not lessen after one week",
+                    "Hope this helps, klasmeyt! Ciao! ☺"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "shoulder_pain",
+            "patterns": [
+                "Shoulder Pain",
+                "shoulder pain"
+            ],
+            "responses": [
+                [
+                    "Hola, klasmeyt! Shoulder pain usually comes with neck pain and sometimes low back pain. It is usually due to <b>poor shoulder posture and mechanics, overuse or injury of nearby tendons</b> such as the biceps.",
+                    "Here are some tips for helping shoulder pain get better:",
+                    "● Put ice (wrapped on cloth/ ice bag) on the shoulder area for 15 minutes. Do this 3-4x a day for 2-3 days;",
+                    "● Rest your shoulders for the next few weeks;",
+                    "● Taking Over-the-counter medicines like Mefenamic Acid, and Ibuprofen can be taken to ease pain and inflammation (Note: As long as you are not allergic to it! ☺",
+                    "This may just do the trick, klasmeyt! Here is the link: https://www.spine-health.com/video/4-easy-stretches-neck-and-shoulder-pain-video",
+                    "Might be Ergonomics too, klasmeyt! Link here: https://www.nytimes.com/wirecutter/blog/7-things-you-need-for-an-ergonomically-correct-workstation/",
+                    "Do you want to learn more about shoulder pain?",
+                    "options:Yes, more about shoulder pain;No"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "yes_shoulder_pain",
+            "patterns": [
+                "Yes",
+                "yes",
+                "Yes, more about shoulder pain"
+            ],
+            "responses": [
+                [
+                    "If none of the above does the job, klasmeyt, then maybe you can call your health care provider if you have the following: ",
+                    "● Shoulder pain with a fever, swelling, or redness;",
+                    "● Problems moving the shoulder;",
+                    "● Pain for more than 2 to 4 weeks or even after home remedies/ treatment;",
+                    "● Swelling of the shoulder and",
+                    "● Bruising or bluish discoloration of the skin on the shoulder area.",
+                    "Always hoping for the best for you, take care, klasmeyt!"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "back_pain",
+            "patterns": [
+                "Back Pain",
+                "back pain"
+            ],
+            "responses": [
+                [
+                    "Legend has it that 87% of young people have back pain…the other 13% have no computer! LOL. Kidding aside, klasmeyt. Here is a link on the Myths and Facts in Back Pain: https://www.webmd.com/back-pain/ss/slideshow-back-pain-mistakes",
+                    "Do you like to learn more about this, klasmeyt?",
+                    "options:Yes, more about back pain;No"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "yes_back_pain",
+            "patterns": [
+                "Yes",
+                "yes",
+                "Yes, more about back pain"
+            ],
+            "responses": [
+                [
+                    "Back pain, klasmeyt, is commonly due to <b>overuse or improper performance of the aforementioned activities, poor conditioning of the muscles that support the back, Obesity, and Stress.</b> Most cases of low back pain are not serious and usually respond to simple treatments and will feel better after 1-6 weeks.",
+                    "Here’s a link to back pain exercises for relief and strengthening exercises: https://www.onhealth.com/content/1/exercises_low_back_pain and https://www.medicalnewstoday.com/articles/323204#strengthening-exercises",
+                    "And hey! Check out the signs that it’s time to call a doctor for back pain:"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "muscle_pain",
+            "patterns": [
+                "Muscle Pain",
+                "muscle pain"
+            ],
+            "responses": [
+                [
+                    "Did you know that humans like you have about <b>600</b> body muscles? These muscles’ predominant function is contractibility, which is responsible for MOVEMENT. Nearly all movement in the body is the result of <b>muscle contraction</b>, which explains why MUSCLE ACHES (Myalgia) are extremely common.",
+                    "<b>Overuse</b> or <b>injury</b> is the most common cause of muscle aches. <b>Too much stress, tension,</b> or <b>physical activities</b> causes it too!",
+                    "Would you like some of my recommendations to ease your muscle pain, klasmeyt?",
+                    "options:Yes, more about muscle pain;No"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "yes_muscle_pain",
+            "patterns": [
+                "Yes",
+                "yes",
+                "Yes, more about muscle pain"
+            ],
+            "responses": [
+                [
+                    "Muscle aches often respond well to <b>home treatment.</b> You can try the following measures can be taken to relieve muscle discomfort from injuries and overuse:",
+                    "● Resting the body area where you’re experiencing pains;",
+                    "● Taking over-the-counter medicines such as Ibuprofen and Mefenamic Acid;",
+                    "● Applying cold compress to help relieve pain and reduce inflammation;",
+                    "● Gently stretching the muscles;",
+                    "● Avoiding high-impact activities until muscle pain goes away;",
+                    "● Avoiding weight lifting until the muscle pain is resolved and",
+                    "● Doing stress-relieving activities such as yoga and meditation to relieve tension.",
+                    "As a rule of thumb, klasmeyt, you should <b>see your doctor</b> if your muscle pain doesn’t resolve after a few days’ worth of homecare and rest! ☺",
+                    "Would you like other recommendations, klasmeyt?",
+                    "options:Yes, recommendations about muscle pain;No"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "yes_muscle_pain_recommendations",
+            "patterns": [
+                "Yes",
+                "yes",
+                "Yes, recommendations about muscle pain"
+            ],
+            "responses": [
+                [
+                    "Here are some tips for <b>preventing</b> sore muscles, klasmeyt!",
+                    "● Stretch your muscles before engaging in physical activity and after workouts;",
+                    "● Incorporate warmup and cooldown into your exercise sessions;",
+                    "● Stay hydrated especially when active;",
+                    "● Engage in regular exercise to help promote optimal muscle tone;",
+                    "● Get up and stretch regularly when working at a desk/ infront of the computer."
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "headache",
+            "patterns": [
+                "Headache",
+                "headache"
+            ],
+            "responses": [
+                [
+                    "According to an Arab proverb, “Every head has its own headache”.  Headaches are a very common condition that most people will experience many times during their lives. It ranges from mild to debilitating severe headaches. There is also a wide array of factors that trigger headaches.",
+                    "Here’s the link to learn more about <b>Headache:</b> https://www.webmd.com/migraines-headaches/migraines-headaches-basics",
+                    "Would you like to learn more, klasmeyt?",
+                    "options:Yes, more about headache;No"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "yes_headache",
+            "patterns": [
+                "Yes",
+                "yes",
+                "Yes, more about headache"
+            ],
+            "responses": [
+                [
+                    "Found on this link, klasmeyt is a good read on when to worry about a headache: https://www.healthline.com/health/headache/when-to-worry-about-a-headache"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "eyestrain_fatigue",
+            "patterns": [
+                "Eyestrain / Fatigue",
+                "Eyestrain/Fatigue",
+                "eyestrain/fatigue",
+                "Eyestrain or Fatigue",
+                "eyestrain or fatigue"
+            ],
+            "responses": [
+                [
+                    "It’s when your eyes feel tired or irritated after focusing intensely on an activity like viewing a computer screen for a long period of time--- that’s exactly what <b>EYESTRAIN</b> is, klasmeyt!",
+                    "Eyestrains have become more frequent in this digital age which is caused by prolonged use of digital devices like computers and smartphones better known as <b>Computer Vision Syndrome</b> or <b>Digital Eyestrain.</b>",
+                    "Do you want to learn more about the causes of eyestrain, klasmeyt?",
+                    "options:Yes, more about Eyestrain / Fatigue;No"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "yes_eyestrain_fatigue",
+            "patterns": [
+                "Yes",
+                "yes",
+                "Yes, more about Eyestrain / Fatigue"
+            ],
+            "responses": [
+                [
+                    "NOTE: Other <b>Common Causes of Eyestrain</b> include:",
+                    "● Prolonged focusing on a single task like driving, reading;",
+                    "● Being in an inadequately lit environment (too dim/ too bright);",
+                    "● Experiencing poor vision or eye problems like dry eyes;",
+                    "● Poor posture when viewing a digital device; Holding it too close or too far to eyes",
+                    "● Failing to blink as often as normal (Normally, 15-30 blinks per minute);",
+                    "● Exposure to extended amounts of blue light and viewing a screen that has improper lighting.",
+                    "Aha! If relationships have a 3-month rule, there is a 20-20-20 rule in preventing Eyestrain! Sounds interesting, eh? Here’s the link to <b>Tips for Prevention of Digital Eyestrain:</b> https://www.webmd.com/eye-health/prevent-digital-eyestrain",
+                    "This ain’t EO, but I must say--LOVE YOUR EYES! ☺"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "scheduling_appointment",
+            "patterns": [
+                "Scheduling appointment",
+                "Schedule appointment",
+                "How to schedule an appointment"
+            ],
+            "responses": [
+                [
+                    "Klasmeyt, if you have concerns about your physical discomfort, a teleconsultation appointment with our University physicians can be booked through arranging an appointment with the Center for Health Services by sending an email to email:healthservices@adamson.edu.ph using your official Adamson University email.",
+                    "You will receive a confirmation email asking you to accomplish a Google Form to be used as a reference for your consultation.",
+                    "An invitation indicating the exact time and date of your consultation along with the Google Meet link will be sent to the email address you used to set the appointment.",
+                    "Click on the Google Meet invitation link and confer with one of our University physicians.",
+                    "Please note that use the meeting link ONLY during the specified date and time to avoid possible duplication and/or cancellation of the registered session.",
+                    "Carry on, klasmeyt! ☺"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "response_no",
+            "patterns": [
+                "No",
+                "no"
+            ],
+            "responses": [
+                [
+                    "Hope this helps, klasmeyt! Ciao! ☺"
+                ]
+            ],
+            "context_set": ""
+        },
+        {
+            "tag": "unknown_response",
             "patterns": [
                 ""
             ],
