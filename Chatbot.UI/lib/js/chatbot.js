@@ -118,6 +118,7 @@ let ChatBot = {
                 ChatBot.chat.sessionExpiration = null;
                 ChatBot.chat.messages.html(null);
                 ChatBot.chat.history = [];
+                ChatBot.chat.textBox.val("");
             },
 
             closeChat: () => {
