@@ -72,15 +72,8 @@ let ChatBot = {
 
         initialize: () => {
             let chat = ChatBot.chat;
-
             let body = $("body");
-            let icon = $("<i>");
-
             let openChat = ChatBot.buttons.openChat;
-            let openIcon = icon.clone();
-            openIcon.addClass("fa-solid fa-message");
-            openChat.append(openIcon);
-
             body.append(openChat); 
 
             openChat.off("click").on("click", () => {
