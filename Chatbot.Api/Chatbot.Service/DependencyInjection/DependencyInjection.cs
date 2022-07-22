@@ -7,6 +7,7 @@ namespace Chatbot.Service
         public static void RegisterServices(this IServiceCollection services)
         {
             services.AddScoped<IMessageService, MessageService>();
+            services.AddScoped<IIntentService, IntentService>();
         }
     }
 }
