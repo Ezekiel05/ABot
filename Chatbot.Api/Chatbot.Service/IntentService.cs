@@ -23,6 +23,11 @@ namespace Chatbot.Service
             return await _context.Intents.ToListAsync();
         }
 
+        public async Task<Intent> Get(int intentId)
+        {
+            return await _context.Intents.FindAsync(intentId);
+        }
+
         public async Task<bool> Save(Intent intentToSave)
         {
             Intent existingIntent = await _context.Intents.FindAsync(intentToSave.Id);
@@ -55,9 +60,9 @@ namespace Chatbot.Service
                 _context.Intents.Remove(intentToDelete);
             }
 
-            int savedEntry = await _context.SaveChangesAsync();
+            int deletedEntry = await _context.SaveChangesAsync();
 
-            return savedEntry > 0;
+            return deletedEntry > 0;
         }
     }
 }
