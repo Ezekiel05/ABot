@@ -3,6 +3,7 @@ using Chatbot.Model;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Chatbot.Service
@@ -22,6 +23,11 @@ namespace Chatbot.Service
         public async Task<IList<Message>> GetAll()
         {
             return await _context.Messages.ToListAsync();
+        }
+
+        public async Task<IList<Message>> GetByDateRange(DateTime startDate, DateTime endDate)
+        {
+            return await _context.Messages.Where(m => m.MessageDate > startDate && m.MessageDate < endDate).ToListAsync();
         }
 
         public async Task<bool> Save(Message message)
