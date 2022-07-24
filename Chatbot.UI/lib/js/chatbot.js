@@ -278,6 +278,7 @@ let ChatBot = {
             },
 
             buildMessageToDisplay: (buildMessageParams) => {
+                buildMessageParams.displayMessage = buildMessageParams.message;
                 let chatMessages = ChatBot.chat.messages;
                 let chatMessagePill = $("<div>").addClass("col-md-12 chat-message-pill");
                 let messageChatHead = $("<span>").addClass("chat-head-dot");
@@ -299,7 +300,7 @@ let ChatBot = {
                     messageTime.addClass("user");
                 }
                 
-                messageContent.html(buildMessageParams.message);
+                messageContent.html(buildMessageParams.displayMessage);
 
                 if (buildMessageParams.isBot) {
                     messageContentDiv.addClass("is-bot-message");
@@ -357,7 +358,7 @@ let ChatBot = {
                 let emailIndicator = "email:";
 
                 let parseButtonOptions = () => {
-                    let optionListString = buildMessageParams.message.replace(optionString, "");
+                    let optionListString = buildMessageParams.displayMessage.replace(optionString, "");
                     let optionsList = optionListString.split(";");
                     let optionsButtonList = [];
 
@@ -370,11 +371,11 @@ let ChatBot = {
                         optionsButtonList.push("  ");
                     });
 
-                    buildMessageParams.message = optionsButtonList.join("");
+                    buildMessageParams.displayMessage = optionsButtonList.join("");
                 };
 
                 let parseUrl = () => {
-                    let urlList = buildMessageParams.message.split(" ").filter(u => u.includes(urlIndicator));
+                    let urlList = buildMessageParams.displayMessage.split(" ").filter(u => !u.includes("</a>") && u.includes(urlIndicator));
 
                     urlList.forEach(url => {
                         let urlHtml = $("<a>")
@@ -382,12 +383,12 @@ let ChatBot = {
                             .attr("target", "_blank")
                             .append(url);
                             
-                        buildMessageParams.message = buildMessageParams.message.replace(url, urlHtml.prop("outerHTML"));
+                        buildMessageParams.displayMessage = buildMessageParams.displayMessage.replace(url, urlHtml.prop("outerHTML"));
                     });
                 };
 
                 let parseEmail = () => {
-                    let emailList = buildMessageParams.message.split(" ").filter(u => u.includes(emailIndicator));
+                    let emailList = buildMessageParams.displayMessage.split(" ").filter(u => u.includes(emailIndicator));
 
                     emailList.forEach(email => {
                         let emailString = email.replace("email:", "");
@@ -395,7 +396,7 @@ let ChatBot = {
                             .attr("href", "mailto:" + emailString)
                             .append(emailString);
                             
-                        buildMessageParams.message = buildMessageParams.message.replace(email, emailHtml.prop("outerHTML"));
+                        buildMessageParams.displayMessage = buildMessageParams.displayMessage.replace(email, emailHtml.prop("outerHTML"));
                     });
                 };
 
