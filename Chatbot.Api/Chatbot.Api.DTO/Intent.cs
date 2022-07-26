@@ -2,9 +2,10 @@
 
 namespace Chatbot.Api.DTO
 {
-    public class Intent : Model.Intent
+    public class Intent
     {
-        public IList<string> Patterns { get; set; }
-        public IList<IList<string>> Responses { get; set; }
+        public string Tag { get; set; }
+        public List<string> Patterns { get; set; }
+        public List<List<string>> Responses { get; set; }
     }
 }
