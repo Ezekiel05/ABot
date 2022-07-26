@@ -37,6 +37,7 @@ namespace Chatbot.Service
                 Intent intentToAdd = new Intent
                 {
                     Tag = intent.Tag,
+                    Patterns = patterns.Where(pattern => pattern.IntentId == intent.Id).Select(pattern => pattern.Text).ToList(),
                     Responses = responses.Where(resp => resp.IntentId == intent.Id)
                                          .Select(resp => 
                                             responseContents.Where(cont => cont.ResponseId == resp.Id)
@@ -44,8 +45,7 @@ namespace Chatbot.Service
                                                             .Select(cont => cont.ResponseText)
                                                             .ToList()
                                          )
-                                         .ToList(),
-                    Patterns = patterns.Where(pattern => pattern.IntentId == intent.Id).Select(pattern => pattern.Text).ToList()
+                                         .ToList()
                 };
 
                 intentsWithResponses.Add(intentToAdd);
@@ -56,7 +56,47 @@ namespace Chatbot.Service
 
         public async Task<bool> BulkSave(IList<Intent> intents)
         {
-            throw new System.NotImplementedException();
+            if (intents.Count <= 0)
+            {
+                return false;
+            }
+
+            intents.ToList().ForEach(intent =>
+            {
+                Model.Intent savedIntent = new Model.Intent { Tag = intent.Tag };
+                Task.Run(async() => savedIntent = await _intentService.Save(savedIntent)).Wait();
+
+                intent.Patterns.ToList().ForEach(pattern =>
+                {
+                    Model.Pattern savedPattern = new Model.Pattern
+                    {
+                        IntentId = savedIntent.Id,
+                        Text = pattern
+                    };
+
+                    Task.Run(async () => savedPattern = await _patternService.Save(savedPattern)).Wait();
+                });
+
+                intent.Responses.ToList().ForEach(response =>
+                {
+                    Model.Response savedResponse = new Model.Response { IntentId = savedIntent.Id };
+                    Task.Run(async () => savedResponse = await _responseService.Save(savedResponse)).Wait();
+
+                    for (int i = 0; i < response.Count; i++)
+                    {
+                        Model.ResponseContent savedContent = new Model.ResponseContent
+                        {
+                            OrderIndex = i + 1,
+                            ResponseId = savedResponse.Id,
+                            ResponseText = response[i]
+                        };
+
+                        Task.Run(async () => savedContent = await _responseService.SaveContent(savedContent)).Wait();
+                    }
+                });
+            });
+
+            return true;
         }
     }
 }
