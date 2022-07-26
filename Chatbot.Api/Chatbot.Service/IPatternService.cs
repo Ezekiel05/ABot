@@ -1,0 +1,15 @@
+﻿using Chatbot.Model;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace Chatbot.Service
+{
+    public interface IPatternService
+    {
+        Task<IList<Pattern>> GetAll();
+        Task<Pattern> Get(int patternId);
+        Task<IList<Pattern>> GetByIntentId(int intentId);
+        Task<int> Save(Pattern patternToSave);
+        Task<bool> Delete(int patternId);
+    }
+}
