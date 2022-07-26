@@ -36,7 +36,7 @@ namespace Chatbot.Api
             services.AddScoped<ChatbotDbContext>();
 
             services.RegisterServices();
-            services.AddControllers();
+            services.AddControllers().AddNewtonsoftJson();
             services.AddSwaggerGen();
         }
 
