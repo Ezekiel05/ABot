@@ -1,3 +1,4 @@
+import os
 import nltk
 from nltk.stem.lancaster import LancasterStemmer
 stemmer = LancasterStemmer()
@@ -115,16 +116,27 @@ def chat():
 
         print(random.choice(responses))
 
+def reset():
+    if os.path.exists("modelAndDataFiles\checkpoint"):
+        os.remove("modelAndDataFiles\checkpoint")
+    if os.path.exists("modelAndDataFiles\data.pickle"):
+        os.remove("modelAndDataFiles\data.pickle")
+    if os.path.exists("modelAndDataFiles\model.tflearn.data-00000-of-00001"):
+        os.remove("modelAndDataFiles\model.tflearn.data-00000-of-00001")
+    if os.path.exists("modelAndDataFiles\model.tflearn.index"):
+        os.remove("modelAndDataFiles\model.tflearn.index")
+    if os.path.exists("modelAndDataFiles\model.tflearn.meta"):
+        os.remove("modelAndDataFiles\model.tflearn.meta")
 
 def messageChatBot(message):
-    returnMessage = ""
+    returnMessages = ""
     results = model.predict([bag_of_words(message, words)])
     results_index = numpy.argmax(results)
     tag = labels[results_index]
 
-    for tg in data["intents"]:
-        if tg['tag'] == tag:
-            responses = tg['responses']
+    for intent in data["intents"]:
+        if intent['tag'] == tag:
+            responses = intent['responses']
     
-    returnMessage = random.choice(responses)
-    return returnMessage
+    returnMessages = random.choice(responses)
+    return {"tag": tag, "responses": returnMessages}
