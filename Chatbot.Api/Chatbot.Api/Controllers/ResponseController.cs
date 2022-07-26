@@ -43,11 +43,29 @@ namespace Chatbot.Api.Controllers
             return Ok(savedEntryId);
         }
 
+        [HttpPost]
+        [Route("content")]
+        public async Task<IActionResult> Post([FromBody] ResponseContent responseContent)
+        {
+            int savedEntryId = await _responseService.SaveContent(responseContent);
+
+            return Ok(savedEntryId);
+        }
+
         [HttpDelete]
         [Route("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             bool isDeleted = await _responseService.Delete(id);
+
+            return Ok(isDeleted);
+        }
+
+        [HttpDelete]
+        [Route("content/{responseContentId}")]
+        public async Task<IActionResult> DeleteContent(int responseContentId)
+        {
+            bool isDeleted = await _responseService.DeleteContent(responseContentId);
 
             return Ok(isDeleted);
         }
