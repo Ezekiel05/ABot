@@ -58,6 +58,24 @@ namespace Chatbot.DatabaseMigration.Migrations
                     b.ToTable("Messages");
                 });
 
+            modelBuilder.Entity("Chatbot.Model.Pattern", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("IntentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Patterns");
+                });
+
             modelBuilder.Entity("Chatbot.Model.Response", b =>
                 {
                     b.Property<int>("Id")
@@ -71,6 +89,27 @@ namespace Chatbot.DatabaseMigration.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Responses");
+                });
+
+            modelBuilder.Entity("Chatbot.Model.ResponseContent", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("OrderIndex")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ResponseId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ResponseText")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ResponseContents");
                 });
 #pragma warning restore 612, 618
         }
