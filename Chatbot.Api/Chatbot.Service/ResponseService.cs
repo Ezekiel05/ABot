@@ -34,6 +34,16 @@ namespace Chatbot.Service
             return await _context.Responses.Where(r => r.IntentId == intentId).ToListAsync();
         }
 
+        public async Task<IList<ResponseContent>> GetAllContents()
+        {
+            return await _context.ResponseContents.ToListAsync();
+        }
+
+        public async Task<IList<ResponseContent>> GetContents(int responseId)
+        {
+            return await _context.ResponseContents.Where(r => r.ResponseId == responseId).ToListAsync();
+        }
+
         public async Task<int> Save(Response responseToSave)
         {
             Response existingResponse = await _context.Responses.FindAsync(responseToSave.Id);
@@ -52,6 +62,26 @@ namespace Chatbot.Service
             return responseToSave.Id;
         }
 
+        public async Task<int> SaveContent(ResponseContent responseContentToSave)
+        {
+            ResponseContent existingResponseContent = await _context.ResponseContents.FindAsync(responseContentToSave.Id);
+
+            if (existingResponseContent == null)
+            {
+                _context.ResponseContents.Add(responseContentToSave);
+            }
+            else
+            {
+                existingResponseContent.OrderIndex = responseContentToSave.OrderIndex;
+                existingResponseContent.ResponseId = responseContentToSave.ResponseId;
+                existingResponseContent.ResponseText = responseContentToSave.ResponseText;
+            }
+
+            await _context.SaveChangesAsync();
+
+            return responseContentToSave.Id;
+        }
+
         public async Task<bool> Delete(int responseId)
         {
             Response responseToDelete = await _context.Responses.FindAsync(responseId);
@@ -63,6 +93,24 @@ namespace Chatbot.Service
             else
             {
                 _context.Responses.Remove(responseToDelete);
+            }
+
+            int deletedEntry = await _context.SaveChangesAsync();
+
+            return deletedEntry > 0;
+        }
+
+        public async Task<bool> DeleteContent(int responseContentId)
+        {
+            ResponseContent responseContentToDelete = await _context.ResponseContents.FindAsync(responseContentId);
+
+            if (responseContentToDelete == null)
+            {
+                return false;
+            }
+            else
+            {
+                _context.ResponseContents.Remove(responseContentToDelete);
             }
 
             int deletedEntry = await _context.SaveChangesAsync();
