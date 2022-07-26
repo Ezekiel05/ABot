@@ -8,7 +8,5 @@ namespace Chatbot.Model
 
         [ForeignKey("Intent")]
         public int IntentId { get; set; }
-        public Intent Intent { get; set; }
-        public string ResponseText { get; set; }
     }
 }
