@@ -34,7 +34,7 @@ namespace Chatbot.Service
             return await _context.Patterns.Where(pattern => pattern.IntentId == intentId).ToListAsync();
         }
 
-        public async Task<int> Save(Pattern patternToSave)
+        public async Task<Pattern> Save(Pattern patternToSave)
         {
             Pattern existingPattern = await _context.Patterns.FindAsync(patternToSave.Id);
 
@@ -50,7 +50,7 @@ namespace Chatbot.Service
 
             await _context.SaveChangesAsync();
 
-            return patternToSave.Id;
+            return patternToSave;
         }
 
         public async Task<bool> Delete(int patternId)

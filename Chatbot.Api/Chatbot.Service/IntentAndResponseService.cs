@@ -53,5 +53,10 @@ namespace Chatbot.Service
 
             return intentsWithResponses;
         }
+
+        public async Task<bool> BulkSave(IList<Intent> intents)
+        {
+            throw new System.NotImplementedException();
+        }
     }
 }

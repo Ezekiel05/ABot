@@ -9,7 +9,7 @@ namespace Chatbot.Service
         Task<IList<Pattern>> GetAll();
         Task<Pattern> Get(int patternId);
         Task<IList<Pattern>> GetByIntentId(int intentId);
-        Task<int> Save(Pattern patternToSave);
+        Task<Pattern> Save(Pattern patternToSave);
         Task<bool> Delete(int patternId);
     }
 }

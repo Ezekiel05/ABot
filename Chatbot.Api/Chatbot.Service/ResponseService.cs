@@ -44,7 +44,7 @@ namespace Chatbot.Service
             return await _context.ResponseContents.Where(r => r.ResponseId == responseId).ToListAsync();
         }
 
-        public async Task<int> Save(Response responseToSave)
+        public async Task<Response> Save(Response responseToSave)
         {
             Response existingResponse = await _context.Responses.FindAsync(responseToSave.Id);
 
@@ -59,10 +59,10 @@ namespace Chatbot.Service
 
             await _context.SaveChangesAsync();
 
-            return responseToSave.Id;
+            return responseToSave;
         }
 
-        public async Task<int> SaveContent(ResponseContent responseContentToSave)
+        public async Task<ResponseContent> SaveContent(ResponseContent responseContentToSave)
         {
             ResponseContent existingResponseContent = await _context.ResponseContents.FindAsync(responseContentToSave.Id);
 
@@ -79,7 +79,7 @@ namespace Chatbot.Service
 
             await _context.SaveChangesAsync();
 
-            return responseContentToSave.Id;
+            return responseContentToSave;
         }
 
         public async Task<bool> Delete(int responseId)
