@@ -34,7 +34,7 @@ namespace Chatbot.Service
             return await _context.Responses.Where(r => r.IntentId == intentId).ToListAsync();
         }
 
-        public async Task<bool> Save(Response responseToSave)
+        public async Task<int> Save(Response responseToSave)
         {
             Response existingResponse = await _context.Responses.FindAsync(responseToSave.Id);
 
@@ -45,12 +45,11 @@ namespace Chatbot.Service
             else
             {
                 existingResponse.IntentId = responseToSave.IntentId;
-                existingResponse.ResponseText = responseToSave.ResponseText;
             }
 
-            int savedEntry = await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
 
-            return savedEntry > 0;
+            return responseToSave.Id;
         }
 
         public async Task<bool> Delete(int responseId)

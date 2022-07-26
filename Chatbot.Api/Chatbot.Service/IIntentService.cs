@@ -8,7 +8,7 @@ namespace Chatbot.Service
     {
         Task<IList<Intent>> GetAll();
         Task<Intent> Get(int intentId);
-        Task<bool> Save(Intent intentToSave);
+        Task<int> Save(Intent intentToSave);
         Task<bool> Delete(int intentId);
     }
 }

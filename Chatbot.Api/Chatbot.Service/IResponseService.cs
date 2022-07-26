@@ -9,7 +9,7 @@ namespace Chatbot.Service
         Task<IList<Response>> GetAll();
         Task<Response> Get(int responseId);
         Task<IList<Response>> GetByIntentId(int intentId);
-        Task<bool> Save(Response responseToSave);
+        Task<int> Save(Response responseToSave);
         Task<bool> Delete(int responseId);
     }
 }

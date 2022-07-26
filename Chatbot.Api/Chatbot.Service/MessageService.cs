@@ -30,12 +30,14 @@ namespace Chatbot.Service
             return await _context.Messages.Where(m => m.MessageDate > startDate && m.MessageDate < endDate).ToListAsync();
         }
 
-        public async Task<bool> Save(Message message)
+        public async Task<int> Save(Message message)
         {
             message.MessageDate = DateTime.Now;
             _context.Messages.Add(message);
 
-            return (await _context.SaveChangesAsync()) > 0;
+            await _context.SaveChangesAsync();
+
+            return message.Id;
         }
     }
 }

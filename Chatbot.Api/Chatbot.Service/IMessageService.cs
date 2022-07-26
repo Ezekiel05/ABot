@@ -9,6 +9,6 @@ namespace Chatbot.Service
     {
         Task<IList<Message>> GetAll();
         Task<IList<Message>> GetByDateRange(DateTime startDate, DateTime endDate);
-        Task<bool> Save(Message message);
+        Task<int> Save(Message message);
     }
 }
