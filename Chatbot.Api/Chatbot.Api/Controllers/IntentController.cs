@@ -38,9 +38,9 @@ namespace Chatbot.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] Intent intent)
         {
-            int savedEntryId = await _intentService.Save(intent);
+            Intent savedEntry = await _intentService.Save(intent);
 
-            return Ok(savedEntryId);
+            return Ok(savedEntry);
         }
 
         [HttpDelete]

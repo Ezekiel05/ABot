@@ -38,18 +38,18 @@ namespace Chatbot.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] Response response)
         {
-            int savedEntryId = await _responseService.Save(response);
+            Response savedEntry = await _responseService.Save(response);
 
-            return Ok(savedEntryId);
+            return Ok(savedEntry);
         }
 
         [HttpPost]
         [Route("content")]
         public async Task<IActionResult> Post([FromBody] ResponseContent responseContent)
         {
-            int savedEntryId = await _responseService.SaveContent(responseContent);
+            ResponseContent savedEntry = await _responseService.SaveContent(responseContent);
 
-            return Ok(savedEntryId);
+            return Ok(savedEntry);
         }
 
         [HttpDelete]
