@@ -26,9 +26,6 @@ namespace Chatbot.DatabaseMigration.Migrations
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<string>("Patterns")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("Tag")
                         .HasColumnType("nvarchar(max)");
 
@@ -71,23 +68,9 @@ namespace Chatbot.DatabaseMigration.Migrations
                     b.Property<int>("IntentId")
                         .HasColumnType("int");
 
-                    b.Property<string>("ResponseText")
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("IntentId");
-
                     b.ToTable("Responses");
-                });
-
-            modelBuilder.Entity("Chatbot.Model.Response", b =>
-                {
-                    b.HasOne("Chatbot.Model.Intent", "Intent")
-                        .WithMany()
-                        .HasForeignKey("IntentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
