@@ -21,9 +21,18 @@ namespace Chatbot.Api.Controllers
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-            IList<Response> intents = await _responseService.GetAll();
+            IList<Response> responses = await _responseService.GetAll();
 
-            return Ok(intents);
+            return Ok(responses);
+        }
+
+        [HttpGet]
+        [Route("content")]
+        public async Task<IActionResult> GetContents()
+        {
+            IList<ResponseContent> responseContents = await _responseService.GetAllContents();
+
+            return Ok(responseContents);
         }
 
         [HttpGet]
@@ -33,6 +42,15 @@ namespace Chatbot.Api.Controllers
             Response response = await _responseService.Get(id);
 
             return Ok(response);
+        }
+
+        [HttpGet]
+        [Route("content/{id}")]
+        public async Task<IActionResult> GetContents(int id)
+        {
+            IList<ResponseContent> responseContents = await _responseService.GetContents(id);
+
+            return Ok(responseContents);
         }
 
         [HttpPost]
