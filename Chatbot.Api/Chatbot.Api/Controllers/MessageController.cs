@@ -46,9 +46,9 @@ namespace Chatbot.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] Message message)
         {
-            bool isSaved = await _messageService.Save(message);
+            int savedEntryId = await _messageService.Save(message);
 
-            return Ok(isSaved);
+            return Ok(savedEntryId);
         }
     }
 }
