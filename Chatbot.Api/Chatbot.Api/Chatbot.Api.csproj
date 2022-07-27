@@ -2,7 +2,6 @@
 
   <PropertyGroup>
     <TargetFramework>netcoreapp3.1</TargetFramework>
-	  <AspNetCoreHostingModel>OutOfProcess</AspNetCoreHostingModel>
     <UserSecretsId>dda97aff-e829-436a-93e9-b2ae71f25c51</UserSecretsId>
   </PropertyGroup>
 
