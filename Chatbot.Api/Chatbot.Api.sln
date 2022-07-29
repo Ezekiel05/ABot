@@ -13,6 +13,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Chatbot.DatabaseMigration",
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Chatbot.Api.DTO", "Chatbot.Api.DTO\Chatbot.Api.DTO.csproj", "{1E73A009-D297-4F9A-9965-6A050CA52E2B}"
 EndProject
+Project("{9092AA53-FB77-4645-B42D-1CCCA6BD08BD}") = "Chatbot.Manager.UI", "Chatbot.Manager.UI\Chatbot.Manager.UI.njsproj", "{38CC95AE-2E7C-4760-9C99-CFEA256C4E98}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{1E73A009-D297-4F9A-9965-6A050CA52E2B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1E73A009-D297-4F9A-9965-6A050CA52E2B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1E73A009-D297-4F9A-9965-6A050CA52E2B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{38CC95AE-2E7C-4760-9C99-CFEA256C4E98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38CC95AE-2E7C-4760-9C99-CFEA256C4E98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38CC95AE-2E7C-4760-9C99-CFEA256C4E98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38CC95AE-2E7C-4760-9C99-CFEA256C4E98}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
