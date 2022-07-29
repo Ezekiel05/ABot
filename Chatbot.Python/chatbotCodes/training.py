@@ -12,8 +12,16 @@ import pickle
 
 from tensorflow.python.framework import ops
 
-with open("intents.json", encoding="utf8") as file:
-    data = json.load(file)
+import requests
+import json
+response_API = requests.get('http://localhost/chatbotapi/IntentAndResponse')
+#print(response_API.status_code)
+
+if response_API.status_code == 200:
+    data = response_API.json()
+else:
+    with open("intents.json", encoding="utf8") as file:
+        data = json.load(file)
 
 try:
     with open("modelAndDataFiles\data.pickle", "rb") as f:
