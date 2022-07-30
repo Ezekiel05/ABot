@@ -1,6 +1,6 @@
 import { apiConnect } from '../router/apiConnect'
 
-const chatbotApiURL = "http://localhost/Chatbot";
+const chatbotApiURL = "http://localhost/ChatbotApi";
 
 const chatbotApi = {
   Chatbot: {
@@ -15,6 +15,23 @@ const chatbotApi = {
     Reset: () => {
       let endpoint = "/Reset";
       return apiConnect.Get(chatbotApiURL + endpoint);
+    }
+  },
+
+  Message: {
+    GetAll: () => {
+      let endpoint = "/Message";
+      return apiConnect.Get(chatbotApiURL + endpoint);
+    },
+    GetByPaginatedDateRange: (startDate, endDate, options) => {
+      let endpoint = "/Message/";
+
+      if (startDate && endDate) {
+        let range = "(" + startDate + ')-(' + endDate + ")";
+        return apiConnect.Post(chatbotApiURL + endpoint + range, options);
+      }
+
+      return apiConnect.Post(chatbotApiURL + endpoint + "paginated", options);
     }
   },
 
