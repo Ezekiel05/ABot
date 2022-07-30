@@ -25,9 +25,89 @@ namespace Chatbot.Service
             return await _context.Messages.ToListAsync();
         }
 
+        public async Task<Api.DTO.Pagination.PaginationResult> GetAllPaginated(Api.DTO.Pagination.PaginationOptions options)
+        {
+            IQueryable<Message> messages = _context.Messages;
+
+            return await PaginationResult(messages, options);
+        }
+
         public async Task<IList<Message>> GetByDateRange(DateTime startDate, DateTime endDate)
         {
             return await _context.Messages.Where(m => m.MessageDate > startDate && m.MessageDate < endDate).ToListAsync();
+        }
+
+        public async Task<Api.DTO.Pagination.PaginationResult> GetByDateRangePaginated(DateTime startDate, DateTime endDate, Api.DTO.Pagination.PaginationOptions options)
+        {
+            IQueryable<Message> messages = _context.Messages.Where(m => m.MessageDate > startDate && m.MessageDate < endDate);
+
+            return await PaginationResult(messages, options);
+        }
+
+        private async Task<Api.DTO.Pagination.PaginationResult> PaginationResult(IQueryable<Message> messages, Api.DTO.Pagination.PaginationOptions options)
+        {
+            int count = messages.Count();
+
+            string sortBy = options.SortBy.FirstOrDefault();
+            bool sortDesc = options.SortDesc.FirstOrDefault();
+
+            if (!string.IsNullOrEmpty(sortBy))
+            {
+                switch (sortBy)
+                {
+                    case "id":
+                        messages = sortDesc ?
+                            messages.OrderByDescending(o => o.Id) :
+                            messages.OrderBy(o => o.Id);
+                        break;
+
+                    case "studentId":
+                        messages = sortDesc ?
+                            messages.OrderByDescending(o => o.StudentId) :
+                            messages.OrderBy(o => o.StudentId);
+                        break;
+
+                    case "chatMessage":
+                        messages = sortDesc ?
+                            messages.OrderByDescending(o => o.ChatMessage) :
+                            messages.OrderBy(o => o.ChatMessage);
+                        break;
+
+                    case "isBot":
+                        messages = sortDesc ?
+                            messages.OrderByDescending(o => o.IsBot) :
+                            messages.OrderBy(o => o.IsBot);
+                        break;
+
+                    case "messageDateString":
+                        messages = sortDesc ?
+                            messages.OrderByDescending(o => o.MessageDate) :
+                            messages.OrderBy(o => o.MessageDate);
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+
+            IList<Api.DTO.Message> results = await messages
+                .Skip((options.Page - 1) * options.ItemsPerPage)
+                .Take(options.ItemsPerPage)
+                .Select(message => new Api.DTO.Message
+                {
+                    Id = message.Id,
+                    StudentId = message.StudentId,
+                    ChatMessage = message.ChatMessage,
+                    IsBot = message.IsBot,
+                    MessageDate = message.MessageDate
+                })
+                .ToListAsync();
+
+            return new Api.DTO.Pagination.PaginationResult
+            {
+                Result = results,
+                Total = count
+            };
         }
 
         public async Task<Message> Save(Message message)
