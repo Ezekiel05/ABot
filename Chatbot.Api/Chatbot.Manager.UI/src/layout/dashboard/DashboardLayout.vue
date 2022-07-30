@@ -2,13 +2,13 @@
   <div class="wrapper">
     <side-bar>
       <template slot="links">
-        <sidebar-link to="/logs-dashboard" :name="$t('logsDashboard')" icon="tim-icons icon-tv-2"/>
-        <sidebar-link to="/logger" :name="$t('logger')" icon="tim-icons icon-paper"/>
-        <sidebar-link to="/token" :name="$t('token')" icon="tim-icons icon-coins"/>
+        <sidebar-link to="/Messages" :name="$t('Messages')" icon="tim-icons icon-paper"/>
+        <sidebar-link to="/logger" :name="$t('logger')" icon="tim-icons icon-tv-2"/>
+        <!-- <sidebar-link to="/token" :name="$t('token')" icon="tim-icons icon-coins"/>
         <sidebar-link to="/currency" :name="$t('currency')" icon="tim-icons icon-bank"/>
         <sidebar-link to="/price" :name="$t('price')" icon="tim-icons icon-money-coins"/>
         <sidebar-link to="/dashboard" :name="$t('sidebar.dashboard')" icon="tim-icons icon-chart-pie-36"/>
-        <sidebar-link to="/icons" :name="$t('sidebar.icons')" icon="tim-icons icon-atom"/>
+        <sidebar-link to="/icons" :name="$t('sidebar.icons')" icon="tim-icons icon-atom"/> -->
       </template>
     </side-bar>
     <div class="main-panel">
