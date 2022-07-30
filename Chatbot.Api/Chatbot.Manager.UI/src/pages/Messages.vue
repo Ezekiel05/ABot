@@ -1,0 +1,153 @@
+<template>
+  <div>
+    <div class="row">
+      <div class="col-12">
+        <card>
+          <div class="row col-12">
+            <div class="col-6">
+              <h5 class="card-category">Saved Chatbot conversations</h5>
+              <h2 class="card-title">Messages</h2>
+            </div>
+          </div>
+          <div class="row col-6">
+            <v-menu
+              v-model="dateRangePicker"
+              :close-on-content-click="false"
+              max-width="290"
+              offset-y
+            >
+              <template v-slot:activator="{ on, attrs }">
+                <v-text-field
+                  v-model="dateRangeText"
+                  label="Date range"
+                  prepend-icon="mdi-calendar"
+                  readonly
+                  v-bind="attrs"
+                  v-on="on"
+                ></v-text-field>
+              </template>
+              <v-date-picker
+                v-model="table_options.dates"
+                @change="dateRangePicker = false"
+                range
+              ></v-date-picker>
+            </v-menu>
+            <div class="col-1"></div>
+            <v-btn
+              class="col-2"
+              height="56px"
+              color="primary"
+              dark
+              v-on:click="initializeTable"
+            >
+              Search
+            </v-btn>
+          </div>
+          <v-data-table
+            :options.sync="pagination_options"
+            :headers="table.headers"
+            :items="table.values"
+            :items-per-page="10"
+            :server-items-length="table.totalCount"
+            :loading="table.loading"
+            :footer-props="{
+              'items-per-page-options': [5, 10, 20, 50]
+            }"
+            class="elevation-1"
+          >
+          </v-data-table>
+        </card>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import moment from 'moment';
+import { chatbotApi } from '../router/chatbotApi';
+
+export default {
+  components: {
+  },
+  data() {
+    return {
+      dateRangePicker: false,
+      table_options: {
+        dates: [],
+        startDate: "",
+        endDate: ""
+      },
+      pagination_options: {
+        itemsPerPage: 10,
+        sortBy: ["id"],
+        sortDesc: [false]
+      },
+      table: {
+        loading: false,
+        totalCount: 0,
+        headers: [
+          { text: 'ID', value: 'id',  },
+          { text: 'Student Id', value: 'studentId' },
+          { text: 'Chat Message', value: 'chatMessage' },
+          { text: 'From Bot', value: 'isBot' },
+          { text: 'Message Date', value: 'messageDateString' }
+        ],
+        values: []
+      }
+    }
+  },
+  watch: {
+    pagination_options: {
+      handler () {
+        this.initializeTable()
+      },
+      deep: true,
+    },
+  },
+  computed: {
+    dateRangeText() {
+      let dateCount = this.table_options.dates.length;
+      if (dateCount < 1) {
+        return "";
+      }
+
+      let start = this.table_options.dates[0];
+
+      if (dateCount < 2) {
+        this.table_options.startDate = start;
+        this.table_options.endDate = start;
+        return this.table_options.startDate + ' - ' + this.table_options.endDate;
+      }
+
+      let end = this.table_options.dates[1];
+
+      if (start < end) {
+        this.table_options.startDate = start;
+        this.table_options.endDate = end;
+      } else {
+        this.table_options.startDate = end;
+        this.table_options.endDate = start;
+      }
+
+      return this.table_options.startDate + ' to ' + this.table_options.endDate;
+    }
+  },
+  created() {
+    this.initializeTable();
+  },
+  methods: {
+    initializeTable() {
+      this.table.loading = true;
+      chatbotApi.Message.GetByPaginatedDateRange(
+        this.table_options.startDate,
+        this.table_options.endDate,
+        this.pagination_options
+      ).then(data => {
+        this.table.values = data.result;  
+        this.table.totalCount = data.total;
+        this.table.loading = false;
+      });
+    }
+  }
+}
+</script>
