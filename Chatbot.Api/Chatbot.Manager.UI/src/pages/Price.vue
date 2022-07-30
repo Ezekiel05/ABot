@@ -116,7 +116,7 @@
 
 <script>
 import moment from 'moment';
-import { cryptoTransApi } from '../router/cryptoTransApi';
+// import { cryptoTransApi } from '../router/cryptoTransApi';
 
 export default {
   components: {
@@ -189,29 +189,29 @@ export default {
   },
   methods: {
     initializeTokens() {
-      cryptoTransApi.Token.GetAll().then((data) => {
-        this.tokens = data;
-        data.forEach(token => {
-          this.tokensDropdown.items.push(token.name);
-        });
-        this.initializeCurrencies();
-      });
+      // cryptoTransApi.Token.GetAll().then((data) => {
+      //   this.tokens = data;
+      //   data.forEach(token => {
+      //     this.tokensDropdown.items.push(token.name);
+      //   });
+      //   this.initializeCurrencies();
+      // });
     },
 
     initializeCurrencies() {
-      cryptoTransApi.Currency.GetAll().then((data) => {
-        this.currencies = data;
-        data.forEach(currency => {
-          this.currenciesDropdown.items.push(currency.name);
-        });
-        this.initializeTable();
-      });
+      // cryptoTransApi.Currency.GetAll().then((data) => {
+      //   this.currencies = data;
+      //   data.forEach(currency => {
+      //     this.currenciesDropdown.items.push(currency.name);
+      //   });
+      //   this.initializeTable();
+      // });
     },
 
     initializeTable() {
-      cryptoTransApi.Price.GetAll().then((data) => {
-        this.table.values = data;
-      });
+      // cryptoTransApi.Price.GetAll().then((data) => {
+      //   this.table.values = data;
+      // });
     },
 
     save() {
@@ -221,22 +221,22 @@ export default {
         this.editedItem.token_Id = this.tokens.find(token => token.name == this.tokensDropdown.selected)?.id;
         this.editedItem.currency_Id = this.currencies.find(currency => currency.name == this.currenciesDropdown.selected)?.id;
         this.editedItem.value = parseFloat(this.editedItem.value);
-        cryptoTransApi.Price.Update(this.editedItem).then(() =>
-        {
-          this.initializeTable();
-          this.close();
-        });
+        // cryptoTransApi.Price.Update(this.editedItem).then(() =>
+        // {
+        //   this.initializeTable();
+        //   this.close();
+        // });
       } else {
         this.editedItem.created = moment(new Date()).utc().format("YYYY-MM-DD[T]HH:mm:ss[Z]");
         this.editedItem.modified = this.editedItem.created;
         this.editedItem.token_Id = this.tokens.find(token => token.name == this.tokensDropdown.selected)?.id;
         this.editedItem.currency_Id = this.currencies.find(currency => currency.name == this.currenciesDropdown.selected)?.id;
         this.editedItem.value = parseFloat(this.editedItem.value);
-        cryptoTransApi.Price.Add(this.editedItem).then(() =>
-        {
-          this.initializeTable();
-          this.close();
-        });
+        // cryptoTransApi.Price.Add(this.editedItem).then(() =>
+        // {
+        //   this.initializeTable();
+        //   this.close();
+        // });
       }
     },
 
@@ -267,11 +267,11 @@ export default {
     },
 
     deleteItemConfirm () {
-      cryptoTransApi.Price.Delete(this.toDeleteItem).then(() =>
-      {
-        this.initializeTable();
-        this.close();
-      });
+      // cryptoTransApi.Price.Delete(this.toDeleteItem).then(() =>
+      // {
+      //   this.initializeTable();
+      //   this.close();
+      // });
       this.closeDelete();
     },
 

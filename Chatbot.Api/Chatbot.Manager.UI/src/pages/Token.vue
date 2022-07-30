@@ -101,7 +101,7 @@
 
 <script>
 import moment from 'moment';
-import { cryptoTransApi } from '../router/cryptoTransApi';
+// import { cryptoTransApi } from '../router/cryptoTransApi';
 
 export default {
   components: {
@@ -160,29 +160,29 @@ export default {
   },
   methods: {
     initialize() {
-      cryptoTransApi.Token.GetAll().then((data) => {
-        this.table.values = data;
-      });
+      // cryptoTransApi.Token.GetAll().then((data) => {
+      //   this.table.values = data;
+      // });
     },
 
     save() {
       if (this.editedIndex > -1) {
         Object.assign(this.table.values[this.editedIndex], this.editedItem);
         this.editedItem.modified = moment(new Date()).utc().format("YYYY-MM-DD[T]HH:mm:ss[Z]");
-        cryptoTransApi.Token.Update(this.editedItem).then(() =>
-        {
-          this.initialize();
-          this.close();
-        });
+        // cryptoTransApi.Token.Update(this.editedItem).then(() =>
+        // {
+        //   this.initialize();
+        //   this.close();
+        // });
       } else {
         this.editedItem.created = moment(new Date()).utc().format("YYYY-MM-DD[T]HH:mm:ss[Z]");
         this.editedItem.modified = this.editedItem.created;
         console.log(this.editedItem);
-        cryptoTransApi.Token.Add(this.editedItem).then(() =>
-        {
-          this.initialize();
-          this.close();
-        });
+        // cryptoTransApi.Token.Add(this.editedItem).then(() =>
+        // {
+        //   this.initialize();
+        //   this.close();
+        // });
       }
     },
 
@@ -208,11 +208,11 @@ export default {
     },
 
     deleteItemConfirm () {
-      cryptoTransApi.Token.Delete(this.toDeleteItem).then(() =>
-      {
-        this.initialize();
-        this.close();
-      });
+      // cryptoTransApi.Token.Delete(this.toDeleteItem).then(() =>
+      // {
+      //   this.initialize();
+      //   this.close();
+      // });
       this.closeDelete();
     },
 
