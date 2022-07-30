@@ -46,7 +46,7 @@
     props: {
       title: {
         type: String,
-        default: "Crypto Logger"
+        default: "Chatbot Manager"
       },
       backgroundColor: {
         type: String,
