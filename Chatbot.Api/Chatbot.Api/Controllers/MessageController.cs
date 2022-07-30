@@ -29,7 +29,7 @@ namespace Chatbot.Api.Controllers
         }
 
         [HttpGet]
-        [Route("{startDate}-{endDate}")]
+        [Route("({startDate})-({endDate})")]
         public async Task<IActionResult> Get(string startDate, string endDate)
         {
             string decodedStartDate = HttpUtility.UrlDecode(startDate);
@@ -49,6 +49,30 @@ namespace Chatbot.Api.Controllers
             Message savedEntry = await _messageService.Save(message);
 
             return Ok(savedEntry);
+        }
+
+        [HttpPost]
+        [Route("paginated")]
+        public async Task<IActionResult> PaginationAll([FromBody] DTO.Pagination.PaginationOptions options)
+        {
+            DTO.Pagination.PaginationResult result = await _messageService.GetAllPaginated(options);
+
+            return Ok(result);
+        }
+
+        [HttpPost]
+        [Route("({startDate})-({endDate})")]
+        public async Task<IActionResult> Pagination(string startDate, string endDate, [FromBody] DTO.Pagination.PaginationOptions options)
+        {
+            string decodedStartDate = HttpUtility.UrlDecode(startDate);
+            DateTime parsedStartDate = DateTime.Parse(decodedStartDate);
+
+            string decodedEndDate = HttpUtility.UrlDecode(endDate);
+            DateTime parsedEndDate = DateTime.Parse(decodedEndDate).AddDays(1).AddMilliseconds(-1);
+
+            DTO.Pagination.PaginationResult result = await _messageService.GetByDateRangePaginated(parsedStartDate, parsedEndDate, options);
+
+            return Ok(result);
         }
     }
 }
