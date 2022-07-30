@@ -26,7 +26,7 @@ namespace Chatbot.Api
                 options.AddDefaultPolicy(
                     policy =>
                     {
-                        policy.WithOrigins("http://localhost")
+                        policy.WithOrigins("http://localhost", "http://localhost:8080")
                               .AllowAnyHeader()
                               .AllowAnyMethod();
                     });
