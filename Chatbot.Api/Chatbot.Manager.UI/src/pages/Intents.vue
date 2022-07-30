@@ -154,7 +154,7 @@
 
 <script>
 import moment from 'moment';
-//import { cryptoTransApi } from '../router/cryptoTransApi';
+import { chatbotApi } from '../router/chatbotApi';
 
 export default {
   components: {
