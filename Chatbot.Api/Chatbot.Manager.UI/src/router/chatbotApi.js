@@ -40,6 +40,10 @@ const chatbotApi = {
       let endpoint = "/Intent";
       return apiConnect.Get(chatbotApiURL + endpoint);
     },
+    GetAllPaginated: (options) => {
+      let endpoint = "/Intent/paginated";
+      return apiConnect.Post(chatbotApiURL + endpoint, options);
+    },
     GetById: (id) => {
       let endpoint = "/Intent/";
       return apiConnect.Get(chatbotApiURL + endpoint + id);
@@ -50,6 +54,30 @@ const chatbotApi = {
     },
     Delete: (id) => {
       let endpoint = "/Intent/";
+      return apiConnect.Delete(chatbotApiURL + endpoint + id);
+    }
+  },
+
+  Pattern: {
+    GetAll: () => {
+      let endpoint = "/Pattern";
+      return apiConnect.Get(chatbotApiURL + endpoint);
+    },
+    GetAllPaginated: (options, intentId) => {
+      let endpoint = "/Pattern/paginated";
+      options.intentId = intentId;
+      return apiConnect.Post(chatbotApiURL + endpoint, options);
+    },
+    GetById: (id) => {
+      let endpoint = "/Pattern/";
+      return apiConnect.Get(chatbotApiURL + endpoint + id);
+    },
+    Save: (pattern) => {
+      let endpoint = "/Pattern";
+      return apiConnect.Post(chatbotApiURL + endpoint, pattern);
+    },
+    Delete: (id) => {
+      let endpoint = "/Pattern/";
       return apiConnect.Delete(chatbotApiURL + endpoint + id);
     }
   },
