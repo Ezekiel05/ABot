@@ -24,14 +24,26 @@ namespace Chatbot.Service
             return await _context.Patterns.ToListAsync();
         }
 
-        public async Task<Api.DTO.Pagination.PaginationResult> GetAllPaginated(Api.DTO.Pagination.PaginationOptions options)
+        public async Task<Api.DTO.Pagination.PaginationResult> GetAllPaginated(Api.DTO.Pagination.PatternOptions options)
         {
             IQueryable<Pattern> patterns = _context.Patterns;
+
+            string search = options.Search;
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                patterns = patterns.Where(p => p.Text.ToLower().Contains(search));
+            }
+
+            if (options.IntentId.HasValue)
+            {
+                patterns = patterns.Where(p => p.IntentId == options.IntentId.Value);
+            }
 
             return await PaginationResult(patterns, options);
         }
 
-        private async Task<Api.DTO.Pagination.PaginationResult> PaginationResult(IQueryable<Pattern> patterns, Api.DTO.Pagination.PaginationOptions options)
+        private async Task<Api.DTO.Pagination.PaginationResult> PaginationResult(IQueryable<Pattern> patterns, Api.DTO.Pagination.PatternOptions options)
         {
             int count = patterns.Count();
 
