@@ -24,6 +24,54 @@ namespace Chatbot.Service
             return await _context.Responses.ToListAsync();
         }
 
+        public async Task<Api.DTO.Pagination.PaginationResult> GetAllPaginated(Api.DTO.Pagination.PaginationOptions options)
+        {
+            IQueryable<Response> responses = _context.Responses;
+
+            return await PaginationResult(responses, options);
+        }
+
+        private async Task<Api.DTO.Pagination.PaginationResult> PaginationResult(IQueryable<Response> responses, Api.DTO.Pagination.PaginationOptions options)
+        {
+            int count = responses.Count();
+
+            string sortBy = options.SortBy.FirstOrDefault();
+            bool sortDesc = options.SortDesc.FirstOrDefault();
+
+            if (!string.IsNullOrEmpty(sortBy))
+            {
+                switch (sortBy)
+                {
+                    case "id":
+                        responses = sortDesc ?
+                            responses.OrderByDescending(o => o.Id) :
+                            responses.OrderBy(o => o.Id);
+                        break;
+
+                    case "intentId":
+                        responses = sortDesc ?
+                            responses.OrderByDescending(o => o.IntentId) :
+                            responses.OrderBy(o => o.IntentId);
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+
+            IList<Response> results = await responses
+                .Skip((options.Page - 1) * options.ItemsPerPage)
+                .Take(options.ItemsPerPage)
+                .ToListAsync();
+
+            return new Api.DTO.Pagination.PaginationResult
+            {
+                Result = results,
+                Total = count
+            };
+        }
+
+
         public async Task<Response> Get(int responseId)
         {
             return await _context.Responses.FindAsync(responseId);

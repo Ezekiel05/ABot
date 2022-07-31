@@ -7,6 +7,7 @@ namespace Chatbot.Service
     public interface IResponseService
     {
         Task<IList<Response>> GetAll();
+        Task<Api.DTO.Pagination.PaginationResult> GetAllPaginated(Api.DTO.Pagination.PaginationOptions options);
         Task<Response> Get(int responseId);
         Task<IList<Response>> GetByIntentId(int intentId);
         Task<IList<ResponseContent>> GetAllContents();
