@@ -3,7 +3,7 @@
     <side-bar>
       <template slot="links">
         <sidebar-link to="/Messages" :name="$t('Messages')" icon="tim-icons icon-paper"/>
-        <sidebar-link to="/logger" :name="$t('logger')" icon="tim-icons icon-tv-2"/>
+        <sidebar-link to="/Intents" :name="$t('Intents')" icon="tim-icons icon-tv-2"/>
         <!-- <sidebar-link to="/token" :name="$t('token')" icon="tim-icons icon-coins"/>
         <sidebar-link to="/currency" :name="$t('currency')" icon="tim-icons icon-bank"/>
         <sidebar-link to="/price" :name="$t('price')" icon="tim-icons icon-money-coins"/>
