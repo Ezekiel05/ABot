@@ -66,8 +66,6 @@
       max-width="500px"
     >
       <v-card>
-        <v-card-title>Patterns</v-card-title>
-        <v-divider></v-divider>
         <v-card-text style="padding-top:5px;">
           <v-card-title>
             Patterns
@@ -109,7 +107,6 @@
             </template>
           </v-data-table>
         </v-card-text>
-        <v-divider></v-divider>
       </v-card>
     </v-dialog>
   </div>
