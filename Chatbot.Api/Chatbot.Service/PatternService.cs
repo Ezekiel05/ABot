@@ -24,6 +24,59 @@ namespace Chatbot.Service
             return await _context.Patterns.ToListAsync();
         }
 
+        public async Task<Api.DTO.Pagination.PaginationResult> GetAllPaginated(Api.DTO.Pagination.PaginationOptions options)
+        {
+            IQueryable<Pattern> patterns = _context.Patterns;
+
+            return await PaginationResult(patterns, options);
+        }
+
+        private async Task<Api.DTO.Pagination.PaginationResult> PaginationResult(IQueryable<Pattern> patterns, Api.DTO.Pagination.PaginationOptions options)
+        {
+            int count = patterns.Count();
+
+            string sortBy = options.SortBy.FirstOrDefault();
+            bool sortDesc = options.SortDesc.FirstOrDefault();
+
+            if (!string.IsNullOrEmpty(sortBy))
+            {
+                switch (sortBy)
+                {
+                    case "id":
+                        patterns = sortDesc ?
+                            patterns.OrderByDescending(o => o.Id) :
+                            patterns.OrderBy(o => o.Id);
+                        break;
+
+                    case "intentId":
+                        patterns = sortDesc ?
+                            patterns.OrderByDescending(o => o.IntentId) :
+                            patterns.OrderBy(o => o.IntentId);
+                        break;
+
+                    case "text":
+                        patterns = sortDesc ?
+                            patterns.OrderByDescending(o => o.Text) :
+                            patterns.OrderBy(o => o.Text);
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+
+            IList<Pattern> results = await patterns
+                .Skip((options.Page - 1) * options.ItemsPerPage)
+                .Take(options.ItemsPerPage)
+                .ToListAsync();
+
+            return new Api.DTO.Pagination.PaginationResult
+            {
+                Result = results,
+                Total = count
+            };
+        }
+
         public async Task<Pattern> Get(int patternId)
         {
             return await _context.Patterns.FindAsync(patternId);
