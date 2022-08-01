@@ -451,8 +451,7 @@ export default {
   methods: {
     restartChatbot() {
       this.restartChatbotButton.loading = true;
-      chatbotApi.Chatbot.Restart();
-      chatbotApi.Chatbot.Initialize().then(() => {
+      chatbotApi.Chatbot.Restart().then(() => {
         this.restartChatbotButton.loading = false;
       });
     },
