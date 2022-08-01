@@ -389,17 +389,17 @@
     <!-------------->
     
     <!--RESPONSE-DELETE-->
-    <v-dialog v-model="dialogDeleteResponseCollection.show" max-width="700px">
+    <v-dialog v-model="dialogDeleteResponseContent.show" max-width="700px">
       <v-card>
-        <v-card-title class="text-h5">Are you sure you want to delete Response Collection <q><b>{{ responseCollectionEdit.toDeleteItem.id }}</b></q>?</v-card-title>
+        <v-card-title class="text-h5">Are you sure you want to delete Response <q><b>{{ responseContentEdit.toDeleteItem.responseText }}</b></q>?</v-card-title>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="blue darken-1" text @click="closeDeleteResponseCollectionDialog">Cancel</v-btn>
+          <v-btn color="blue darken-1" text @click="closeDeleteResponseContentDialog">Cancel</v-btn>
           <v-btn
             color="blue darken-1"
             text
-            :loading="dialogDeleteResponseCollection.saveLoading"
-            @click="confirmDeleteResponseCollection"
+            :loading="dialogDeleteResponseContent.saveLoading"
+            @click="confirmDeleteResponseContent"
           >
             OK
           </v-btn>
