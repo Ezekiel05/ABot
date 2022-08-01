@@ -5,8 +5,15 @@
         <v-card>
           <div class="row col-12">
             <div class="col-6">
-              <h5 class="card-category">Chatbot Intents detected from conversations</h5>
-              <h2 class="card-title">Intents Manager</h2>
+              <v-card-title>
+                Intents Manager
+              </v-card-title>
+            </div>
+            <div class="col-6">
+              <div class="float-right">
+                <v-btn color="primary" @click="showAddNewIntent()">+ Add</v-btn>
+                <v-btn color="error">Restart Bot</v-btn>
+              </div>
             </div>
           </div>
           <div class="row col-12">
@@ -48,7 +55,7 @@
                   <v-icon
                     small
                     class="mr-2"
-                    @click="editIntent(item)"
+                    @click="showEditIntent(item)"
                   >
                     mdi-pencil
                   </v-icon>
@@ -65,6 +72,7 @@
         </v-card>
       </div>
     </div>
+    <!--INTENT ADD-->
     <v-dialog
       v-model="dialogAddIntent.show"
       scrollable
@@ -78,7 +86,7 @@
             <v-text-field
               label="Tag"
               outlined
-              v-model="intentEdit.editedItem.details"
+              v-model="intentEdit.editedItem.tag"
             ></v-text-field>
           </v-form>
         </v-card-text>
@@ -93,16 +101,19 @@
           </v-btn>
           <v-btn
            :loading="dialogAddIntent.saveLoading"
-           :disabled="this.intentEdit.editedItem.tag == ''"
+           :disabled="intentEdit.editedItem.tag == ''"
             color="blue darken-1"
             text
-            v-on:click="save()"
+            v-on:click="saveIntent()"
           >
             Save
           </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <!-------------->
+
+    <!--PATTERN-->
     <v-dialog
       v-model="dialogPattern.show"
       scrollable
@@ -152,6 +163,7 @@
         </v-card-text>
       </v-card>
     </v-dialog>
+    <!-------------->
   </div>
 </template>
 
@@ -181,9 +193,9 @@ export default {
         values: []
       },
       dialogAddIntent: {
-        show: false
+        show: false,
+        saveLoading: false
       },
-      intentAddOrEditTitle: "",
       intentEdit: {
         editedIndex: -1,
         editedItem: {
@@ -219,7 +231,10 @@ export default {
   computed: {
     intentAddOrEditTitle () {
       return this.intentEdit.editedIndex === -1 ? "Add Intent" : 'Edit Intent';
-    }
+    },
+    dialogAddIntent_Show () {
+      return this.dialogAddIntent.show;
+    },
   },
   watch: {
     intent_pagination_options: {
@@ -233,7 +248,10 @@ export default {
         this.loadPatternsFromSelectedIntent()
       },
       deep: true,
-    }
+    },
+    dialogAddIntent_Show (val) {
+      val || this.closeIntentDialog();
+    },
   },
   created() {
     this.initializeIntentTable();
@@ -255,12 +273,6 @@ export default {
       this.loadPatternsFromSelectedIntent();
     },
 
-    editIntent(item) {
-      this.intentEdit.editedIndex = this.intentTable.values.indexOf(item);
-      this.intentEdit.editedItem = Object.assign({}, item);
-      this.dialogAddIntent.show = true;
-    },
-
     loadPatternsFromSelectedIntent() {
       this.dialogPattern.show = true;
       this.patternTable.loading = true;
@@ -272,7 +284,43 @@ export default {
         this.patternTable.totalCount = data.total;
         this.patternTable.loading = false;
       });
-    }
+    },
+
+    showAddNewIntent() {
+      this.intentEdit.editedItem = Object.assign({}, this.intentEdit.defaultItem);
+      this.dialogAddIntent.show = true;
+    },
+
+    showEditIntent(item) {
+      this.intentEdit.editedIndex = this.intentTable.values.indexOf(item);
+      this.intentEdit.editedItem = Object.assign({}, item);
+      this.dialogAddIntent.show = true;
+    },
+
+    saveIntent() {
+      this.dialogAddIntent.saveLoading = true;
+      if (this.intentEdit.editedIndex > -1) {
+        Object.assign(
+          this.intentTable.values[this.intentEdit.editedIndex],
+          this.intentEdit.editedItem
+        );
+      }
+      chatbotApi.Intent.Save(this.intentEdit.editedItem).then(() =>
+      {
+        this.initializeIntentTable();
+        this.closeIntentDialog();
+      });
+    },
+
+    closeIntentDialog() {
+      this.dialogAddIntent.show = false;
+      this.$nextTick(() => {
+        this.intentEdit.editedItem = Object.assign({}, this.intentEdit.defaultItem);
+        this.intentEdit.editedIndex = -1;
+        this.dialogAddIntent.saveLoading = false;
+        this.$refs.form.reset();
+      });
+    },
   }
 }
 </script>
