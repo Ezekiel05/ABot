@@ -17,6 +17,20 @@ import json
 response_API = requests.get('http://localhost/chatbotapi/IntentAndResponse')
 #print(response_API.status_code)
 
+def reset():
+    if os.path.exists("modelAndDataFiles\checkpoint"):
+        os.remove("modelAndDataFiles\checkpoint")
+    if os.path.exists("modelAndDataFiles\data.pickle"):
+        os.remove("modelAndDataFiles\data.pickle")
+    if os.path.exists("modelAndDataFiles\model.tflearn.data-00000-of-00001"):
+        os.remove("modelAndDataFiles\model.tflearn.data-00000-of-00001")
+    if os.path.exists("modelAndDataFiles\model.tflearn.index"):
+        os.remove("modelAndDataFiles\model.tflearn.index")
+    if os.path.exists("modelAndDataFiles\model.tflearn.meta"):
+        os.remove("modelAndDataFiles\model.tflearn.meta")
+
+reset()
+
 if response_API.status_code == 200:
     data = response_API.json()
 else:
@@ -105,36 +119,6 @@ def bag_of_words(s, words):
                 bag[i] = 1
             
     return numpy.array(bag)
-
-
-def chat():
-    print("Start talking with the bot (type quit to stop)!")
-    while True:
-        inp = input("You: ")
-        if inp.lower() == "quit":
-            break
-
-        results = model.predict([bag_of_words(inp, words)])
-        results_index = numpy.argmax(results)
-        tag = labels[results_index]
-
-        for tg in data["intents"]:
-            if tg['tag'] == tag:
-                responses = tg['responses']
-
-        print(random.choice(responses))
-
-def reset():
-    if os.path.exists("modelAndDataFiles\checkpoint"):
-        os.remove("modelAndDataFiles\checkpoint")
-    if os.path.exists("modelAndDataFiles\data.pickle"):
-        os.remove("modelAndDataFiles\data.pickle")
-    if os.path.exists("modelAndDataFiles\model.tflearn.data-00000-of-00001"):
-        os.remove("modelAndDataFiles\model.tflearn.data-00000-of-00001")
-    if os.path.exists("modelAndDataFiles\model.tflearn.index"):
-        os.remove("modelAndDataFiles\model.tflearn.index")
-    if os.path.exists("modelAndDataFiles\model.tflearn.meta"):
-        os.remove("modelAndDataFiles\model.tflearn.meta")
 
 def messageChatBot(message):
     returnMessages = ""
