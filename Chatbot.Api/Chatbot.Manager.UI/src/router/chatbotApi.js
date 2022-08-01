@@ -5,15 +5,15 @@ const chatbotApiURL = "http://localhost/ChatbotApi";
 const chatbotApi = {
   Chatbot: {
     Restart: () => {
-      let endpoint = "/Restart";
+      let endpoint = "/Chatbot/Restart";
       return apiConnect.Get(chatbotApiURL + endpoint);
     },
     Initialize: () => {
-      let endpoint = "/Initialize";
+      let endpoint = "/Chatbot/Initialize";
       return apiConnect.Get(chatbotApiURL + endpoint);
     },
     Reset: () => {
-      let endpoint = "/Reset";
+      let endpoint = "/Chatbot/Reset";
       return apiConnect.Get(chatbotApiURL + endpoint);
     }
   },
