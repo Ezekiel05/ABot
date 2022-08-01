@@ -444,6 +444,13 @@ export default {
     dialogDeleteIntent_Show (val) {
       val || this.closeDeleteIntentDialog();
     },
+
+    dialogAddPattern_Show (val) {
+      val || this.closePatternDialog();
+    },
+    dialogDeletePattern_Show (val) {
+      val || this.closeDeletePatternDialog();
+    },
   },
   created() {
     this.initializeIntentTable();
