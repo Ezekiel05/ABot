@@ -254,31 +254,23 @@
     <!-------------->
     <!--RESPONSE-->
     <!--RESPONSE-TABLE-->
-    <!-- <v-dialog
-      v-model="dialogPattern.show"
+    <v-dialog
+      v-model="dialogResponseCollection.show"
       scrollable
       max-width="500px"
     >
       <v-card>
         <v-card-text style="padding-top:5px;">
           <v-card-title>
-            Patterns
-            <v-spacer></v-spacer>
-            <v-text-field
-              v-model="patternTable.search"
-              append-icon="mdi-magnify"
-              label="Search"
-              single-line
-              hide-details
-            ></v-text-field>
+            Response Collection
           </v-card-title>
           <v-data-table
-            :options.sync="pattern_pagination_options"
-            :headers="patternTable.headers"
-            :items="patternTable.values"
+            :options.sync="responseCollection_pagination_options"
+            :headers="responseCollectionTable.headers"
+            :items="responseCollectionTable.values"
             :items-per-page="10"
-            :server-items-length="patternTable.totalCount"
-            :loading="patternTable.loading"
+            :server-items-length="responseCollectionTable.totalCount"
+            :loading="responseCollectionTable.loading"
             :footer-props="{
               'items-per-page-options': [5, 10, 20, 50]
             }"
@@ -302,8 +294,9 @@
           </v-data-table>
         </v-card-text>
       </v-card>
-    </v-dialog> -->
+    </v-dialog>
     <!-------------->
+
     <!--RESPONSE-ADD-->
     <!-------------->
     
@@ -314,7 +307,6 @@
 </template>
 
 <script>
-import moment from 'moment';
 import { chatbotApi } from '../router/chatbotApi';
 
 export default {
@@ -408,6 +400,51 @@ export default {
           text: ""
         }
       },
+
+
+      dialogResponseCollection: {
+        show: false
+      },
+      responseCollection_pagination_options: {
+        intentId: 0
+      },
+      responseCollectionTable: {
+        search: "",
+        loading: false,
+        totalCount: 0,
+        headers: [
+          { text: 'ID', value: 'id',  },
+          { text: 'Text', value: 'text' },
+          { text: 'Action', value: 'actions', sortable: false }
+        ],
+        values: []
+      },
+      dialogAddResponseCollection: {
+        show: false,
+        saveLoading: false
+      },
+      dialogDeleteResponseCollection: {
+        show: false,
+        saveLoading: false
+      },
+      responseCollectionEdit: {
+        editedIndex: -1,
+        editedItem: {
+          id: 0,
+          intentId: 0,
+          text: ""
+        },
+        toDeleteItem: {
+          id: 0,
+          intentId: 0,
+          text: ""
+        },
+        defaultItem: {
+          id: 0,
+          intentId: 0,
+          text: ""
+        }
+      },
     }
   },
   computed: {
@@ -463,6 +500,18 @@ export default {
       });
     },
 
+    setSelectedIntentId(item) {
+      this.intentTable.selectedIntentId = item.id;
+      this.loadPatternsFromSelectedIntent();
+    },
+
+    loadPatternsFromSelectedIntent() {
+      this.dialogPattern.show = true;
+      this.patternTable.loading = true;
+      this.initializePatternTable();
+    },
+
+    /*****************************INTENTS*********************************/
     initializeIntentTable() {
       this.intentTable.loading = true;
       chatbotApi.Intent.GetAllPaginated(
@@ -475,17 +524,6 @@ export default {
         this.intentTable.totalCount = data.total;
         this.intentTable.loading = false;
       });
-    },
-
-    setSelectedIntentId(item) {
-      this.intentTable.selectedIntentId = item.id;
-      this.loadPatternsFromSelectedIntent();
-    },
-
-    loadPatternsFromSelectedIntent() {
-      this.dialogPattern.show = true;
-      this.patternTable.loading = true;
-      this.initializePatternTable();
     },
 
     showAddNewIntent() {
@@ -549,7 +587,9 @@ export default {
         this.intentEdit.editedIndex = -1;
       });
     },
+    /*******************************************************************/
 
+    /*****************************PATTERNS*********************************/
     initializePatternTable() {
       chatbotApi.Pattern.GetAllPaginated(
         this.pattern_pagination_options,
@@ -626,6 +666,9 @@ export default {
         this.patternEdit.editedIndex = -1;
       });
     },
+    /*******************************************************************/
+
+    
   }
 }
 </script>

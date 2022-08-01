@@ -66,7 +66,6 @@
 </template>
 
 <script>
-import moment from 'moment';
 import { chatbotApi } from '../router/chatbotApi';
 
 export default {
