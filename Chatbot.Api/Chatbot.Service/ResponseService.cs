@@ -24,14 +24,19 @@ namespace Chatbot.Service
             return await _context.Responses.ToListAsync();
         }
 
-        public async Task<Api.DTO.Pagination.PaginationResult> GetAllPaginated(Api.DTO.Pagination.PaginationOptions options)
+        public async Task<Api.DTO.Pagination.PaginationResult> GetAllPaginated(Api.DTO.Pagination.ResponseOptions options)
         {
             IQueryable<Response> responses = _context.Responses;
+
+            if (options.IntentId.HasValue)
+            {
+                responses = responses.Where(p => p.IntentId == options.IntentId.Value);
+            }
 
             return await PaginationResult(responses, options);
         }
 
-        private async Task<Api.DTO.Pagination.PaginationResult> PaginationResult(IQueryable<Response> responses, Api.DTO.Pagination.PaginationOptions options)
+        private async Task<Api.DTO.Pagination.PaginationResult> PaginationResult(IQueryable<Response> responses, Api.DTO.Pagination.ResponseOptions options)
         {
             int count = responses.Count();
 
@@ -71,7 +76,6 @@ namespace Chatbot.Service
             };
         }
 
-
         public async Task<Response> Get(int responseId)
         {
             return await _context.Responses.FindAsync(responseId);
@@ -90,6 +94,77 @@ namespace Chatbot.Service
         public async Task<IList<ResponseContent>> GetContents(int responseId)
         {
             return await _context.ResponseContents.Where(r => r.ResponseId == responseId).ToListAsync();
+        }
+
+        public async Task<Api.DTO.Pagination.PaginationResult> GetAllContentsPaginated(Api.DTO.Pagination.ResponseContentOptions options)
+        {
+            IQueryable<ResponseContent> responseContents = _context.ResponseContents;
+
+            string search = options.Search;
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                responseContents = responseContents.Where(p => p.ResponseText.ToLower().Contains(search));
+            }
+
+            if (options.ResponseId.HasValue)
+            {
+                responseContents = responseContents.Where(p => p.ResponseId == options.ResponseId.Value);
+            }
+
+            return await ContentsPaginationResult(responseContents, options);
+        }
+
+        private async Task<Api.DTO.Pagination.PaginationResult> ContentsPaginationResult(IQueryable<ResponseContent> responseContents, Api.DTO.Pagination.ResponseContentOptions options)
+        {
+            int count = responseContents.Count();
+
+            string sortBy = options.SortBy.FirstOrDefault();
+            bool sortDesc = options.SortDesc.FirstOrDefault();
+
+            if (!string.IsNullOrEmpty(sortBy))
+            {
+                switch (sortBy)
+                {
+                    case "id":
+                        responseContents = sortDesc ?
+                            responseContents.OrderByDescending(o => o.Id) :
+                            responseContents.OrderBy(o => o.Id);
+                        break;
+
+                    case "responseId":
+                        responseContents = sortDesc ?
+                            responseContents.OrderByDescending(o => o.ResponseId) :
+                            responseContents.OrderBy(o => o.ResponseId);
+                        break;
+
+                    case "orderIndex":
+                        responseContents = sortDesc ?
+                            responseContents.OrderByDescending(o => o.OrderIndex) :
+                            responseContents.OrderBy(o => o.OrderIndex);
+                        break;
+
+                    case "responseText":
+                        responseContents = sortDesc ?
+                            responseContents.OrderByDescending(o => o.ResponseText) :
+                            responseContents.OrderBy(o => o.ResponseText);
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+
+            IList<ResponseContent> results = await responseContents
+                .Skip((options.Page - 1) * options.ItemsPerPage)
+                .Take(options.ItemsPerPage)
+                .ToListAsync();
+
+            return new Api.DTO.Pagination.PaginationResult
+            {
+                Result = results,
+                Total = count
+            };
         }
 
         public async Task<Response> Save(Response responseToSave)

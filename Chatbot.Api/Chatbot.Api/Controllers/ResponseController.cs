@@ -28,7 +28,7 @@ namespace Chatbot.Api.Controllers
 
         [HttpPost]
         [Route("paginated")]
-        public async Task<IActionResult> GetAllPaginated([FromBody] DTO.Pagination.PaginationOptions options)
+        public async Task<IActionResult> GetAllPaginated([FromBody] DTO.Pagination.ResponseOptions options)
         {
             DTO.Pagination.PaginationResult result = await _responseService.GetAllPaginated(options);
 
@@ -77,6 +77,15 @@ namespace Chatbot.Api.Controllers
             ResponseContent savedEntry = await _responseService.SaveContent(responseContent);
 
             return Ok(savedEntry);
+        }
+
+        [HttpPost]
+        [Route("content/paginated")]
+        public async Task<IActionResult> GetAllContentsPaginated([FromBody] DTO.Pagination.ResponseContentOptions options)
+        {
+            DTO.Pagination.PaginationResult result = await _responseService.GetAllContentsPaginated(options);
+
+            return Ok(result);
         }
 
         [HttpDelete]
