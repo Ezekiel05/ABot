@@ -655,9 +655,9 @@ export default {
       },
       deep: true,
     },
-    responseCollection_pagination_options: {
+    responseContent_pagination_options: {
       handler () {
-        this.loadResponseCollectionFromSelectedIntent()
+        this.loadResponseContentFromSelectedResponse()
       },
       deep: true,
     },
