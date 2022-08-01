@@ -80,55 +80,54 @@ const chatbotApi = {
       let endpoint = "/Pattern/";
       return apiConnect.Delete(chatbotApiURL + endpoint + id);
     },
-
-    Response: {
-      GetAll: () => {
-        let endpoint = "/Response";
-        return apiConnect.Get(chatbotApiURL + endpoint);
-      },
-      GetAllPaginated: (options, intentId) => {
-        let endpoint = "/Response/paginated";
-        options.intentId = intentId;
-        return apiConnect.Post(chatbotApiURL + endpoint, options);
-      },
-      GetById: (id) => {
-        let endpoint = "/Response/";
-        return apiConnect.Get(chatbotApiURL + endpoint + id);
-      },
-      Save: (response) => {
-        let endpoint = "/Response";
-        return apiConnect.Post(chatbotApiURL + endpoint, response);
-      },
-      Delete: (id) => {
-        let endpoint = "/Response/";
-        return apiConnect.Delete(chatbotApiURL + endpoint + id);
-      }
+  },
+  Response: {
+    GetAll: () => {
+      let endpoint = "/Response";
+      return apiConnect.Get(chatbotApiURL + endpoint);
     },
-
-    ResponseContent: {
-      GetAll: () => {
-        let endpoint = "/Response/content";
-        return apiConnect.Get(chatbotApiURL + endpoint);
-      },
-      GetAllPaginated: (options, intentId) => {
-        let endpoint = "/Response/content/paginated";
-        options.intentId = intentId;
-        return apiConnect.Post(chatbotApiURL + endpoint, options);
-      },
-      GetById: (id) => {
-        let endpoint = "/Response/content/";
-        return apiConnect.Get(chatbotApiURL + endpoint + id);
-      },
-      Save: (response) => {
-        let endpoint = "/Response/content";
-        return apiConnect.Post(chatbotApiURL + endpoint, response);
-      },
-      Delete: (id) => {
-        let endpoint = "/Response/content/";
-        return apiConnect.Delete(chatbotApiURL + endpoint + id);
-      }
+    GetAllPaginated: (options, intentId) => {
+      let endpoint = "/Response/paginated";
+      options.intentId = intentId;
+      return apiConnect.Post(chatbotApiURL + endpoint, options);
+    },
+    GetById: (id) => {
+      let endpoint = "/Response/";
+      return apiConnect.Get(chatbotApiURL + endpoint + id);
+    },
+    Save: (response) => {
+      let endpoint = "/Response";
+      return apiConnect.Post(chatbotApiURL + endpoint, response);
+    },
+    Delete: (id) => {
+      let endpoint = "/Response/";
+      return apiConnect.Delete(chatbotApiURL + endpoint + id);
     }
   },
+
+  ResponseContent: {
+    GetAll: () => {
+      let endpoint = "/Response/content";
+      return apiConnect.Get(chatbotApiURL + endpoint);
+    },
+    GetAllPaginated: (options, responseId) => {
+      let endpoint = "/Response/content/paginated";
+      options.responseId = responseId;
+      return apiConnect.Post(chatbotApiURL + endpoint, options);
+    },
+    GetById: (id) => {
+      let endpoint = "/Response/content/";
+      return apiConnect.Get(chatbotApiURL + endpoint + id);
+    },
+    Save: (response) => {
+      let endpoint = "/Response/content";
+      return apiConnect.Post(chatbotApiURL + endpoint, response);
+    },
+    Delete: (id) => {
+      let endpoint = "/Response/content/";
+      return apiConnect.Delete(chatbotApiURL + endpoint + id);
+    }
+  }
 };
 
 export { chatbotApi };
