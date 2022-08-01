@@ -2,7 +2,7 @@
   <div>
     <div class="row">
       <div class="col-12">
-        <card>
+        <v-card>
           <div class="row col-12">
             <div class="col-6">
               <h5 class="card-category">Chatbot Intents detected from conversations</h5>
@@ -39,11 +39,16 @@
                     Show Patterns
                   </v-btn>
                 </template>
+                <template v-slot:[`item.responses`]="{ item }">
+                  <v-btn @click="setSelectedIntentId(item)">
+                    Show Responses
+                  </v-btn>
+                </template>
                 <template v-slot:[`item.actions`]="{ item }">
                   <v-icon
                     small
                     class="mr-2"
-                    @click="editItem(item)"
+                    @click="editIntent(item)"
                   >
                     mdi-pencil
                   </v-icon>
@@ -57,9 +62,47 @@
               </v-data-table>
             </v-card>
           </div>
-        </card>
+        </v-card>
       </div>
     </div>
+    <v-dialog
+      v-model="dialogAddIntent.show"
+      scrollable
+      max-width="500px"
+    >
+      <v-card>
+        <v-card-title>{{ intentAddOrEditTitle }}</v-card-title>
+        <v-divider></v-divider>
+        <v-card-text style="padding-top:5px;">
+          <v-form ref="form">
+            <v-text-field
+              label="Tag"
+              outlined
+              v-model="intentEdit.editedItem.details"
+            ></v-text-field>
+          </v-form>
+        </v-card-text>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-btn
+            color="blue darken-1"
+            text
+            v-on:click="dialogAddIntent.show = false"
+          >
+            Cancel
+          </v-btn>
+          <v-btn
+           :loading="dialogAddIntent.saveLoading"
+           :disabled="this.intentEdit.editedItem.tag == ''"
+            color="blue darken-1"
+            text
+            v-on:click="save()"
+          >
+            Save
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
     <v-dialog
       v-model="dialogPattern.show"
       scrollable
@@ -132,10 +175,28 @@ export default {
           { text: 'ID', value: 'id',  },
           { text: 'Tag', value: 'tag' },
           { text: 'Pattern', value: 'pattern', sortable: false },
+          { text: 'Responses', value: 'responses', sortable: false },
           { text: 'Action', value: 'actions', sortable: false }
         ],
         values: []
       },
+      dialogAddIntent: {
+        show: false
+      },
+      intentAddOrEditTitle: "",
+      intentEdit: {
+        editedIndex: -1,
+        editedItem: {
+          id: 0,
+          tag: ""
+        },
+        defaultItem: {
+          id: 0,
+          tag: ""
+        },
+      },
+
+
       dialogPattern: {
         show: false
       },
@@ -153,6 +214,11 @@ export default {
         ],
         values: []
       }
+    }
+  },
+  computed: {
+    intentAddOrEditTitle () {
+      return this.intentEdit.editedIndex === -1 ? "Add Intent" : 'Edit Intent';
     }
   },
   watch: {
@@ -187,6 +253,12 @@ export default {
     setSelectedIntentId(item) {
       this.patternTable.selectedId = item.id;
       this.loadPatternsFromSelectedIntent();
+    },
+
+    editIntent(item) {
+      this.intentEdit.editedIndex = this.intentTable.values.indexOf(item);
+      this.intentEdit.editedItem = Object.assign({}, item);
+      this.dialogAddIntent.show = true;
     },
 
     loadPatternsFromSelectedIntent() {
