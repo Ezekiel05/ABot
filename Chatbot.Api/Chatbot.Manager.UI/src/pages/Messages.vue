@@ -146,6 +146,9 @@ export default {
         this.table_options.endDate,
         this.pagination_options
       ).then(data => {
+        if (data === undefined) {
+          return;
+        }
         this.table.values = data.result;  
         this.table.totalCount = data.total;
         this.table.loading = false;
