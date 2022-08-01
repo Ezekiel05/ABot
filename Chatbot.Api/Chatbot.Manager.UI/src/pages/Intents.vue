@@ -49,12 +49,12 @@
                 class="elevation-1"
               >
                 <template v-slot:[`item.pattern`]="{ item }">
-                  <v-btn @click="setSelectedIntentId(item)">
+                  <v-btn @click="loadPatternsFromIntentId(item)">
                     Show Patterns
                   </v-btn>
                 </template>
                 <template v-slot:[`item.responses`]="{ item }">
-                  <v-btn @click="setSelectedIntentId(item)">
+                  <v-btn @click="loadResponseCollectionFromIntentId(item)">
                     Show Responses
                   </v-btn>
                 </template>
@@ -257,55 +257,165 @@
     <v-dialog
       v-model="dialogResponseCollection.show"
       scrollable
-      max-width="500px"
+      max-width="1200px"
     >
       <v-card>
-        <v-card-text style="padding-top:5px;">
-          <v-card-title>
-            Response Collection
-          </v-card-title>
-          <v-data-table
-            :options.sync="responseCollection_pagination_options"
-            :headers="responseCollectionTable.headers"
-            :items="responseCollectionTable.values"
-            :items-per-page="10"
-            :server-items-length="responseCollectionTable.totalCount"
-            :loading="responseCollectionTable.loading"
-            :footer-props="{
-              'items-per-page-options': [5, 10, 20, 50]
-            }"
-            class="elevation-1"
-          >
-            <template v-slot:[`item.actions`]="{ item }">
-              <v-icon
-                small
-                class="mr-2"
-                @click="editItem(item)"
+        <v-card-text class="col-12" style="padding-top:5px;">
+          <div class="row">
+            <div class="col-5" style="padding-top:5px;">
+              <v-card-title>
+                Possible Response
+                <v-spacer></v-spacer>
+                <v-btn
+                  color="primary"
+                  :loading="dialogResponseCollection.addCollectionLoading"
+                  :disabled="dialogResponseCollection.addCollectionLoading"
+                  @click="saveResponseCollection()">+ Add</v-btn>
+              </v-card-title>
+              <v-data-table
+                :options.sync="responseCollection_pagination_options"
+                :headers="responseCollectionTable.headers"
+                :items="responseCollectionTable.values"
+                :items-per-page="10"
+                :server-items-length="responseCollectionTable.totalCount"
+                :loading="responseCollectionTable.loading"
+                :footer-props="{
+                  'items-per-page-options': [5, 10, 20, 50]
+                }"
+                class="elevation-1"
+                item-key="id"
+                @click:row="loadResponseContentFromResponseId"
               >
-                mdi-pencil
-              </v-icon>
-              <v-icon
-                small
-                @click="deleteItem(item)"
+                <template v-slot:[`item.actions`]="{ item }">
+                  <v-icon
+                    small
+                    @click="showDialogDeleteResponseCollection(item)"
+                  >
+                    mdi-delete
+                  </v-icon>
+                </template>
+              </v-data-table>
+            </div>
+            <div class="col-7" style="padding-top:5px;">
+              <v-card-title>
+                Content
+                <v-spacer></v-spacer>
+                <v-btn
+                  color="primary"
+                  :disabled="responseCollectionTable.selectedId <= 0"
+                  @click="showAddNewResponseContent"
+                  >+ Add</v-btn>
+              </v-card-title>
+              <v-data-table
+                :options.sync="responseContent_pagination_options"
+                :headers="responseContentTable.headers"
+                :items="responseContentTable.values"
+                :items-per-page="10"
+                :server-items-length="responseContentTable.totalCount"
+                :loading="responseContentTable.loading"
+                :footer-props="{
+                  'items-per-page-options': [5, 10, 20, 50]
+                }"
+                class="elevation-1"
               >
-                mdi-delete
-              </v-icon>
-            </template>
-          </v-data-table>
+                <template v-slot:[`item.actions`]="{ item }">
+                  <v-icon
+                    small
+                    class="mr-2"
+                    @click="showEditResponseContent(item)"
+                  >
+                    mdi-pencil
+                  </v-icon>
+                  <v-icon
+                    small
+                    @click="showDialogDeleteResponseContent(item)"
+                  >
+                    mdi-delete
+                  </v-icon>
+                </template>
+              </v-data-table>
+            </div>
+          </div>
         </v-card-text>
       </v-card>
     </v-dialog>
     <!-------------->
 
     <!--RESPONSE-ADD-->
+    <v-dialog
+      v-model="dialogAddResponseContent.show"
+      scrollable
+      max-width="500px"
+    >
+      <v-card>
+        <v-card-title>{{ responseContentAddOrEditTitle }}</v-card-title>
+        <v-divider></v-divider>
+        <v-card-text style="padding-top:5px;">
+          <v-form ref="form">
+            <v-text-field
+              label="Order Index"
+              outlined
+              v-model="responseContentEdit.editedItem.orderIndex"
+              type="number"
+            ></v-text-field>
+            <v-textarea
+              label="Content"
+              outlined
+              v-model="responseContentEdit.editedItem.responseText"
+            ></v-textarea>
+          </v-form>
+        </v-card-text>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-btn
+            color="blue darken-1"
+            text
+            v-on:click="dialogAddResponseContent.show = false"
+          >
+            Cancel
+          </v-btn>
+          <v-btn
+           :loading="dialogAddResponseContent.saveLoading"
+           :disabled="responseContentEdit.editedItem.responseText == ''"
+            color="blue darken-1"
+            text
+            v-on:click="saveResponseContent()"
+          >
+            Save
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
     <!-------------->
     
     <!--RESPONSE-DELETE-->
+    <v-dialog v-model="dialogDeleteResponseCollection.show" max-width="700px">
+      <v-card>
+        <v-card-title class="text-h5">Are you sure you want to delete Response Collection <q><b>{{ responseCollectionEdit.toDeleteItem.id }}</b></q>?</v-card-title>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="blue darken-1" text @click="closeDeleteResponseCollectionDialog">Cancel</v-btn>
+          <v-btn
+            color="blue darken-1"
+            text
+            :loading="dialogDeleteResponseCollection.saveLoading"
+            @click="confirmDeleteResponseCollection"
+          >
+            OK
+          </v-btn>
+          <v-spacer></v-spacer>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
     <!-------------->
     <!-------------->
   </div>
 </template>
-
+<style>
+  tr.v-data-table__selected {
+    background: #18aef3 !important;
+  }
+</style>
 <script>
 import { chatbotApi } from '../router/chatbotApi';
 
@@ -360,9 +470,7 @@ export default {
       dialogPattern: {
         show: false
       },
-      pattern_pagination_options: {
-        intentId: 0
-      },
+      pattern_pagination_options: {},
       patternTable: {
         search: "",
         loading: false,
@@ -403,18 +511,20 @@ export default {
 
 
       dialogResponseCollection: {
-        show: false
+        show: false,
+        addCollectionLoading: false
       },
       responseCollection_pagination_options: {
         intentId: 0
       },
       responseCollectionTable: {
+        selectedId: 0,
         search: "",
         loading: false,
         totalCount: 0,
         headers: [
           { text: 'ID', value: 'id',  },
-          { text: 'Text', value: 'text' },
+          { text: 'Content Count', value: 'contentText', sortable: false },
           { text: 'Action', value: 'actions', sortable: false }
         ],
         values: []
@@ -431,35 +541,80 @@ export default {
         editedIndex: -1,
         editedItem: {
           id: 0,
-          intentId: 0,
-          text: ""
+          intentId: 0
         },
         toDeleteItem: {
           id: 0,
-          intentId: 0,
-          text: ""
+          intentId: 0
         },
         defaultItem: {
           id: 0,
-          intentId: 0,
-          text: ""
+          intentId: 0
         }
       },
+
+
+      dialogResponseContent: {
+        show: false
+      },
+      responseContent_pagination_options: {
+        intentId: 0
+      },
+      responseContentTable: {
+        search: "",
+        loading: false,
+        totalCount: 0,
+        headers: [
+          { text: 'ID', value: 'id',  },
+          { text: 'Response Id', value: 'responseId' },
+          { text: 'Order Index', value: 'orderIndex' },
+          { text: 'Response Text', value: 'responseText' },
+          { text: 'Action', value: 'actions', sortable: false }
+        ],
+        values: []
+      },
+      dialogAddResponseContent: {
+        show: false,
+        saveLoading: false
+      },
+      dialogDeleteResponseContent: {
+        show: false,
+        saveLoading: false
+      },
+      responseContentEdit: {
+        editedIndex: -1,
+        editedItem: {
+          id: 0,
+          responseId: 0,
+          orderIndex: 0,
+          responseText: ""
+        },
+        toDeleteItem: {
+          id: 0,
+          responseId: 0,
+          orderIndex: 0,
+          responseText: ""
+        },
+        defaultItem: {
+          id: 0,
+          responseId: 0,
+          orderIndex: 0,
+          responseText: ""
+        }
+      }
     }
   },
   computed: {
     intentAddOrEditTitle () {
       return this.intentEdit.editedIndex === -1 ? "Add Intent" : 'Edit Intent';
     },
-    dialogAddIntent_Show () {
-      return this.dialogAddIntent.show;
-    },
-    dialogDeleteIntent_Show () {
-      return this.dialogDeleteIntent.show;
-    },
 
     patternAddOrEditTitle () {
       return this.patternEdit.editedIndex === -1 ? "Add Pattern" : 'Edit Pattern';
+    },
+
+    responseContentAddOrEditTitle () {
+      return this.patternEdit.editedIndex === -1 ? "Add Content" : 'Edit Content';
     },
   },
   watch: {
@@ -472,6 +627,18 @@ export default {
     pattern_pagination_options: {
       handler () {
         this.loadPatternsFromSelectedIntent()
+      },
+      deep: true,
+    },
+    responseCollection_pagination_options: {
+      handler () {
+        this.loadResponseCollectionFromSelectedIntent()
+      },
+      deep: true,
+    },
+    responseCollection_pagination_options: {
+      handler () {
+        this.loadResponseCollectionFromSelectedIntent()
       },
       deep: true,
     },
@@ -488,6 +655,17 @@ export default {
     dialogDeletePattern_Show (val) {
       val || this.closeDeletePatternDialog();
     },
+
+    dialogDeleteResponseCollection_Show (val) {
+      val || this.closeDeleteResponseCollectionDialog();
+    },
+
+    dialogAddResponseContent_Show (val) {
+      val || this.closeResponseContentDialog();
+    },
+    dialogDeleteResponseContent_Show (val) {
+      val || this.closeDeleteResponseContentDialog();
+    }
   },
   created() {
     this.initializeIntentTable();
@@ -500,7 +678,7 @@ export default {
       });
     },
 
-    setSelectedIntentId(item) {
+    loadPatternsFromIntentId(item) {
       this.intentTable.selectedIntentId = item.id;
       this.loadPatternsFromSelectedIntent();
     },
@@ -668,7 +846,166 @@ export default {
     },
     /*******************************************************************/
 
-    
+    /***********************RESPONSE COLLECTION*************************/
+    loadResponseCollectionFromIntentId(item) {
+      this.intentTable.selectedIntentId = item.id;
+      this.responseContentTable.values = [];
+      this.loadResponseCollectionFromSelectedIntent();
+    },
+
+    loadResponseCollectionFromSelectedIntent() {
+      this.dialogResponseCollection.show = true;
+      this.responseCollectionTable.loading = true;
+      this.initializeResponseCollectionTable();
+    },
+
+    initializeResponseCollectionTable() {
+      chatbotApi.Response.GetAllPaginated(
+        this.responseCollection_pagination_options,
+        this.intentTable.selectedIntentId
+      ).then(data => {
+        if (data === undefined) {
+          return;
+        }
+        this.responseCollectionTable.selectedId = 0;
+        this.responseCollectionTable.values = data.result;  
+        this.responseCollectionTable.totalCount = data.total;
+        this.responseCollectionTable.loading = false;
+
+        this.responseCollectionTable.selectedId = data.result[0].id;
+        this.loadResponseContentFromSelectedResponse();
+      });
+    },
+
+    saveResponseCollection() {
+      this.dialogResponseCollection.addCollectionLoading = true;
+      this.responseCollectionEdit.editedItem.intentId = this.intentTable.selectedIntentId;
+
+      chatbotApi.Response.Save(this.responseCollectionEdit.editedItem).then(() =>
+      {
+        this.initializeResponseCollectionTable();
+        this.dialogResponseCollection.addCollectionLoading = false;
+      });
+    },
+
+    showDialogDeleteResponseCollection(item) {
+      this.responseCollectionEdit.editedIndex = this.responseCollectionTable.values.indexOf(item);
+      this.responseCollectionEdit.editedItem = Object.assign({}, item);
+      this.responseCollectionEdit.toDeleteItem = item;
+      this.dialogDeleteResponseCollection.show = true;
+    },
+
+    confirmDeleteResponseCollection() {
+      console.log(this.responseCollectionEdit)
+      this.dialogDeleteResponseCollection.saveLoading = true;
+      chatbotApi.Response.Delete(this.responseCollectionEdit.toDeleteItem.id).then(() =>
+      {
+        this.initializeResponseCollectionTable();
+        this.closeDeleteResponseCollectionDialog();
+      });
+    },
+
+    closeDeleteResponseCollectionDialog() {
+      this.dialogDeleteResponseCollection.show = false;
+      this.dialogDeleteResponseCollection.saveLoading = false;
+      this.responseCollectionEdit.toDeleteItem = this.responseCollectionEdit.defaultItem;
+      this.$nextTick(() => {
+        this.responseCollectionEdit.editedItem = Object.assign({}, this.responseCollectionEdit.defaultItem);
+        this.responseCollectionEdit.editedIndex = -1;
+      });
+    },
+    /*******************************************************************/
+
+    /***********************RESPONSE Content*************************/
+    loadResponseContentFromResponseId(item) {
+      //row.select(true);
+      this.responseCollectionTable.selectedId = item.id;
+      this.loadResponseContentFromSelectedResponse();
+    },
+
+    loadResponseContentFromSelectedResponse() {
+      this.responseContentTable.loading = true;
+      this.initializeResponseContentTable();
+    },
+
+    initializeResponseContentTable() {
+      chatbotApi.ResponseContent.GetAllPaginated(
+        this.responseContent_pagination_options,
+        this.responseCollectionTable.selectedId
+      ).then(data => {
+        if (data === undefined) {
+          return;
+        }
+        this.responseContentTable.values = data.result;  
+        this.responseContentTable.totalCount = data.total;
+        this.responseContentTable.loading = false;
+      });
+    },
+
+    showAddNewResponseContent() {
+      this.responseContentEdit.editedItem = Object.assign({}, this.responseContentEdit.defaultItem);
+      this.responseContentEdit.editedItem.intentId = this.responseContentTable.selectedIntentId;
+      this.responseContentEdit.editedItem.responseId = this.responseCollectionTable.selectedId;
+      this.dialogAddResponseContent.show = true;
+    },
+
+    showEditResponseContent(item) {
+      this.responseContentEdit.editedIndex = this.responseContentTable.values.indexOf(item);
+      this.responseContentEdit.editedItem = Object.assign({}, item);
+      this.dialogAddResponseContent.show = true;
+    },
+
+    saveResponseContent() {
+      this.dialogAddResponseContent.saveLoading = true;
+      if (this.responseContentEdit.editedIndex > -1) {
+        Object.assign(
+          this.responseContentTable.values[this.responseContentEdit.editedIndex],
+          this.responseContentEdit.editedItem
+        );
+      }
+      chatbotApi.ResponseContent.Save(this.responseContentEdit.editedItem).then(() =>
+      {
+        this.initializeResponseContentTable();
+        this.closeResponseContentDialog();
+      });
+    },
+
+    closeResponseContentDialog() {
+      this.dialogAddResponseContent.show = false;
+      this.$nextTick(() => {
+        this.responseContentEdit.editedItem = Object.assign({}, this.responseContentEdit.defaultItem);
+        this.responseContentEdit.editedIndex = -1;
+        this.dialogAddResponseContent.saveLoading = false;
+        this.$refs.form.reset();
+      });
+    },
+
+    showDialogDeleteResponseContent(item) {
+      this.responseContentEdit.editedIndex = this.responseContentTable.values.indexOf(item);
+      this.responseContentEdit.editedItem = Object.assign({}, item);
+      this.responseContentEdit.toDeleteItem = item;
+      this.dialogDeleteResponseContent.show = true;
+    },
+
+    confirmDeleteResponseContent() {
+      this.dialogDeleteResponseContent.saveLoading = true;
+      chatbotApi.ResponseContent.Delete(this.responseContentEdit.toDeleteItem.id).then(() =>
+      {
+        this.initializeResponseContentTable();
+        this.closeDeleteResponseContentDialog();
+      });
+    },
+
+    closeDeleteResponseContentDialog() {
+      this.dialogDeleteResponseContent.show = false;
+      this.dialogDeleteResponseContent.saveLoading = false;
+      this.responseContentEdit.toDeleteItem = this.responseContentEdit.defaultItem;
+      this.$nextTick(() => {
+        this.responseContentEdit.editedItem = Object.assign({}, this.responseContentEdit.defaultItem);
+        this.responseContentEdit.editedIndex = -1;
+      });
+    }
+    /*******************************************************************/
   }
 }
 </script>
