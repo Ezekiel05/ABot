@@ -79,7 +79,8 @@
         </v-card>
       </div>
     </div>
-    <!--INTENT ADD-->
+    <!--INTENT-->
+    <!--INTENT-ADD-->
     <v-dialog
       v-model="dialogAddIntent.show"
       scrollable
@@ -120,10 +121,10 @@
     </v-dialog>
     <!-------------->
 
-    <!--INTENT DELETE-->
+    <!--INTENT-DELETE-->
     <v-dialog v-model="dialogDeleteIntent.show" max-width="500px">
       <v-card>
-        <v-card-title class="text-h5">Are you sure you want to delete intent <b>{{ intentEdit.toDeleteItem.tag }}</b>?</v-card-title>
+        <v-card-title class="text-h5">Are you sure you want to delete intent <q><b>{{ intentEdit.toDeleteItem.tag }}</b></q>?</v-card-title>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="blue darken-1" text @click="closeDeleteIntentDialog">Cancel</v-btn>
@@ -140,9 +141,120 @@
       </v-card>
     </v-dialog>
     <!-------------->
+    <!-------------->
 
     <!--PATTERN-->
+    <!--PATTERN-TABLE-->
     <v-dialog
+      v-model="dialogPattern.show"
+      scrollable
+      max-width="500px"
+    >
+      <v-card>
+        <v-card-text style="padding-top:5px;">
+          <v-card-title>
+            Patterns
+            <v-spacer></v-spacer>
+            <v-btn color="primary" @click="showAddNewPattern()">+ Add</v-btn>
+          </v-card-title>
+          <v-data-table
+            :options.sync="pattern_pagination_options"
+            :headers="patternTable.headers"
+            :items="patternTable.values"
+            :items-per-page="10"
+            :server-items-length="patternTable.totalCount"
+            :loading="patternTable.loading"
+            :footer-props="{
+              'items-per-page-options': [5, 10, 20, 50]
+            }"
+            class="elevation-1"
+          >
+            <template v-slot:[`item.actions`]="{ item }">
+              <v-icon
+                small
+                class="mr-2"
+                @click="showEditPattern(item)"
+              >
+                mdi-pencil
+              </v-icon>
+              <v-icon
+                small
+                @click="showDialogDeletePattern(item)"
+              >
+                mdi-delete
+              </v-icon>
+            </template>
+          </v-data-table>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <!-------------->
+    <!--PATTERN-ADD-->
+    <v-dialog
+      v-model="dialogAddPattern.show"
+      scrollable
+      max-width="500px"
+    >
+      <v-card>
+        <v-card-title>{{ patternAddOrEditTitle }}</v-card-title>
+        <v-divider></v-divider>
+        <v-card-text style="padding-top:5px;">
+          <v-form ref="form">
+            <v-text-field
+              label="Text"
+              outlined
+              v-model="patternEdit.editedItem.text"
+            ></v-text-field>
+          </v-form>
+        </v-card-text>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-btn
+            color="blue darken-1"
+            text
+            v-on:click="dialogAddPattern.show = false"
+          >
+            Cancel
+          </v-btn>
+          <v-btn
+           :loading="dialogAddPattern.saveLoading"
+           :disabled="patternEdit.editedItem.text == ''"
+            color="blue darken-1"
+            text
+            v-on:click="savePattern()"
+          >
+            Save
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <!-------------->
+
+    <!--PATTERN-DELETE-->
+    <v-dialog v-model="dialogDeletePattern.show" max-width="500px">
+      <v-card>
+        <v-card-title class="text-h5">Are you sure you want to delete pattern <q><b>{{ patternEdit.toDeleteItem.text }}</b></q>?</v-card-title>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="blue darken-1" text @click="closeDeletePatternDialog">Cancel</v-btn>
+          <v-btn
+            color="blue darken-1"
+            text
+            :loading="dialogDeletePattern.saveLoading"
+            @click="confirmDeletePattern"
+          >
+            OK
+          </v-btn>
+          <v-spacer></v-spacer>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <!-------------->
+
+    <!-------------->
+    <!--RESPONSE-->
+    <!--RESPONSE-TABLE-->
+    <!-- <v-dialog
       v-model="dialogPattern.show"
       scrollable
       max-width="500px"
@@ -190,7 +302,13 @@
           </v-data-table>
         </v-card-text>
       </v-card>
-    </v-dialog>
+    </v-dialog> -->
+    <!-------------->
+    <!--RESPONSE-ADD-->
+    <!-------------->
+    
+    <!--RESPONSE-DELETE-->
+    <!-------------->
     <!-------------->
   </div>
 </template>
@@ -209,7 +327,7 @@ export default {
       },
       intent_pagination_options: {},
       intentTable: {
-        selectedId: 0,
+        selectedIntentId: 0,
         search: "",
         loading: false,
         totalCount: 0,
@@ -263,7 +381,33 @@ export default {
           { text: 'Action', value: 'actions', sortable: false }
         ],
         values: []
-      }
+      },
+      dialogAddPattern: {
+        show: false,
+        saveLoading: false
+      },
+      dialogDeletePattern: {
+        show: false,
+        saveLoading: false
+      },
+      patternEdit: {
+        editedIndex: -1,
+        editedItem: {
+          id: 0,
+          intentId: 0,
+          text: ""
+        },
+        toDeleteItem: {
+          id: 0,
+          intentId: 0,
+          text: ""
+        },
+        defaultItem: {
+          id: 0,
+          intentId: 0,
+          text: ""
+        }
+      },
     }
   },
   computed: {
@@ -275,6 +419,10 @@ export default {
     },
     dialogDeleteIntent_Show () {
       return this.dialogDeleteIntent.show;
+    },
+
+    patternAddOrEditTitle () {
+      return this.patternEdit.editedIndex === -1 ? "Add Pattern" : 'Edit Pattern';
     },
   },
   watch: {
@@ -324,24 +472,14 @@ export default {
     },
 
     setSelectedIntentId(item) {
-      this.patternTable.selectedId = item.id;
+      this.intentTable.selectedIntentId = item.id;
       this.loadPatternsFromSelectedIntent();
     },
 
     loadPatternsFromSelectedIntent() {
       this.dialogPattern.show = true;
       this.patternTable.loading = true;
-      chatbotApi.Pattern.GetAllPaginated(
-        this.pattern_pagination_options,
-        this.patternTable.selectedId
-      ).then(data => {
-        if (data === undefined) {
-          return;
-        }
-        this.patternTable.values = data.result;  
-        this.patternTable.totalCount = data.total;
-        this.patternTable.loading = false;
-      });
+      this.initializePatternTable();
     },
 
     showAddNewIntent() {
@@ -403,6 +541,83 @@ export default {
       this.$nextTick(() => {
         this.intentEdit.editedItem = Object.assign({}, this.intentEdit.defaultItem);
         this.intentEdit.editedIndex = -1;
+      });
+    },
+
+    initializePatternTable() {
+      chatbotApi.Pattern.GetAllPaginated(
+        this.pattern_pagination_options,
+        this.intentTable.selectedIntentId
+      ).then(data => {
+        if (data === undefined) {
+          return;
+        }
+        this.patternTable.values = data.result;  
+        this.patternTable.totalCount = data.total;
+        this.patternTable.loading = false;
+      });
+    },
+
+    showAddNewPattern() {
+      this.patternEdit.editedItem = Object.assign({}, this.patternEdit.defaultItem);
+      this.patternEdit.editedItem.intentId = this.intentTable.selectedIntentId;
+      this.dialogAddPattern.show = true;
+    },
+
+    showEditPattern(item) {
+      this.patternEdit.editedIndex = this.patternTable.values.indexOf(item);
+      this.patternEdit.editedItem = Object.assign({}, item);
+      this.dialogAddPattern.show = true;
+    },
+
+    savePattern() {
+      this.dialogAddPattern.saveLoading = true;
+      if (this.patternEdit.editedIndex > -1) {
+        Object.assign(
+          this.patternTable.values[this.patternEdit.editedIndex],
+          this.patternEdit.editedItem
+        );
+      }
+      chatbotApi.Pattern.Save(this.patternEdit.editedItem).then(() =>
+      {
+        this.initializePatternTable();
+        this.closePatternDialog();
+      });
+    },
+
+    closePatternDialog() {
+      this.dialogAddPattern.show = false;
+      this.$nextTick(() => {
+        this.patternEdit.editedItem = Object.assign({}, this.patternEdit.defaultItem);
+        this.patternEdit.editedIndex = -1;
+        this.dialogAddPattern.saveLoading = false;
+        this.$refs.form.reset();
+      });
+    },
+
+    showDialogDeletePattern(item) {
+      this.patternEdit.editedIndex = this.patternTable.values.indexOf(item);
+      this.patternEdit.editedItem = Object.assign({}, item);
+      this.patternEdit.toDeleteItem = item;
+      this.dialogDeletePattern.show = true;
+    },
+
+    confirmDeletePattern() {
+      this.dialogDeletePattern.saveLoading = true;
+      chatbotApi.Pattern.Delete(this.patternEdit.toDeleteItem.id).then(() =>
+      {
+        this.initializePatternTable();
+        this.closeDeletePatternDialog();
+      });
+    },
+
+    closeDeletePatternDialog() {
+      this.dialogDeletePattern.show = false;
+      this.dialogDeletePattern.saveLoading = false;
+      this.patternEdit.toDeleteItem = this.patternEdit.defaultItem;
+      this.$nextTick(() => {
+        this.patternEdit.editedItem = Object.assign({}, this.patternEdit.defaultItem);
+        this.patternEdit.editedIndex = -1;
       });
     },
   }
