@@ -2,36 +2,39 @@
   <div>
     <div class="row">
       <div class="col-12">
-        <card>
+        <v-card>
           <div class="row col-12">
             <div class="col-6">
-              <h5 class="card-category">Saved Chatbot conversations</h5>
-              <h2 class="card-title">Messages</h2>
+              <v-card-title>
+                Messages
+              </v-card-title>
             </div>
           </div>
           <div class="row col-6">
-            <v-menu
-              v-model="dateRangePicker"
-              :close-on-content-click="false"
-              max-width="290"
-              offset-y
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
-                  v-model="dateRangeText"
-                  label="Date range"
-                  prepend-icon="mdi-calendar"
-                  readonly
-                  v-bind="attrs"
-                  v-on="on"
-                ></v-text-field>
-              </template>
-              <v-date-picker
-                v-model="table_options.dates"
-                @change="dateRangePicker = false"
-                range
-              ></v-date-picker>
-            </v-menu>
+            <v-card-title>
+              <v-menu
+                v-model="dateRangePicker"
+                :close-on-content-click="false"
+                max-width="290"
+                offset-y
+              >
+                <template v-slot:activator="{ on, attrs }">
+                  <v-text-field
+                    v-model="dateRangeText"
+                    label="Date range"
+                    prepend-icon="mdi-calendar"
+                    readonly
+                    v-bind="attrs"
+                    v-on="on"
+                  ></v-text-field>
+                </template>
+                <v-date-picker
+                  v-model="table_options.dates"
+                  @change="dateRangePicker = false"
+                  range
+                ></v-date-picker>
+              </v-menu>
+            </v-card-title>
             <div class="col-1"></div>
             <v-btn
               class="col-2"
@@ -56,7 +59,7 @@
             class="elevation-1"
           >
           </v-data-table>
-        </card>
+        </v-card>
       </div>
     </div>
   </div>
