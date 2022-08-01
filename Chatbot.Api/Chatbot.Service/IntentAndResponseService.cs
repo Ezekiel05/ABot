@@ -40,15 +40,19 @@ namespace Chatbot.Service
                     Patterns = patterns.Where(pattern => pattern.IntentId == intent.Id).Select(pattern => pattern.Text).ToList(),
                     Responses = responses.Where(resp => resp.IntentId == intent.Id)
                                          .Select(resp => 
-                                            responseContents.Where(cont => cont.ResponseId == resp.Id)
+                                            responseContents.Where(cont => cont.ResponseId == resp.Id && !string.IsNullOrEmpty(cont.ResponseText))
                                                             .OrderBy(cont => cont.OrderIndex)
                                                             .Select(cont => cont.ResponseText)
                                                             .ToList()
                                          )
+                                         .Where(r => r.Count > 0)
                                          .ToList()
                 };
 
-                intentsWithResponses.Add(intentToAdd);
+                if (intentToAdd.Responses.Count > 0)
+                {
+                    intentsWithResponses.Add(intentToAdd);
+                }
             }
 
             return intentsWithResponses;
