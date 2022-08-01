@@ -64,9 +64,15 @@ namespace Chatbot.Service
                 }
             }
 
-            IList<Response> results = await responses
+            IList<Api.DTO.ResponseCollection> results = await responses
                 .Skip((options.Page - 1) * options.ItemsPerPage)
                 .Take(options.ItemsPerPage)
+                .Select(r => new Api.DTO.ResponseCollection
+                {
+                    Id = r.Id,
+                    IntentId = r.IntentId,
+                    ContentCount = _context.ResponseContents.Count(c => c.ResponseId == r.Id)
+                })
                 .ToListAsync();
 
             return new Api.DTO.Pagination.PaginationResult
