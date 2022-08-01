@@ -12,7 +12,14 @@
             <div class="col-6">
               <div class="float-right">
                 <v-btn color="primary" @click="showAddNewIntent()">+ Add</v-btn>
-                <v-btn color="error">Restart Bot</v-btn>
+                <v-btn
+                  :loading="restartChatbotButton.loading"
+                  :disabled="restartChatbotButton.loading"
+                  color="error"
+                  @click="restartChatbot()"
+                >
+                  Restart Bot
+                </v-btn>
               </div>
             </div>
           </div>
@@ -61,7 +68,7 @@
                   </v-icon>
                   <v-icon
                     small
-                    @click="deleteItem(item)"
+                    @click="showDialogDeleteIntent(item)"
                   >
                     mdi-delete
                   </v-icon>
@@ -108,6 +115,27 @@
           >
             Save
           </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <!-------------->
+
+    <!--INTENT DELETE-->
+    <v-dialog v-model="dialogDeleteIntent.show" max-width="500px">
+      <v-card>
+        <v-card-title class="text-h5">Are you sure you want to delete intent <b>{{ intentEdit.toDeleteItem.tag }}</b>?</v-card-title>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="blue darken-1" text @click="closeDeleteIntentDialog">Cancel</v-btn>
+          <v-btn
+            color="blue darken-1"
+            text
+            :loading="dialogDeleteIntent.saveLoading"
+            @click="confirmDeleteIntent"
+          >
+            OK
+          </v-btn>
+          <v-spacer></v-spacer>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -176,7 +204,9 @@ export default {
   },
   data() {
     return {
-      dateRangePicker: false,
+      restartChatbotButton: {
+        loading: false
+      },
       intent_pagination_options: {},
       intentTable: {
         selectedId: 0,
@@ -196,16 +226,24 @@ export default {
         show: false,
         saveLoading: false
       },
+      dialogDeleteIntent: {
+        show: false,
+        saveLoading: false
+      },
       intentEdit: {
         editedIndex: -1,
         editedItem: {
           id: 0,
           tag: ""
         },
-        defaultItem: {
+        toDeleteItem: {
           id: 0,
           tag: ""
         },
+        defaultItem: {
+          id: 0,
+          tag: ""
+        }
       },
 
 
@@ -235,6 +273,9 @@ export default {
     dialogAddIntent_Show () {
       return this.dialogAddIntent.show;
     },
+    dialogDeleteIntent_Show () {
+      return this.dialogDeleteIntent.show;
+    },
   },
   watch: {
     intent_pagination_options: {
@@ -252,16 +293,30 @@ export default {
     dialogAddIntent_Show (val) {
       val || this.closeIntentDialog();
     },
+    dialogDeleteIntent_Show (val) {
+      val || this.closeDeleteIntentDialog();
+    },
   },
   created() {
     this.initializeIntentTable();
   },
   methods: {
+    restartChatbot() {
+      this.restartChatbotButton.loading = true;
+      chatbotApi.Chatbot.Restart();
+      chatbotApi.Chatbot.Initialize().then(() => {
+        this.restartChatbotButton.loading = false;
+      });
+    },
+
     initializeIntentTable() {
       this.intentTable.loading = true;
       chatbotApi.Intent.GetAllPaginated(
         this.intent_pagination_options,
       ).then(data => {
+        if (data === undefined) {
+          return;
+        }
         this.intentTable.values = data.result;  
         this.intentTable.totalCount = data.total;
         this.intentTable.loading = false;
@@ -280,6 +335,9 @@ export default {
         this.pattern_pagination_options,
         this.patternTable.selectedId
       ).then(data => {
+        if (data === undefined) {
+          return;
+        }
         this.patternTable.values = data.result;  
         this.patternTable.totalCount = data.total;
         this.patternTable.loading = false;
@@ -319,6 +377,32 @@ export default {
         this.intentEdit.editedIndex = -1;
         this.dialogAddIntent.saveLoading = false;
         this.$refs.form.reset();
+      });
+    },
+
+    showDialogDeleteIntent(item) {
+      this.intentEdit.editedIndex = this.intentTable.values.indexOf(item);
+      this.intentEdit.editedItem = Object.assign({}, item);
+      this.intentEdit.toDeleteItem = item;
+      this.dialogDeleteIntent.show = true;
+    },
+
+    confirmDeleteIntent() {
+      this.dialogDeleteIntent.saveLoading = true;
+      chatbotApi.Intent.Delete(this.intentEdit.toDeleteItem.id).then(() =>
+      {
+        this.initializeIntentTable();
+        this.closeDeleteIntentDialog();
+      });
+    },
+
+    closeDeleteIntentDialog() {
+      this.dialogDeleteIntent.show = false;
+      this.dialogDeleteIntent.saveLoading = false;
+      this.intentEdit.toDeleteItem = this.intentEdit.defaultItem;
+      this.$nextTick(() => {
+        this.intentEdit.editedItem = Object.assign({}, this.intentEdit.defaultItem);
+        this.intentEdit.editedIndex = -1;
       });
     },
   }
