@@ -34,6 +34,7 @@
                   label="Search"
                   single-line
                   hide-details
+                  v-on:keyup.enter="initializeIntentTable"
                 ></v-text-field>
               </v-card-title>
               <v-data-table
@@ -710,6 +711,7 @@ export default {
 
     /*****************************INTENTS*********************************/
     initializeIntentTable() {
+      this.intent_pagination_options.search = this.intentTable.search;
       this.intentTable.loading = true;
       chatbotApi.Intent.GetAllPaginated(
         this.intent_pagination_options,
