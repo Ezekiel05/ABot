@@ -50,12 +50,18 @@
                 class="elevation-1"
               >
                 <template v-slot:[`item.pattern`]="{ item }">
-                  <v-btn @click="loadPatternsFromIntentId(item)">
+                  <v-btn
+                    rounded
+                    color="warning"
+                    @click="loadPatternsFromIntentId(item)">
                     Show Patterns
                   </v-btn>
                 </template>
                 <template v-slot:[`item.responses`]="{ item }">
-                  <v-btn @click="loadResponseCollectionFromIntentId(item)">
+                  <v-btn
+                    rounded
+                    color="success"
+                    @click="loadResponseCollectionFromIntentId(item)">
                     Show Responses
                   </v-btn>
                 </template>
@@ -149,9 +155,24 @@
     <v-dialog
       v-model="dialogPattern.show"
       scrollable
-      max-width="500px"
+      max-width="700px"
     >
       <v-card>
+        <v-card-title>
+          <div class="row">
+            <div class="col-9" style="padding-top: 25px;">Patterns for Intent &nbsp; <b><q>{{ dialogPattern.title }}</q></b></div>
+            <div class="col-3">
+              <v-btn
+                icon
+                class="ma-2 float-right"
+                @click="dialogPattern.show = false"
+              >
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </div>
+          </div>
+        </v-card-title>
+        <v-divider></v-divider>
         <v-card-text style="padding-top:5px;">
           <v-card-title>
             Patterns
@@ -261,6 +282,21 @@
       max-width="1200px"
     >
       <v-card>
+        <v-card-title>
+          <div class="row">
+            <div class="col-9" style="padding-top: 25px;">Responses for Intent &nbsp; <b><q>{{ dialogPattern.title }}</q></b></div>
+            <div class="col-3">
+              <v-btn
+                icon
+                class="ma-2 float-right"
+                @click="dialogResponseCollection.show = false"
+              >
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </div>
+          </div>
+        </v-card-title>
+        <v-divider></v-divider>
         <v-card-text class="col-12" style="padding-top:5px;">
           <div class="row">
             <div class="col-5" style="padding-top:5px;">
@@ -488,7 +524,8 @@ export default {
 
 
       dialogPattern: {
-        show: false
+        show: false,
+        title: ""
       },
       pattern_pagination_options: {},
       patternTable: {
@@ -722,6 +759,7 @@ export default {
     },
 
     loadPatternsFromIntentId(item) {
+      this.dialogPattern.title = item.tag;
       this.intentTable.selectedIntentId = item.id;
       this.loadPatternsFromSelectedIntent();
     },
@@ -893,6 +931,7 @@ export default {
 
     /***********************RESPONSE COLLECTION*************************/
     loadResponseCollectionFromIntentId(item) {
+      this.dialogPattern.title = item.tag;
       this.intentTable.selectedIntentId = item.id;
       this.responseContentTable.values = [];
       this.loadResponseCollectionFromSelectedIntent();
