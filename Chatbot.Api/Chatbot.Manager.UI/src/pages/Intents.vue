@@ -927,7 +927,7 @@ export default {
 
     /*****************************PATTERNS*********************************/
     initializePatternTable() {
-      this.pattern_pagination_options.search = this.intentTable.search;
+      this.pattern_pagination_options.search = this.patternTable.search;
       this.pattern_pagination_options.intentId = this.intentTable.selectedIntentId;
       chatbotApi.Pattern.GetAllPaginated(
         this.pattern_pagination_options
