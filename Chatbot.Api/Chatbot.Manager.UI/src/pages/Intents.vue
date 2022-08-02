@@ -131,19 +131,21 @@
     <!--INTENT-DELETE-->
     <v-dialog v-model="dialogDeleteIntent.show" max-width="500px">
       <v-card>
+        <v-card-title>Delete Intent</v-card-title>
+        <v-divider></v-divider>
         <v-card-title class="text-h5">Are you sure you want to delete intent <q><b>{{ intentEdit.toDeleteItem.tag }}</b></q>?</v-card-title>
+        <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="blue darken-1" text @click="closeDeleteIntentDialog">Cancel</v-btn>
           <v-btn
-            color="blue darken-1"
+            color="red darken-1"
             text
             :loading="dialogDeleteIntent.saveLoading"
             @click="confirmDeleteIntent"
           >
             OK
           </v-btn>
-          <v-spacer></v-spacer>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -155,7 +157,7 @@
     <v-dialog
       v-model="dialogPattern.show"
       scrollable
-      max-width="700px"
+      max-width="500px"
     >
       <v-card>
         <v-card-title>
@@ -255,19 +257,21 @@
     <!--PATTERN-DELETE-->
     <v-dialog v-model="dialogDeletePattern.show" max-width="500px">
       <v-card>
+        <v-card-title>Delete Pattern</v-card-title>
+        <v-divider></v-divider>
         <v-card-title class="text-h5">Are you sure you want to delete pattern <q><b>{{ patternEdit.toDeleteItem.text }}</b></q>?</v-card-title>
+        <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="blue darken-1" text @click="closeDeletePatternDialog">Cancel</v-btn>
           <v-btn
-            color="blue darken-1"
+            color="red darken-1"
             text
             :loading="dialogDeletePattern.saveLoading"
             @click="confirmDeletePattern"
           >
             OK
           </v-btn>
-          <v-spacer></v-spacer>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -284,7 +288,7 @@
       <v-card>
         <v-card-title>
           <div class="row">
-            <div class="col-9" style="padding-top: 25px;">Responses for Intent &nbsp; <b><q>{{ dialogPattern.title }}</q></b></div>
+            <div class="col-9" style="padding-top: 25px;">Responses for Intent &nbsp; <b><q>{{ dialogResponseCollection.title }}</q></b></div>
             <div class="col-3">
               <v-btn
                 icon
@@ -307,7 +311,7 @@
                   color="primary"
                   :loading="dialogResponseCollection.addCollectionLoading"
                   :disabled="dialogResponseCollection.addCollectionLoading"
-                  @click="saveResponseCollection()">+ Add</v-btn>
+                  @click="dialogAddResponseCollection.show = true">+ Add</v-btn>
               </v-card-title>
               <v-data-table
                 :options.sync="responseCollection_pagination_options"
@@ -378,6 +382,41 @@
     </v-dialog>
     <!-------------->
 
+    <!--RESPONSE-COLLECTION-ADD-->
+    <v-dialog
+      v-model="dialogAddResponseCollection.show"
+      scrollable
+      max-width="500px"
+    >
+      <v-card>
+        <v-card-title>Add New Response Collection</v-card-title>
+        <v-divider></v-divider>
+        <v-card-title class="text-h5">
+          Add new collection for Intent &nbsp; <b><q>{{ dialogResponseCollection.title }}</q></b>?
+        </v-card-title>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="blue darken-1"
+            text
+            v-on:click="dialogAddResponseCollection.show = false"
+          >
+            Cancel
+          </v-btn>
+          <v-btn
+           :loading="dialogAddResponseCollection.saveLoading"
+            color="blue darken-1"
+            text
+            v-on:click="saveResponseCollection()"
+          >
+            Add
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <!-------------->
+
     <!--RESPONSE-ADD-->
     <v-dialog
       v-model="dialogAddResponseContent.show"
@@ -428,38 +467,42 @@
     <!--RESPONSE-DELETE-->
     <v-dialog v-model="dialogDeleteResponseCollection.show" max-width="700px">
       <v-card>
+        <v-card-title>Delete Response Collection</v-card-title>
+        <v-divider></v-divider>
         <v-card-title class="text-h5">Are you sure you want to delete Response Collection <q><b>{{ responseCollectionEdit.toDeleteItem.id }}</b></q>?</v-card-title>
+        <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="blue darken-1" text @click="closeDeleteResponseCollectionDialog">Cancel</v-btn>
           <v-btn
-            color="blue darken-1"
+            color="red darken-1"
             text
             :loading="dialogDeleteResponseCollection.saveLoading"
             @click="confirmDeleteResponseCollection"
           >
             OK
           </v-btn>
-          <v-spacer></v-spacer>
         </v-card-actions>
       </v-card>
     </v-dialog>
 
     <v-dialog v-model="dialogDeleteResponseContent.show" max-width="700px">
       <v-card>
+        <v-card-title>Delete Response Content</v-card-title>
+        <v-divider></v-divider>
         <v-card-title class="text-h5">Are you sure you want to delete Response <q><b>{{ responseContentEdit.toDeleteItem.responseText }}</b></q>?</v-card-title>
+        <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="blue darken-1" text @click="closeDeleteResponseContentDialog">Cancel</v-btn>
           <v-btn
-            color="blue darken-1"
+            color="red darken-1"
             text
             :loading="dialogDeleteResponseContent.saveLoading"
             @click="confirmDeleteResponseContent"
           >
             OK
           </v-btn>
-          <v-spacer></v-spacer>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -569,6 +612,7 @@ export default {
 
       dialogResponseCollection: {
         show: false,
+        title: "",
         addCollectionLoading: false
       },
       responseCollection_pagination_options: {},
@@ -931,7 +975,7 @@ export default {
 
     /***********************RESPONSE COLLECTION*************************/
     loadResponseCollectionFromIntentId(item) {
-      this.dialogPattern.title = item.tag;
+      this.dialogResponseCollection.title = item.tag;
       this.intentTable.selectedIntentId = item.id;
       this.responseContentTable.values = [];
       this.loadResponseCollectionFromSelectedIntent();
@@ -962,6 +1006,7 @@ export default {
     },
 
     saveResponseCollection() {
+      this.dialogAddResponseCollection.saveLoading = true;
       this.dialogResponseCollection.addCollectionLoading = true;
       this.responseCollectionEdit.editedItem.intentId = this.intentTable.selectedIntentId;
 
@@ -969,6 +1014,8 @@ export default {
       {
         this.initializeResponseCollectionTable();
         this.dialogResponseCollection.addCollectionLoading = false;
+        this.dialogAddResponseCollection.show = false;
+        this.dialogAddResponseCollection.saveLoading = false;
       });
     },
 
