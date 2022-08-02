@@ -534,9 +534,7 @@ export default {
         show: false,
         addCollectionLoading: false
       },
-      responseCollection_pagination_options: {
-        intentId: 0
-      },
+      responseCollection_pagination_options: {},
       responseCollectionTable: {
         selectedId: 0,
         search: "",
