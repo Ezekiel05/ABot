@@ -790,9 +790,10 @@ export default {
 
     /*****************************PATTERNS*********************************/
     initializePatternTable() {
+      this.pattern_pagination_options.search = this.intentTable.search;
+      this.pattern_pagination_options.intentId = this.intentTable.selectedIntentId;
       chatbotApi.Pattern.GetAllPaginated(
-        this.pattern_pagination_options,
-        this.intentTable.selectedIntentId
+        this.pattern_pagination_options
       ).then(data => {
         if (data === undefined) {
           return;
@@ -881,9 +882,9 @@ export default {
     },
 
     initializeResponseCollectionTable() {
+      this.responseCollection_pagination_options.intentId = this.intentTable.selectedIntentId;
       chatbotApi.Response.GetAllPaginated(
-        this.responseCollection_pagination_options,
-        this.intentTable.selectedIntentId
+        this.responseCollection_pagination_options
       ).then(data => {
         if (data === undefined) {
           return;
@@ -950,9 +951,10 @@ export default {
     },
 
     initializeResponseContentTable() {
+      this.responseContent_pagination_options.search = this.responseContentTable.search;
+      this.responseContent_pagination_options.responseId = this.responseCollectionTable.selectedId;
       chatbotApi.ResponseContent.GetAllPaginated(
-        this.responseContent_pagination_options,
-        this.responseCollectionTable.selectedId
+        this.responseContent_pagination_options
       ).then(data => {
         if (data === undefined) {
           return;

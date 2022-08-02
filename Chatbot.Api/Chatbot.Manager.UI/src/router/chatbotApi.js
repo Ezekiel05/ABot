@@ -63,9 +63,8 @@ const chatbotApi = {
       let endpoint = "/Pattern";
       return apiConnect.Get(chatbotApiURL + endpoint);
     },
-    GetAllPaginated: (options, intentId) => {
+    GetAllPaginated: (options) => {
       let endpoint = "/Pattern/paginated";
-      options.intentId = intentId;
       return apiConnect.Post(chatbotApiURL + endpoint, options);
     },
     GetById: (id) => {
@@ -86,9 +85,8 @@ const chatbotApi = {
       let endpoint = "/Response";
       return apiConnect.Get(chatbotApiURL + endpoint);
     },
-    GetAllPaginated: (options, intentId) => {
+    GetAllPaginated: (options) => {
       let endpoint = "/Response/paginated";
-      options.intentId = intentId;
       return apiConnect.Post(chatbotApiURL + endpoint, options);
     },
     GetById: (id) => {
@@ -110,9 +108,8 @@ const chatbotApi = {
       let endpoint = "/Response/content";
       return apiConnect.Get(chatbotApiURL + endpoint);
     },
-    GetAllPaginated: (options, responseId) => {
+    GetAllPaginated: (options) => {
       let endpoint = "/Response/content/paginated";
-      options.responseId = responseId;
       return apiConnect.Post(chatbotApiURL + endpoint, options);
     },
     GetById: (id) => {
