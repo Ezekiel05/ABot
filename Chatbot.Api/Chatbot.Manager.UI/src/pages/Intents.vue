@@ -634,6 +634,31 @@ export default {
     responseContentAddOrEditTitle () {
       return this.patternEdit.editedIndex === -1 ? "Add Content" : 'Edit Content';
     },
+
+    dialogAddIntent_Show () {
+      return this.dialogAddIntent.show;
+    },
+    dialogDeleteIntent_Show () {
+      return this.dialogDeleteIntent.show;
+    },
+
+    dialogAddPattern_Show () {
+      return this.dialogAddPattern.show;
+    },
+    dialogDeletePattern_Show () {
+      return this.dialogDeletePattern.show;
+    },
+
+    dialogDeleteResponseCollection_Show () {
+      return this.dialogDeleteResponseCollection.show;
+    },
+
+    dialogAddResponseContent_Show () {
+      return this.dialogAddResponseContent.show;
+    },
+    dialogDeleteResponseContent_Show () {
+      return this.dialogDeleteResponseContent.show;
+    }
   },
   watch: {
     intent_pagination_options: {
