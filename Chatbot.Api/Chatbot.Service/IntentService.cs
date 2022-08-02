@@ -28,6 +28,13 @@ namespace Chatbot.Service
         {
             IQueryable<Intent> intents = _context.Intents;
 
+            string search = options.Search.ToLower();
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                intents = intents.Where(p => p.Tag.ToLower().Contains(search));
+            }
+
             return await PaginationResult(intents, options);
         }
 

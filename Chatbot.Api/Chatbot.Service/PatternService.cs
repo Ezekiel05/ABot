@@ -28,7 +28,7 @@ namespace Chatbot.Service
         {
             IQueryable<Pattern> patterns = _context.Patterns;
 
-            string search = options.Search;
+            string search = options.Search.ToLower();
 
             if (!string.IsNullOrEmpty(search))
             {

@@ -106,7 +106,7 @@ namespace Chatbot.Service
         {
             IQueryable<ResponseContent> responseContents = _context.ResponseContents;
 
-            string search = options.Search;
+            string search = options.Search.ToLower();
 
             if (!string.IsNullOrEmpty(search))
             {
