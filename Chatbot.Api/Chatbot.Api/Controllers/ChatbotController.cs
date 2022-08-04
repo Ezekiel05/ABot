@@ -1,7 +1,5 @@
 ﻿using Chatbot.Service;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using System.Net;
 using System.Threading.Tasks;
 
 namespace Chatbot.Api.Controllers
