@@ -29,8 +29,6 @@ def reset():
     if os.path.exists("modelAndDataFiles\model.tflearn.meta"):
         os.remove("modelAndDataFiles\model.tflearn.meta")
 
-reset()
-
 if response_API.status_code == 200:
     data = response_API.json()
 else:
