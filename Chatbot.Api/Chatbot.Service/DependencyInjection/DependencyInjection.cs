@@ -11,6 +11,7 @@ namespace Chatbot.Service
             services.AddScoped<IResponseService, ResponseService>();
             services.AddScoped<IIntentAndResponseService, IntentAndResponseService>();
             services.AddScoped<IPatternService, PatternService>();
+            services.AddScoped<IChatbotService, ChatbotService>();
         }
     }
 }
