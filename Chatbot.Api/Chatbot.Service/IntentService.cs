@@ -1,6 +1,7 @@
 ﻿using Chatbot.DatabaseMigration;
 using Chatbot.Model;
 using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -104,6 +105,24 @@ namespace Chatbot.Service
         public async Task<bool> Delete(int intentId)
         {
             Intent intentToDelete = await _context.Intents.FindAsync(intentId);
+
+            if (intentToDelete == null)
+            {
+                return false;
+            }
+            else
+            {
+                _context.Intents.Remove(intentToDelete);
+            }
+
+            int deletedEntry = await _context.SaveChangesAsync();
+
+            return deletedEntry > 0;
+        }
+
+        public async Task<bool> Delete(Guid intentGuid)
+        {
+            Intent intentToDelete = await _context.Intents.FirstOrDefaultAsync(i => i.Guid == intentGuid);
 
             if (intentToDelete == null)
             {

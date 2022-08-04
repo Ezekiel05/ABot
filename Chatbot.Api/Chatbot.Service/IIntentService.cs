@@ -1,4 +1,5 @@
 ﻿using Chatbot.Model;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -11,5 +12,6 @@ namespace Chatbot.Service
         Task<Intent> Get(int intentId);
         Task<Intent> Save(Intent intentToSave);
         Task<bool> Delete(int intentId);
+        Task<bool> Delete(Guid intentGuid);
     }
 }
