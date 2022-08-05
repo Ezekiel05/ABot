@@ -20,7 +20,7 @@
     "Chatbot.Api": {
       "commandName": "Project",
       "launchBrowser": true,
-      "launchUrl": "weatherforecast",
+      "launchUrl": "swagger",
       "applicationUrl": "http://*:5200",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
