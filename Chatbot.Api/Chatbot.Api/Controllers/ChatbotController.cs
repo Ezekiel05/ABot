@@ -39,5 +39,14 @@ namespace Chatbot.Api.Controllers
         {
             return Ok(await _chatbotService.Reset());
         }
+
+        [HttpGet]
+        [Route("message")]
+        public async Task<IActionResult> Message(string message)
+        {
+
+
+            return Ok(await _chatbotService.Message(message));
+        }
     }
 }

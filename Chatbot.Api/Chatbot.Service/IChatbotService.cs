@@ -7,5 +7,6 @@ namespace Chatbot.Service
     {
         Task<HttpStatusCode> Initialize();
         Task<HttpStatusCode> Reset();
+        Task<string> Message(string message);
     }
 }

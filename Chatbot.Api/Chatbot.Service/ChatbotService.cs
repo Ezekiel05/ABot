@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Configuration;
+using System.IO;
 using System.Net;
 using System.Threading.Tasks;
 
@@ -10,6 +11,7 @@ namespace Chatbot.Service
 
         private readonly string chatbotInitialize;
         private readonly string chatbotReset;
+        private readonly string chatbotMessage;
 
         public ChatbotService
         (
@@ -20,6 +22,7 @@ namespace Chatbot.Service
 
             chatbotInitialize = Configuration.GetSection("ChatbotPython:Initialize").Value;
             chatbotReset = Configuration.GetSection("ChatbotPython:Reset").Value;
+            chatbotMessage = Configuration.GetSection("ChatbotPython:Message").Value;
         }
 
         public async Task<HttpStatusCode> Initialize()
@@ -53,6 +56,27 @@ namespace Chatbot.Service
             catch
             {
                 result = HttpStatusCode.OK;
+            }
+
+            return result;
+        }
+
+        public async Task<string> Message(string message)
+        {
+            string result = default;
+            string url = string.Format("{0}?message={1}", chatbotMessage, message);
+            var request = (HttpWebRequest)WebRequest.Create(url);
+            using var response = await request.GetResponseAsync() as HttpWebResponse;
+            if (response != null)
+            {
+                Stream dataStream = response.GetResponseStream();
+                StreamReader reader = new StreamReader(dataStream);
+                string responseFromServer = reader.ReadToEnd();
+                result = responseFromServer;
+
+                reader.Close();
+                dataStream.Close();
+                response.Close();
             }
 
             return result;
