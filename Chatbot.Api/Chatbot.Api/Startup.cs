@@ -29,7 +29,8 @@ namespace Chatbot.Api
                         policy.WithOrigins(
                                 "http://localhost",
                                 "http://localhost:8080",
-                                "https://pythonclusters-84676-0.cloudclusters.net/"
+                                "https://pythonclusters-84676-0.cloudclusters.net/",
+                                "http://*:5200"
                               )
                               .AllowAnyHeader()
                               .AllowAnyMethod();
