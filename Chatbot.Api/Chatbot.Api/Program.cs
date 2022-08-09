@@ -21,7 +21,7 @@ namespace Chatbot.Api
                 .ConfigureWebHostDefaults(webBuilder =>
                 {
                     webBuilder.UseStartup<Startup>();
-                    webBuilder.UseUrls("http://*:5200", "http://localhost");
+                    webBuilder.UseUrls("http://*:5200");
                 });
     }
 }
