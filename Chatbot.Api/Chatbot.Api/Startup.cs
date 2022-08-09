@@ -37,7 +37,8 @@ namespace Chatbot.Api
                     });
             });
 
-            services.AddDbContext<ChatbotDbContext>(options => options.UseSqlServer(Configuration.GetConnectionString("Chatbot-DB")));
+            string connString = "Server=mssql-84154-0.cloudclusters.net,10034;Database=Chatbot;User ID=cbdbl_rwx;Password=Baz1nga123;";
+            services.AddDbContext<ChatbotDbContext>(options => options.UseSqlServer(Configuration.GetConnectionString("Chatbot-DB") ?? connString));
             services.AddScoped<ChatbotDbContext>();
 
             services.RegisterServices();
@@ -50,8 +51,10 @@ namespace Chatbot.Api
         {
             if (env.IsDevelopment())
             {
-                app.UseDeveloperExceptionPage();
+                
             }
+
+            app.UseDeveloperExceptionPage();
 
             app.UseHttpsRedirection();
 
