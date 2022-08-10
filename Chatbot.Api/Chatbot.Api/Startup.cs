@@ -30,6 +30,7 @@ namespace Chatbot.Api
                                 "http://localhost",
                                 "http://localhost:8080",
                                 "https://pythonclusters-84676-0.cloudclusters.net/",
+                                "https://phpclusters-85089-0.cloudclusters.net/",
                                 "http://*:5200"
                               )
                               .AllowAnyHeader()
