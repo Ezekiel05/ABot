@@ -14,20 +14,20 @@ from tensorflow.python.framework import ops
 
 import requests
 import json
-response_API = requests.get('http://localhost/chatbotapi/IntentAndResponse')
+response_API = requests.get('http://api.abot.live/IntentAndResponse')
 #print(response_API.status_code)
 
 def reset():
-    if os.path.exists("modelAndDataFiles\checkpoint"):
-        os.remove("modelAndDataFiles\checkpoint")
-    if os.path.exists("modelAndDataFiles\data.pickle"):
-        os.remove("modelAndDataFiles\data.pickle")
-    if os.path.exists("modelAndDataFiles\model.tflearn.data-00000-of-00001"):
-        os.remove("modelAndDataFiles\model.tflearn.data-00000-of-00001")
-    if os.path.exists("modelAndDataFiles\model.tflearn.index"):
-        os.remove("modelAndDataFiles\model.tflearn.index")
-    if os.path.exists("modelAndDataFiles\model.tflearn.meta"):
-        os.remove("modelAndDataFiles\model.tflearn.meta")
+    if os.path.exists("modelAndDataFiles/checkpoint"):
+        os.remove("modelAndDataFiles/checkpoint")
+    if os.path.exists("modelAndDataFiles/data.pickle"):
+        os.remove("modelAndDataFiles/data.pickle")
+    if os.path.exists("modelAndDataFiles/model.tflearn.data-00000-of-00001"):
+        os.remove("modelAndDataFiles/model.tflearn.data-00000-of-00001")
+    if os.path.exists("modelAndDataFiles/model.tflearn.index"):
+        os.remove("modelAndDataFiles/model.tflearn.index")
+    if os.path.exists("modelAndDataFiles/model.tflearn.meta"):
+        os.remove("modelAndDataFiles/model.tflearn.meta")
 
 reset()
 
@@ -38,7 +38,7 @@ else:
         data = json.load(file)
 
 try:
-    with open("modelAndDataFiles\data.pickle", "rb") as f:
+    with open("modelAndDataFiles/data.pickle", "rb") as f:
         words, labels, training, output = pickle.load(f)
 except:
     words = []
@@ -87,7 +87,7 @@ except:
     training = numpy.array(training)
     output = numpy.array(output)
 
-    with open("modelAndDataFiles\data.pickle", "wb") as f:
+    with open("modelAndDataFiles/data.pickle", "wb") as f:
         pickle.dump((words, labels, training, output), f)
 
 ops.reset_default_graph()
@@ -101,11 +101,11 @@ net = tflearn.regression(net)
 model = tflearn.DNN(net)
 
 try:
-    model.load("modelAndDataFiles\model.tflearn")
+    model.load("modelAndDataFiles/model.tflearn")
 except:
     model = tflearn.DNN(net)
     model.fit(training, output, n_epoch=1000, batch_size=8, show_metric=True)
-    model.save("modelAndDataFiles\model.tflearn")
+    model.save("modelAndDataFiles/model.tflearn")
 
 def bag_of_words(s, words):
     bag = [0 for _ in range(len(words))]
