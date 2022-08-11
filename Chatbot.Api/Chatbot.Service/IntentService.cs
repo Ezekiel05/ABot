@@ -90,6 +90,7 @@ namespace Chatbot.Service
 
             if (existingIntent == null)
             {
+                intentToSave.Guid = Guid.NewGuid();
                 _context.Intents.Add(intentToSave);
             }
             else
