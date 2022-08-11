@@ -55,6 +55,25 @@ body {font-family: Arial, Helvetica, sans-serif;}
   display: none;
 }
 
+@media (max-height: 600px) {
+  .chat-popup {
+    height: 90%;
+  }
+}
+
+@media (max-width: 600px) {
+  .chat-popup {
+    width: 85%;
+  }
+}
+
+@media (max-height: 700px), (max-width: 600px) {
+  .chat-popup {
+    height: 90%;
+    width: 85%;
+  }
+}
+
 /* Add styles to the form container */
 .chatbot-form-container {
   max-width: 100%;
@@ -106,14 +125,17 @@ body {font-family: Arial, Helvetica, sans-serif;}
 
 .chat-message .dot1 {
   --fa-animation-delay: 0s;
+  font-size: 10px;
 }
 
 .chat-message .dot2 {
   --fa-animation-delay: 0.25s;
+  font-size: 10px;
 }
 
 .chat-message .dot3 {
   --fa-animation-delay: 0.5s;
+  font-size: 10px;
 }
 
 .user-message {
@@ -167,7 +189,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
 .chatbot-header-title {
   float: left;
   width: 52.5%;
-  padding-top: 10px;
+  padding-top: 15px;
 }
 
 .chatbot-header-action {
