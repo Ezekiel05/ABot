@@ -44,7 +44,7 @@ namespace Chatbot.Service
 
             int saveRowCount = await _context.SaveChangesAsync();
 
-            if (saveRowCount > 0)
+            if (saveRowCount <= 0)
             {
                 return null;
             }
