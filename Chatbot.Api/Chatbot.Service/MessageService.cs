@@ -61,10 +61,10 @@ namespace Chatbot.Service
                             messages.OrderBy(o => o.Id);
                         break;
 
-                    case "studentId":
+                    case "sessionInfoId":
                         messages = sortDesc ?
-                            messages.OrderByDescending(o => o.StudentId) :
-                            messages.OrderBy(o => o.StudentId);
+                            messages.OrderByDescending(o => o.SessionInfoId) :
+                            messages.OrderBy(o => o.SessionInfoId);
                         break;
 
                     case "chatMessage":
@@ -96,7 +96,7 @@ namespace Chatbot.Service
                 .Select(message => new Api.DTO.Message
                 {
                     Id = message.Id,
-                    StudentId = message.StudentId,
+                    SessionInfoId = message.SessionInfoId,
                     ChatMessage = message.ChatMessage,
                     IsBot = message.IsBot,
                     MessageDate = message.MessageDate
