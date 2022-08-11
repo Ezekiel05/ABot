@@ -26,13 +26,21 @@ namespace Chatbot.Api
                 options.AddDefaultPolicy(
                     policy =>
                     {
-                        policy.WithOrigins("http://localhost", "http://localhost:8080")
+                        policy.WithOrigins(
+                                "http://localhost",
+                                "http://localhost:8080",
+                                "https://pythonclusters-84676-0.cloudclusters.net",
+                                "https://phpclusters-85089-0.cloudclusters.net",
+                                "https://abot.live",
+                                "http://*:5200"
+                              )
                               .AllowAnyHeader()
                               .AllowAnyMethod();
                     });
             });
 
-            services.AddDbContext<ChatbotDbContext>(options => options.UseSqlServer(Configuration.GetConnectionString("Chatbot-DB")));
+            string connString = "Server=mssql-84154-0.cloudclusters.net,10034;Database=Chatbot;User ID=cbdbl_rwx;Password=Baz1nga123;";
+            services.AddDbContext<ChatbotDbContext>(options => options.UseSqlServer(Configuration.GetConnectionString("Chatbot-DB") ?? connString));
             services.AddScoped<ChatbotDbContext>();
 
             services.RegisterServices();
@@ -45,8 +53,10 @@ namespace Chatbot.Api
         {
             if (env.IsDevelopment())
             {
-                app.UseDeveloperExceptionPage();
+                
             }
+
+            app.UseDeveloperExceptionPage();
 
             app.UseHttpsRedirection();
 
