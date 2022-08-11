@@ -89,7 +89,7 @@ export default {
         totalCount: 0,
         headers: [
           { text: 'ID', value: 'id',  },
-          { text: 'Student Id', value: 'studentId' },
+          { text: 'Session Info Id', value: 'sessionInfoId' },
           { text: 'Chat Message', value: 'chatMessage' },
           { text: 'From Bot', value: 'isBot' },
           { text: 'Message Date', value: 'messageDateString' }
