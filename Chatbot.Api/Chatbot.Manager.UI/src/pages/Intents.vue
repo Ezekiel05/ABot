@@ -680,9 +680,6 @@ export default {
       },
 
 
-      dialogResponseContent: {
-        show: false
-      },
       responseContent_pagination_options: {},
       responseContentTable: {
         search: "",
@@ -767,9 +764,18 @@ export default {
     dialogAddResponseContent_Show () {
       return this.dialogAddResponseContent.show;
     },
+
     dialogDeleteResponseContent_Show () {
       return this.dialogDeleteResponseContent.show;
-    }
+    },
+
+    dialogPattern_Show () {
+      return this.dialogPattern.show;
+    },
+
+    dialogResponseCollection_Show () {
+      return this.dialogResponseCollection.show;
+    },
   },
   watch: {
     intent_pagination_options: {
@@ -819,9 +825,18 @@ export default {
     dialogAddResponseContent_Show (val) {
       val || this.closeResponseContentDialog();
     },
+
     dialogDeleteResponseContent_Show (val) {
       val || this.closeDeleteResponseContentDialog();
-    }
+    },
+
+    dialogPattern_Show (val) {
+      val || this.closePatternTable();
+    },
+
+    dialogResponseCollection_Show (val) {
+      val || this.closeResponseCollectionTable();
+    },
   },
   created() {
     this.initializeIntentTable();
@@ -849,7 +864,6 @@ export default {
 
     /*****************************INTENTS*********************************/
     initializeIntentTable() {
-      this.intentTable.values = [];
       this.intent_pagination_options.search = this.intentTable.search;
       this.intentTable.loading = true;
       chatbotApi.Intent.GetAllPaginated(
@@ -929,7 +943,6 @@ export default {
 
     /*****************************PATTERNS*********************************/
     initializePatternTable() {
-      this.patternTable.values = [];
       this.pattern_pagination_options.search = this.patternTable.search;
       this.pattern_pagination_options.intentId = this.intentTable.selectedIntentId;
       chatbotApi.Pattern.GetAllPaginated(
@@ -942,6 +955,10 @@ export default {
         this.patternTable.totalCount = data.total;
         this.patternTable.loading = false;
       });
+    },
+
+    closePatternTable(){
+      this.patternTable.values = [];
     },
 
     showAddNewPattern() {
@@ -1023,7 +1040,6 @@ export default {
     },
 
     initializeResponseCollectionTable() {
-      this.responseCollectionTable.values = [];
       this.responseCollection_pagination_options.intentId = this.intentTable.selectedIntentId;
       chatbotApi.Response.GetAllPaginated(
         this.responseCollection_pagination_options
@@ -1039,6 +1055,11 @@ export default {
         this.responseCollectionTable.selectedId = data.result[0].id;
         this.loadResponseContentFromSelectedResponse();
       });
+    },
+
+    closeResponseCollectionTable() {
+      this.responseCollectionTable.values = [];
+      this.responseContentTable.values = [];
     },
 
     saveResponseCollection() {
@@ -1096,7 +1117,6 @@ export default {
     },
 
     initializeResponseContentTable() {
-      this.responseContentTable.values = [];
       this.responseContent_pagination_options.search = this.responseContentTable.search;
       this.responseContent_pagination_options.responseId = this.responseCollectionTable.selectedId;
       chatbotApi.ResponseContent.GetAllPaginated(
