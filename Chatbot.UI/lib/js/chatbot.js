@@ -2,18 +2,21 @@ let ChatBot = {
 
     urls: {
         chatBot: "https://pythonclusters-84676-0.cloudclusters.net/endpoint",
-        messageApi: "https://aspnetclusters-84691-0.cloudclusters.net/Message",
-        generateSession: "/chatbotApi/SessionInfo/generate",
+        messageApi: "http://localhost:5649/Message",//"https://aspnetclusters-84691-0.cloudclusters.net/Message",
+        generateSession: "http://localhost:5649/SessionInfo/generate",//"https://aspnetclusters-84691-0.cloudclusters.net/SessionInfo/generate",
+        endSession: "http://localhost:5649/SessionInfo/end"//"https://aspnetclusters-84691-0.cloudclusters.net/SessionInfo/end"
     },
 
     cache: {
         id: "abot-chat-history",
         chatMessageExpiration: 24, //hours
         sessionExpiration: 12, //hours
+
         functions: {
             save: () => {
                 let objectToSave = {
-                    sessionExpiration: ChatBot.chat.sessionExpiration,
+                    sessionId: ChatBot.chat.session.id,
+                    sessionExpiration: ChatBot.chat.session.expiration,
                     history: [],
                     isChatbotOpen: ChatBot.chat.isOpen
                 };
@@ -38,20 +41,22 @@ let ChatBot = {
                 let parsedObject = JSON.parse(storedObject);
 
                 if (parsedObject != null) {
+                    ChatBot.chat.session.id = parsedObject.sessionId;
+
                     let dateNow = new Date();
                     
                     if (parsedObject.sessionExpiration) {
                         let sessionExpiration = new Date(parsedObject.sessionExpiration);
                         if (dateNow < sessionExpiration) {
                             ChatBot.chat.isOpen = parsedObject.isChatbotOpen;
-                            ChatBot.chat.sessionExpiration = sessionExpiration;
+                            ChatBot.chat.session.expiration = sessionExpiration;
                         } else {
                             ChatBot.chat.isOpen = false;
-                            ChatBot.chat.sessionExpiration = null;
+                            ChatBot.chat.session.expiration = null;
                         }
                     } else {
                         ChatBot.chat.isOpen = false;
-                        ChatBot.chat.sessionExpiration = null;
+                        ChatBot.chat.session.expiration = null;
                     }
 
                     let history = parsedObject.history;
@@ -84,8 +89,8 @@ let ChatBot = {
                 ChatBot.cache.functions.save();
                 ChatBot.chat.functions.goToLatestMessages();
 
-                if (ChatBot.chat.sessionExpiration == null) {
-                    ChatBot.chat.functions.messageChatBot("Hi");
+                if (ChatBot.chat.session.expiration == null) {
+                    ChatBot.chat.session.functions.generate();
                 }
             });
         }
@@ -103,13 +108,49 @@ let ChatBot = {
             .addClass("row card-body"),
         sendButton: $("<button>").addClass("btn btn-primary send-button"),
 
-        sessionExpiration: null,
+        session: {
+            previousId: null,
+            id: null,
+            expiration: null,
+
+            functions: {
+                generate: () => {
+                    $.ajax({
+                        type: "GET",
+                        url: ChatBot.urls.generateSession,
+                        success: (result) => {
+                            ChatBot.chat.session.id = result.sessionId;
+                            ChatBot.chat.session.expiration = new Date(result.expiration);
+                            ChatBot.chat.functions.messageChatBot("Hi");
+                        },
+                        error: (xhr, ajaxOptions, thrownError) => {
+                            
+                        }
+                    });
+                },
+
+                end: (events) => {
+                    $.ajax({
+                        type: "GET",
+                        url: ChatBot.urls.endSession,
+                        data: {
+                            id: ChatBot.chat.session.id
+                        },
+                        success: events,
+                        error: (xhr, ajaxOptions, thrownError) => {
+                            
+                        }
+                    });
+                }
+            }
+        },
+
         history: [],
         isOpen: false,
 
         functions: {
             reset: () => {
-                ChatBot.chat.sessionExpiration = null;
+                ChatBot.chat.session.expiration = null;
                 ChatBot.chat.messages.html(null);
                 ChatBot.chat.history = [];
                 ChatBot.chat.textBox.val("");
@@ -131,17 +172,7 @@ let ChatBot = {
 
                 let history = ChatBot.chat.history;
                 history.push(buildMessageParams);
-                ChatBot.chat.functions.updateSessionExpiration();
                 ChatBot.cache.functions.save();
-            },
-
-            updateSessionExpiration: () => {
-                let sessionExpiration = new Date();
-                let lengthOfExpiration = ChatBot.cache.sessionExpiration;
-                sessionExpiration.setHours(
-                    sessionExpiration.getHours() + lengthOfExpiration
-                );
-                ChatBot.chat.sessionExpiration = sessionExpiration;
             },
 
             loadHistory: () => {
@@ -265,7 +296,7 @@ let ChatBot = {
                     },
                     url: ChatBot.urls.messageApi,
                     data: JSON.stringify({
-                        StudentId: "testId",
+                        SessionInfoId: ChatBot.chat.session.id,
                         ChatMessage: buildMessageParams.message,
                         IsBot: buildMessageParams.isBot
                     }),
@@ -442,10 +473,14 @@ let ChatBot = {
             }
 
             btnYes.on('click', () => {
-                ChatBot.chat.functions.closeChat();
-                ChatBot.chat.functions.reset();
-                ChatBot.cache.functions.reset();
-                hideModal();
+                let closeEvents = () => {
+                    ChatBot.chat.functions.closeChat();
+                    ChatBot.chat.functions.reset();
+                    ChatBot.cache.functions.reset();
+                    hideModal();
+                };
+
+                ChatBot.chat.session.functions.end(closeEvents);
             });
 
             btnNo.on('click', () => {
