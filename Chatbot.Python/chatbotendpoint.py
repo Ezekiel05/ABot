@@ -1,7 +1,7 @@
 from flask import Flask, jsonify
 from flask import request
 from flask_cors import CORS
-from chatbotCodes.training import messageChatBot, reset
+from chatbotCodes.training import messageChatBot, reset, init
 
 app = Flask(__name__)
 
@@ -9,6 +9,7 @@ CORS(app)
 
 @app.route("/chatbot/")
 def home():
+    init()
     return "Chatbot has initialized successfully."
     
 @app.route('/chatbot/endpoint', methods=['GET'])
