@@ -10,5 +10,6 @@ namespace Chatbot.Service
         Task<IList<SessionInfo>> GetAll();
         Task<SessionInfo> Get(Guid id);
         Task<SessionInfo> Generate();
+        Task<bool> EndSession(Guid id);
     }
 }

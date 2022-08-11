@@ -10,7 +10,7 @@ namespace Chatbot.Service
     public class SessionInfoService : ISessionInfoService
     {
         private readonly ChatbotDbContext _context;
-        private readonly int sessionExpirationHours = 24;
+        private readonly int sessionExpirationHours = 12;
 
         public SessionInfoService
         (
@@ -35,10 +35,10 @@ namespace Chatbot.Service
             SessionInfo generatedSession = new SessionInfo
             {
                 SessionId = Guid.NewGuid(),
-                Date = new DateTime()
+                Date = DateTime.Now
             };
 
-            generatedSession.Expiration = generatedSession.Date.AddDays(sessionExpirationHours);
+            generatedSession.Expiration = generatedSession.Date.AddHours(sessionExpirationHours);
 
             _context.SessionInfos.Add(generatedSession);
 
@@ -50,6 +50,17 @@ namespace Chatbot.Service
             }
 
             return generatedSession;
+        }
+
+        public async Task<bool> EndSession(Guid id)
+        {
+            SessionInfo existingSession = await _context.SessionInfos.FindAsync(id);
+
+            existingSession.Expiration = DateTime.Now;
+
+            int saveRowCount = await _context.SaveChangesAsync();
+
+            return saveRowCount > 0;
         }
     }
 }

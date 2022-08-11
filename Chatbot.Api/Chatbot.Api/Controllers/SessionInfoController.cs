@@ -44,5 +44,14 @@ namespace Chatbot.Api.Controllers
 
             return Ok(result);
         }
+
+        [HttpGet]
+        [Route("end")]
+        public async Task<IActionResult> EndSession(Guid id)
+        {
+            bool result = await _sessionInfoService.EndSession(id);
+
+            return Ok(result);
+        }
     }
 }
