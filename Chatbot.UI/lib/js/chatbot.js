@@ -542,14 +542,28 @@ let ChatBot = {
                     $("<i>").addClass("fa fa-ellipsis-vertical")
                 );
 
+            let optionHelp = $("<a>")
+                .attr("href", "#")
+                .append("Help");
+
+            /************** FOR DEVELOPMENT PURPOSES **************/
+            let optionSessionResetDev = $("<a>")
+                .attr("href", "#")
+                .append("Reset Session (Dev)");
+
+            optionSessionResetDev.on('click', () => {
+                console.log("RESET!!!");
+                ChatBot.chat.functions.closeChat();
+                ChatBot.chat.functions.reset();
+                ChatBot.cache.functions.reset();
+            });
+            /******************************************************/
+
             let cardActionToggleContent = $("<div>")
                 .attr("id", "chatDropdown")
                 .addClass("chatbot-dropdown-content")
-                .append(
-                    $("<a>")
-                        .attr("href", "#")
-                        .append("Help")
-                );
+                .append(optionHelp)
+                .append(optionSessionResetDev);
 
             let cardActionToggleDiv = $("<div>")
                 .addClass("chatbot-header-action-dropdown chatbot-dropdown")
@@ -611,7 +625,7 @@ let ChatBot = {
                 document.getElementById("chatDropdown").classList.toggle("chatbot-show");
             });
 
-            cardActionToggle.on("focusout", () => {
+            cardActionToggle.on("", () => {
                 var dropdowns = document.getElementsByClassName("chatbot-dropdown-content");
                 var i;
                 for (i = 0; i < dropdowns.length; i++) {
