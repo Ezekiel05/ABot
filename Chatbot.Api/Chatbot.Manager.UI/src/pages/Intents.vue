@@ -560,6 +560,7 @@ export default {
         totalCount: 0,
         headers: [
           { text: 'ID', value: 'id',  },
+          { text: 'Unique ID', value: 'guid',  },
           { text: 'Tag', value: 'tag' },
           { text: 'Pattern', value: 'pattern', sortable: false },
           { text: 'Responses', value: 'responses', sortable: false },
@@ -742,7 +743,7 @@ export default {
     },
 
     responseContentAddOrEditTitle () {
-      return this.patternEdit.editedIndex === -1 ? "Add Content" : 'Edit Content';
+      return this.responseContentEdit.editedIndex === -1 ? "Add Content" : 'Edit Content';
     },
 
     dialogAddIntent_Show () {
@@ -848,6 +849,7 @@ export default {
 
     /*****************************INTENTS*********************************/
     initializeIntentTable() {
+      this.intentTable.values = [];
       this.intent_pagination_options.search = this.intentTable.search;
       this.intentTable.loading = true;
       chatbotApi.Intent.GetAllPaginated(
@@ -927,6 +929,7 @@ export default {
 
     /*****************************PATTERNS*********************************/
     initializePatternTable() {
+      this.patternTable.values = [];
       this.pattern_pagination_options.search = this.patternTable.search;
       this.pattern_pagination_options.intentId = this.intentTable.selectedIntentId;
       chatbotApi.Pattern.GetAllPaginated(
@@ -1020,6 +1023,7 @@ export default {
     },
 
     initializeResponseCollectionTable() {
+      this.responseCollectionTable.values = [];
       this.responseCollection_pagination_options.intentId = this.intentTable.selectedIntentId;
       chatbotApi.Response.GetAllPaginated(
         this.responseCollection_pagination_options
@@ -1092,6 +1096,7 @@ export default {
     },
 
     initializeResponseContentTable() {
+      this.responseContentTable.values = [];
       this.responseContent_pagination_options.search = this.responseContentTable.search;
       this.responseContent_pagination_options.responseId = this.responseCollectionTable.selectedId;
       chatbotApi.ResponseContent.GetAllPaginated(
