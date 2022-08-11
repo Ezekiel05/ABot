@@ -162,7 +162,7 @@ namespace Chatbot.Service
             }
 
             IList<ResponseContent> results = await responseContents
-                .Skip((options.Page - 1) * options.ItemsPerPage)
+                .Skip(count > options.ItemsPerPage ? (options.Page - 1) * options.ItemsPerPage : 0)
                 .Take(options.ItemsPerPage)
                 .ToListAsync();
 
