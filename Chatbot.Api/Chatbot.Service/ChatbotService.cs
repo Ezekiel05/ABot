@@ -20,9 +20,9 @@ namespace Chatbot.Service
         {
             Configuration = configuration;
 
-            chatbotInitialize = Configuration.GetSection("ChatbotPython:Initialize").Value;
-            chatbotReset = Configuration.GetSection("ChatbotPython:Reset").Value;
-            chatbotMessage = Configuration.GetSection("ChatbotPython:Message").Value;
+            chatbotInitialize = Configuration.GetSection("ChatbotPython:Initialize").Value ?? "https://pythonclusters-84676-0.cloudclusters.net/chatbot/";
+            chatbotReset = Configuration.GetSection("ChatbotPython:Reset").Value ?? "https://pythonclusters-84676-0.cloudclusters.net/chatbot/reset";
+            chatbotMessage = Configuration.GetSection("ChatbotPython:Message").Value ?? "https://pythonclusters-84676-0.cloudclusters.net/endpoint";
         }
 
         public async Task<HttpStatusCode> Initialize()
