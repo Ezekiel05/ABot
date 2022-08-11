@@ -2,7 +2,8 @@ let ChatBot = {
 
     urls: {
         chatBot: "https://pythonclusters-84676-0.cloudclusters.net/endpoint",
-        messageApi: "https://aspnetclusters-84691-0.cloudclusters.net/Message"
+        messageApi: "https://aspnetclusters-84691-0.cloudclusters.net/Message",
+        generateSession: "/chatbotApi/SessionInfo/generate",
     },
 
     cache: {
