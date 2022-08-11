@@ -53,8 +53,8 @@ namespace Chatbot.DatabaseMigration.Migrations
                     b.Property<DateTime>("MessageDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("StudentId")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<Guid?>("SessionInfoId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -116,6 +116,23 @@ namespace Chatbot.DatabaseMigration.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ResponseContents");
+                });
+
+            modelBuilder.Entity("Chatbot.Model.SessionInfo", b =>
+                {
+                    b.Property<Guid>("SessionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Expiration")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("SessionId");
+
+                    b.ToTable("SessionInfos");
                 });
 #pragma warning restore 612, 618
         }
