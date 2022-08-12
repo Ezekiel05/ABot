@@ -9,7 +9,7 @@ CORS(app)
 
 @app.route("/chatbot/")
 def home():
-    init()
+    messageChatBot("hi")
     return "Chatbot has initialized successfully."
     
 @app.route('/chatbot/endpoint', methods=['GET'])
