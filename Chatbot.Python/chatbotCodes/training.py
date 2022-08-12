@@ -14,7 +14,7 @@ from tensorflow.python.framework import ops
 
 import requests
 import json
-response_API = requests.get('https://aspnetclusters-84691-0.cloudclusters.net/IntentAndResponse')
+response_API = requests.get('http://localhost:5649/IntentAndResponse')
 #print(response_API.status_code)
 
 def reset():
@@ -134,9 +134,12 @@ def messageChatBot(message):
     results_index = numpy.argmax(results)
     tag = labels[results_index]
 
+    uniqueId = ""
+
     for intent in data["intents"]:
         if intent['tag'] == tag:
             responses = intent['responses']
+            uniqueId = intent['uniqueId']
     
     returnMessages = random.choice(responses)
-    return {"tag": tag, "responses": returnMessages}
+    return {"tag": tag, "uniqueId": uniqueId, "result": returnMessages}
