@@ -40,13 +40,18 @@ namespace Chatbot.Api.Controllers
             return Ok(await _chatbotService.Reset());
         }
 
-        [HttpGet]
+        [HttpPost]
         [Route("message")]
-        public async Task<IActionResult> Message(string message)
+        public async Task<IActionResult> Message([FromBody] DTO.MessageContent message)
         {
+            string messageToPython = message.ChatMessage;
 
+            if (message.IsPreviousMessageAQuestion)
+            {
+                messageToPython = string.Format("{0}: {1}", message.IntentTag, message.ChatMessage);
+            }
 
-            return Ok(await _chatbotService.Message(message));
+            return Ok(await _chatbotService.Message(messageToPython));
         }
     }
 }
