@@ -71,6 +71,7 @@ namespace Chatbot.Service
                 {
                     Id = r.Id,
                     IntentId = r.IntentId,
+                    IsQuestion = r.IsQuestion,
                     ContentCount = _context.ResponseContents.Count(c => c.ResponseId == r.Id)
                 })
                 .ToListAsync();
