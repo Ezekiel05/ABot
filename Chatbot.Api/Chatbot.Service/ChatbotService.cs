@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json.Linq;
 using System.IO;
 using System.Net;
 using System.Threading.Tasks;
@@ -61,7 +62,7 @@ namespace Chatbot.Service
             return result;
         }
 
-        public async Task<string> Message(string message)
+        public async Task<object> Message(string message)
         {
             string result = default;
             string url = string.Format("{0}?message={1}", chatbotMessage, message);
@@ -79,7 +80,7 @@ namespace Chatbot.Service
                 response.Close();
             }
 
-            return result;
+            return JObject.Parse(result);
         }
     }
 }
