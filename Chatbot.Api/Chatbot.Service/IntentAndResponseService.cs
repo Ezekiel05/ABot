@@ -37,15 +37,18 @@ namespace Chatbot.Service
                 Intent intentToAdd = new Intent
                 {
                     Tag = intent.Tag,
+                    UniqueId = intent.Guid,
                     Patterns = patterns.Where(pattern => pattern.IntentId == intent.Id).Select(pattern => pattern.Text).ToList(),
                     Responses = responses.Where(resp => resp.IntentId == intent.Id)
-                                         .Select(resp => 
-                                            responseContents.Where(cont => cont.ResponseId == resp.Id && !string.IsNullOrEmpty(cont.ResponseText))
+                                         .Select(resp => new Response
+                                         {
+                                             IsQuestion = resp.IsQuestion,
+                                             Responses = responseContents.Where(cont => cont.ResponseId == resp.Id && !string.IsNullOrEmpty(cont.ResponseText))
                                                             .OrderBy(cont => cont.OrderIndex)
                                                             .Select(cont => cont.ResponseText)
                                                             .ToList()
-                                         )
-                                         .Where(r => r.Count > 0)
+                                         })
+                                         .Where(r => r.Responses.Count > 0)
                                          .ToList()
                 };
 
@@ -83,16 +86,21 @@ namespace Chatbot.Service
 
                 intent.Responses.ToList().ForEach(response =>
                 {
-                    Model.Response savedResponse = new Model.Response { IntentId = savedIntent.Id };
+                    Model.Response savedResponse = new Model.Response
+                    {
+                        IntentId = savedIntent.Id,
+                        IsQuestion = response.IsQuestion
+                    };
+
                     Task.Run(async () => savedResponse = await _responseService.Save(savedResponse)).Wait();
 
-                    for (int i = 0; i < response.Count; i++)
+                    for (int i = 0; i < response.Responses.Count; i++)
                     {
                         Model.ResponseContent savedContent = new Model.ResponseContent
                         {
                             OrderIndex = i + 1,
                             ResponseId = savedResponse.Id,
-                            ResponseText = response[i]
+                            ResponseText = response.Responses[i]
                         };
 
                         Task.Run(async () => savedContent = await _responseService.SaveContent(savedContent)).Wait();
