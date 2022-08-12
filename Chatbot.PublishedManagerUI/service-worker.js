@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
 
 importScripts(
-  "precache-manifest.8d33fec3e72f3657aea5a3bab59b66d3.js"
+  "precache-manifest.532e90372be557b6d04f75f26b130da2.js"
 );
 
 workbox.core.setCacheNameDetails({prefix: "vue-black-dashboard"});
