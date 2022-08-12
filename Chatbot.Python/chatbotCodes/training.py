@@ -17,6 +17,12 @@ import json
 response_API = requests.get('http://localhost:5649/IntentAndResponse')
 #print(response_API.status_code)
 
+#if response_API.status_code == 200:
+#data = response_API.json()
+#else:
+#    with open("intents.json", encoding="utf8") as file:
+#        data = json.load(file)
+
 def reset():
     if os.path.exists("modelAndDataFiles/checkpoint"):
         os.remove("modelAndDataFiles/checkpoint")
@@ -29,13 +35,7 @@ def reset():
     if os.path.exists("modelAndDataFiles/model.tflearn.meta"):
         os.remove("modelAndDataFiles/model.tflearn.meta")
 
-#if response_API.status_code == 200:
-data = response_API.json()
-#else:
-#    with open("intents.json", encoding="utf8") as file:
-#        data = json.load(file)
-
-def init():
+def init(data):
     try:
         with open("modelAndDataFiles/data.pickle", "rb") as f:
             words, labels, training, output = pickle.load(f)
@@ -125,7 +125,9 @@ def bag_of_words(s, words):
     return numpy.array(bag)
 
 def messageChatBot(message):
-    words, labels, training, output = init()
+    data = response_API.json()
+
+    words, labels, training, output = init(data)
 
     model = modelLoad(training, output)
 
