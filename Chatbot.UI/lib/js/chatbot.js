@@ -1,7 +1,7 @@
 let ChatBot = {
 
     urls: {
-        chatBot: "https://pythonclusters-84676-0.cloudclusters.net/endpoint",
+        chatBot: "http://localhost:5649/Chatbot/message",//"https://pythonclusters-84676-0.cloudclusters.net/endpoint",
         messageApi: "http://localhost:5649/Message",//"https://aspnetclusters-84691-0.cloudclusters.net/Message",
         generateSession: "http://localhost:5649/SessionInfo/generate",//"https://aspnetclusters-84691-0.cloudclusters.net/SessionInfo/generate",
         endSession: "http://localhost:5649/SessionInfo/end"//"https://aspnetclusters-84691-0.cloudclusters.net/SessionInfo/end"
@@ -145,6 +145,8 @@ let ChatBot = {
             }
         },
 
+        isPreviousMessageAQuestion: false,
+        previousIntent: "",
         history: [],
         isOpen: false,
 
@@ -225,13 +227,21 @@ let ChatBot = {
 
             messageChatBot: (message) => {
                 $.ajax({
-                    type: "GET",
+                    type: "POST",
                     url: ChatBot.urls.chatBot,
-                    data: {
-                        message: message
+                    data: JSON.stringify({
+                        ChatMessage: message,
+                        IsPreviousMessageAQuestion: ChatBot.chat.isPreviousMessageAQuestion,
+                        IntentTag: ChatBot.chat.previousIntent
+                    }),
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json' 
                     },
-                    success: (result) => {
-                        ChatBot.chat.functions.botResponseInArray(result.responses);
+                    success: (data) => {
+                        ChatBot.chat.functions.botResponseInArray(data.result.responses);
+                        ChatBot.chat.isPreviousMessageAQuestion = data.result.isQuestion;
+                        ChatBot.chat.previousIntent = data.tag;
                     },
                     error: (xhr, ajaxOptions, thrownError) => {
                         let errMessage = thrownError != "" ?
@@ -381,6 +391,8 @@ let ChatBot = {
                     ChatBot.chat.functions.buildMessageToDisplay(buildMessageParams);
                     ChatBot.chat.functions.messageChatBot(messageToSend);
                     textBox.val("");
+                    ChatBot.chat.isPreviousMessageAQuestion = false;
+                    ChatBot.chat.previousIntent = "";
                 }
             },
 
