@@ -10,6 +10,5 @@ namespace Chatbot.Model
         public int ResponseId { get; set; }
         public int OrderIndex { get; set; }
         public string ResponseText { get; set; }
-        public bool IsQuestion { get; set; }
     }
 }
