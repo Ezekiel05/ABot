@@ -329,6 +329,12 @@
                 item-key="id"
                 @click:row="loadResponseContentFromResponseId"
               >
+                <template v-slot:[`item.isQuestion`]="{ item }">
+                  <v-switch
+                    v-model="item.isQuestion"
+                    @click="updateQuestionFlag(item)"
+                  ></v-switch>
+                </template>
                 <template v-slot:[`item.actions`]="{ item }">
                   <v-icon
                     small
@@ -410,7 +416,7 @@
            :loading="dialogAddResponseCollection.saveLoading"
             color="blue darken-1"
             text
-            v-on:click="saveResponseCollection()"
+            v-on:click="newResponseCollection()"
           >
             Add
           </v-btn>
@@ -651,6 +657,7 @@ export default {
         headers: [
           { text: 'ID', value: 'id',  },
           { text: 'Content Count', value: 'contentText', sortable: false },
+          { text: 'Is Question', value: 'isQuestion',  },
           { text: 'Action', value: 'actions', sortable: false }
         ],
         values: []
@@ -667,15 +674,18 @@ export default {
         editedIndex: -1,
         editedItem: {
           id: 0,
-          intentId: 0
+          intentId: 0,
+          isQuestion: false
         },
         toDeleteItem: {
           id: 0,
-          intentId: 0
+          intentId: 0,
+          isQuestion: false
         },
         defaultItem: {
           id: 0,
-          intentId: 0
+          intentId: 0,
+          isQuestion: false
         }
       },
 
@@ -1062,7 +1072,9 @@ export default {
       this.responseContentTable.values = [];
     },
 
-    saveResponseCollection() {
+    newResponseCollection() {
+      this.responseCollectionEdit.editedItem = Object.assign({}, this.responseCollectionEdit.defaultItem);
+      this.responseCollectionEdit.editedIndex = -1;
       this.dialogAddResponseCollection.saveLoading = true;
       this.dialogResponseCollection.addCollectionLoading = true;
       this.responseCollectionEdit.editedItem.intentId = this.intentTable.selectedIntentId;
@@ -1073,6 +1085,17 @@ export default {
         this.dialogResponseCollection.addCollectionLoading = false;
         this.dialogAddResponseCollection.show = false;
         this.dialogAddResponseCollection.saveLoading = false;
+      });
+    },
+
+    updateQuestionFlag(item) {
+      this.responseCollectionEdit.editedItem = Object.assign({}, item);
+      this.responseCollectionEdit.editedItem.isQuestion = item.isQuestion;
+
+      chatbotApi.Response.Save(this.responseCollectionEdit.editedItem).then(() =>
+      {
+        this.responseCollectionEdit.editedItem = Object.assign({}, this.responseCollectionEdit.defaultItem);
+        this.responseCollectionEdit.editedIndex = -1;
       });
     },
 
@@ -1107,6 +1130,10 @@ export default {
     /***********************RESPONSE Content*************************/
     loadResponseContentFromResponseId(item) {
       //row.select(true);
+      if (item.id == this.responseCollectionTable.selectedId) {
+        return;
+      }
+
       this.responseCollectionTable.selectedId = item.id;
       this.loadResponseContentFromSelectedResponse();
     },
