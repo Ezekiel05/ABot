@@ -478,9 +478,15 @@ let ChatBot = {
             let modalContent = $("<div>").addClass("chatbot-modal-content");
             let modalButtonsContainer = $("<div>").css("float", "right");
 
-            let message = $("<span>").append("Are you sure you want to close chatbot?");
-            let btnYes = $("<button>").addClass("btn btn-primary").append("Yes");
-            let btnNo = $("<button>").addClass("btn btn-secondary").append("No");
+            let message = $("<span>").append("Are you sure you want to end the conversation?");
+            let btnYes = $("<button>")
+                .addClass("btn btn-primary")
+                .css("margin", "5px")
+                .append("Yes");
+            let btnNo = $("<button>")
+                .addClass("btn btn-secondary")
+                .css("margin", "5px")
+                .append("No");
 
             let hideModal = () => {
                 modal.css("display", "none");
