@@ -184,6 +184,7 @@ namespace Chatbot.Service
             else
             {
                 existingResponse.IntentId = responseToSave.IntentId;
+                existingResponse.IsQuestion = responseToSave.IsQuestion;
             }
 
             await _context.SaveChangesAsync();
