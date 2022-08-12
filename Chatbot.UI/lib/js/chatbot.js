@@ -52,10 +52,12 @@ let ChatBot = {
                             ChatBot.chat.session.expiration = sessionExpiration;
                         } else {
                             ChatBot.chat.isOpen = false;
+                            ChatBot.chat.session.id = null;
                             ChatBot.chat.session.expiration = null;
                         }
                     } else {
                         ChatBot.chat.isOpen = false;
+                        ChatBot.chat.session.id = null;
                         ChatBot.chat.session.expiration = null;
                     }
 
@@ -637,7 +639,7 @@ let ChatBot = {
                 document.getElementById("chatDropdown").classList.toggle("chatbot-show");
             });
 
-            cardActionToggle.on("", () => {
+            let focusOutEvent = () => {
                 var dropdowns = document.getElementsByClassName("chatbot-dropdown-content");
                 var i;
                 for (i = 0; i < dropdowns.length; i++) {
@@ -646,7 +648,10 @@ let ChatBot = {
                         openDropdown.classList.remove('chatbot-show');
                     }
                 }
-            });
+            };
+
+            optionHelp.on("focusout", focusOutEvent);
+            optionSessionResetDev.on("focusout", focusOutEvent);
 
             form.append(formCard);
             body.append(form);
