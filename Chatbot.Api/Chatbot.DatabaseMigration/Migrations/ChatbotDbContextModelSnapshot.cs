@@ -89,6 +89,9 @@ namespace Chatbot.DatabaseMigration.Migrations
                     b.Property<int>("IntentId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsQuestion")
+                        .HasColumnType("bit");
+
                     b.HasKey("Id");
 
                     b.ToTable("Responses");
@@ -100,9 +103,6 @@ namespace Chatbot.DatabaseMigration.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<bool>("IsQuestion")
-                        .HasColumnType("bit");
 
                     b.Property<int>("OrderIndex")
                         .HasColumnType("int");
