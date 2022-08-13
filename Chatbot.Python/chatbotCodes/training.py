@@ -14,7 +14,7 @@ from tensorflow.python.framework import ops
 
 import requests
 import json
-response_API = requests.get('http://localhost:5649/IntentAndResponse')
+#response_API = requests.get('http://localhost:5649/IntentAndResponse')
 #print(response_API.status_code)
 
 #if response_API.status_code == 200:
@@ -24,6 +24,12 @@ response_API = requests.get('http://localhost:5649/IntentAndResponse')
 #        data = json.load(file)
 
 def reset():
+    global response_API
+    response_API = requests.get('https://aspnetclusters-84691-0.cloudclusters.net/IntentAndResponse')
+    
+    global data
+    data = response_API.json()
+    
     if os.path.exists("modelAndDataFiles/checkpoint"):
         os.remove("modelAndDataFiles/checkpoint")
     if os.path.exists("modelAndDataFiles/data.pickle"):
@@ -125,6 +131,10 @@ def bag_of_words(s, words):
     return numpy.array(bag)
 
 def messageChatBot(message):
+    global response_API
+    response_API = requests.get('https://aspnetclusters-84691-0.cloudclusters.net/IntentAndResponse')
+    
+    global data
     data = response_API.json()
 
     words, labels, training, output = init(data)
