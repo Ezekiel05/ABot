@@ -23,27 +23,31 @@ import json
 #    with open("intents.json", encoding="utf8") as file:
 #        data = json.load(file)
 
-def reset():
+apiUrl = 'https://aspnetclusters-84691-0.cloudclusters.net/IntentAndResponse'
+mainModelFolder = "modelAndDataFiles"
+backupModelFolder = "backupModelAndDataFiles"
+
+def reset(folderLoc):
     global response_API
-    response_API = requests.get('https://aspnetclusters-84691-0.cloudclusters.net/IntentAndResponse')
+    response_API = requests.get(apiUrl)
     
     global data
     data = response_API.json()
     
-    if os.path.exists("modelAndDataFiles/checkpoint"):
-        os.remove("modelAndDataFiles/checkpoint")
-    if os.path.exists("modelAndDataFiles/data.pickle"):
-        os.remove("modelAndDataFiles/data.pickle")
-    if os.path.exists("modelAndDataFiles/model.tflearn.data-00000-of-00001"):
-        os.remove("modelAndDataFiles/model.tflearn.data-00000-of-00001")
-    if os.path.exists("modelAndDataFiles/model.tflearn.index"):
-        os.remove("modelAndDataFiles/model.tflearn.index")
-    if os.path.exists("modelAndDataFiles/model.tflearn.meta"):
-        os.remove("modelAndDataFiles/model.tflearn.meta")
+    if os.path.exists(folderLoc + "/checkpoint"):
+        os.remove(folderLoc + "/checkpoint")
+    if os.path.exists(folderLoc + "/data.pickle"):
+        os.remove(folderLoc + "/data.pickle")
+    if os.path.exists(folderLoc + "/model.tflearn.data-00000-of-00001"):
+        os.remove(folderLoc + "/model.tflearn.data-00000-of-00001")
+    if os.path.exists(folderLoc + "/model.tflearn.index"):
+        os.remove(folderLoc + "/model.tflearn.index")
+    if os.path.exists(folderLoc + "/model.tflearn.meta"):
+        os.remove(folderLoc + "/model.tflearn.meta")
 
-def init(data):
+def init(data, folderLoc):
     try:
-        with open("modelAndDataFiles/data.pickle", "rb") as f:
+        with open(folderLoc + "/data.pickle", "rb") as f:
             words, labels, training, output = pickle.load(f)
     except:
         words = []
@@ -92,14 +96,14 @@ def init(data):
         training = numpy.array(training)
         output = numpy.array(output)
 
-        with open("modelAndDataFiles/data.pickle", "wb") as f:
+        with open(folderLoc + "/data.pickle", "wb") as f:
             pickle.dump((words, labels, training, output), f)
 
     ops.reset_default_graph()
 
     return words, labels, training, output
 
-def modelLoad(training, output):
+def modelLoad(training, output, folderLoc):
     net = tflearn.input_data(shape=[None, len(training[0])])
     net = tflearn.fully_connected(net, 8)
     net = tflearn.fully_connected(net, 8)
@@ -109,11 +113,11 @@ def modelLoad(training, output):
     model = tflearn.DNN(net)
 
     try:
-        model.load("modelAndDataFiles/model.tflearn")
+        model.load(folderLoc + "/model.tflearn")
     except:
         model = tflearn.DNN(net)
         model.fit(training, output, n_epoch=1000, batch_size=8, show_metric=True)
-        model.save("modelAndDataFiles/model.tflearn")
+        model.save(folderLoc + "/model.tflearn")
 
     return model
 
@@ -130,16 +134,48 @@ def bag_of_words(s, words):
             
     return numpy.array(bag)
 
+def checkModelFiles(folderLoc):
+    if os.path.exists(folderLoc + "/checkpoint"):
+        return True
+    return False
+
+def mainInit():
+    isMainFolderAvailable = checkModelFiles(mainModelFolder)
+    
+    if isMainFolderAvailable:
+        global response_API
+        response_API = requests.get(apiUrl)
+        
+        global data
+        data = response_API.json()
+    
+        words, labels, training, output = init(data, mainModelFolder)
+        model = modelLoad(training, output, mainModelFolder)
+    
+mainInit()
+
 def messageChatBot(message):
     global response_API
-    response_API = requests.get('https://aspnetclusters-84691-0.cloudclusters.net/IntentAndResponse')
+    response_API = requests.get(apiUrl)
     
     global data
     data = response_API.json()
 
-    words, labels, training, output = init(data)
+    words, labels, training, output = init(data, mainModelFolder)
+    model = modelLoad(training, output, mainModelFolder)
 
-    model = modelLoad(training, output)
+    # isMainFolderAvailable = checkModelFiles(mainModelFolder)
+
+    # if isMainFolderAvailable:
+    #     words, labels, training, output = init(data, mainModelFolder)
+    #     model = modelLoad(training, output, mainModelFolder)
+    #     _, _, trainingBackup, outputBackup = init(data, backupModelFolder)
+    #     modelLoad(trainingBackup, outputBackup, backupModelFolder)
+    # else:
+    #     words, labels, training, output = init(data, backupModelFolder)
+    #     model = modelLoad(training, output, backupModelFolder)
+    #     _, _, trainingMain, outputMain = init(data, mainModelFolder)
+    #     modelLoad(trainingMain, outputMain, mainModelFolder)
 
     returnMessages = ""
     results = model.predict([bag_of_words(message, words)])
