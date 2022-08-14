@@ -329,6 +329,11 @@
                 item-key="id"
                 @click:row="loadResponseContentFromResponseId"
               >
+                <template v-slot:[`item.selected`]="{ item }">
+                  <v-icon style="color:green" v-if="responseCollectionTable.selectedId == item.id">
+                    mdi-circle
+                  </v-icon>
+                </template>
                 <template v-slot:[`item.isQuestion`]="{ item }">
                   <v-switch
                     v-model="item.isQuestion"
@@ -655,6 +660,7 @@ export default {
         loading: false,
         totalCount: 0,
         headers: [
+          { value: 'selected', sortable: false },
           { text: 'ID', value: 'id',  },
           { text: 'Content Count', value: 'contentText', sortable: false },
           { text: 'Is Question', value: 'isQuestion',  },
