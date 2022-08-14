@@ -125,7 +125,7 @@ let ChatBot = {
                         success: (result) => {
                             ChatBot.chat.session.id = result.sessionId;
                             ChatBot.chat.session.expiration = new Date(result.expiration);
-                            ChatBot.chat.functions.messageChatBot("Hi");
+                            ChatBot.chat.functions.messageChatBot("initialize");
                         },
                         error: (xhr, ajaxOptions, thrownError) => {
                             
