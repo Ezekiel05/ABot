@@ -13,10 +13,21 @@ let ChatBot = {
         sessionExpiration: 12, //hours
 
         functions: {
+            showToConsole: () => {
+                let storedObject = localStorage[ChatBot.cache.id];
+                if (!storedObject) {
+                    return;
+                }
+
+                let parsedObject = JSON.parse(storedObject);
+                console.log(parsedObject);
+            },
+
             save: () => {
                 let objectToSave = {
                     sessionId: ChatBot.chat.session.id,
                     sessionExpiration: ChatBot.chat.session.expiration,
+                    yesAnswerCount: ChatBot.chat.yesAnswerCount,
                     history: [],
                     isChatbotOpen: ChatBot.chat.isOpen
                 };
@@ -42,6 +53,7 @@ let ChatBot = {
 
                 if (parsedObject != null) {
                     ChatBot.chat.session.id = parsedObject.sessionId;
+                    ChatBot.chat.yesAnswerCount = parsedObject.yesAnswerCount;
 
                     let dateNow = new Date();
                     
@@ -151,6 +163,7 @@ let ChatBot = {
 
         isPreviousMessageAQuestion: false,
         previousIntent: "",
+        yesAnswerCount: 0,
         history: [],
         isOpen: false,
 
@@ -236,7 +249,9 @@ let ChatBot = {
                     data: JSON.stringify({
                         ChatMessage: message,
                         IsPreviousMessageAQuestion: ChatBot.chat.isPreviousMessageAQuestion,
-                        IntentTag: ChatBot.chat.previousIntent
+                        IntentTag: ChatBot.chat.previousIntent,
+                        YesAnswerCount: ChatBot.chat.yesAnswerCount,
+                        EndOfQuestions: data.tag.includes("end_")
                     }),
                     headers: {
                         'Accept': 'application/json',
@@ -246,6 +261,8 @@ let ChatBot = {
                         ChatBot.chat.functions.botResponseInArray(data.result.responses);
                         ChatBot.chat.isPreviousMessageAQuestion = data.result.isQuestion;
                         ChatBot.chat.previousIntent = data.tag;
+                        let isYesResponse = data.tag.includes("yes_");
+                        ChatBot.chat.yesAnswerCount = data.result.isQuestion && isYesResponse ? ChatBot.chat.yesAnswerCount + 1 : 0;
                     },
                     error: (xhr, ajaxOptions, thrownError) => {
                         let errMessage = thrownError != "" ?
@@ -387,7 +404,8 @@ let ChatBot = {
                         date: new Date(),
                         isBot: false,
                         message: messageToSend,
-                        error: null
+                        error: null,
+                        previousIntent: ChatBot.chat.previousIntent
                     };
                     
                     ChatBot.chat.functions.saveMessageToHistory(buildMessageParams);
@@ -466,7 +484,8 @@ let ChatBot = {
                     date: new Date(),
                     isBot: true,
                     message: response,
-                    error: error
+                    error: error,
+                    previousIntent: ChatBot.chat.previousIntent
                 };
 
                 ChatBot.chat.functions.saveMessageToHistory(buildMessageParams);
