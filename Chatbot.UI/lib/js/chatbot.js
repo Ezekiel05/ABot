@@ -251,7 +251,7 @@ let ChatBot = {
                         IsPreviousMessageAQuestion: ChatBot.chat.isPreviousMessageAQuestion,
                         IntentTag: ChatBot.chat.previousIntent,
                         YesAnswerCount: ChatBot.chat.yesAnswerCount,
-                        EndOfQuestions: data.tag.includes("end_")
+                        EndOfQuestions: ChatBot.chat.previousIntent.includes("end_")
                     }),
                     headers: {
                         'Accept': 'application/json',
