@@ -51,6 +51,11 @@ namespace Chatbot.Api.Controllers
                 messageToPython = string.Format("{0}: {1}", message.IntentTag, message.ChatMessage);
             }
 
+            if (message.EndOfQuestions)
+            {
+                messageToPython = $"Yes:{message.YesAnswerCount} {messageToPython}";
+            }
+
             return Ok(await _chatbotService.Message(messageToPython));
         }
     }
