@@ -262,7 +262,8 @@ let ChatBot = {
                         ChatBot.chat.isPreviousMessageAQuestion = data.result.isQuestion;
                         ChatBot.chat.previousIntent = data.tag;
                         let isYesResponse = data.tag.includes("yes_");
-                        ChatBot.chat.yesAnswerCount = data.result.isQuestion && isYesResponse ? ChatBot.chat.yesAnswerCount + 1 : 0;
+                        ChatBot.chat.yesAnswerCount = isYesResponse ? ChatBot.chat.yesAnswerCount + 1 : ChatBot.chat.yesAnswerCount;
+                        ChatBot.chat.yesAnswerCount = data.result.isQuestion ? ChatBot.chat.yesAnswerCount : 0;
                     },
                     error: (xhr, ajaxOptions, thrownError) => {
                         let errMessage = thrownError != "" ?
