@@ -135,22 +135,30 @@ def bag_of_words(s, words):
     return numpy.array(bag)
 
 def checkModelFiles(folderLoc):
-    if os.path.exists(folderLoc + "/checkpoint"):
+    hasCheckpoint = os.path.exists(folderLoc + "/checkpoint")
+    hasModel = os.path.exists(folderLoc + "/model.tflearn.data-00000-of-00001")
+    if hasCheckpoint and hasModel:
         return True
-    return False
+    else:
+        return False
 
 def mainInit():
     isMainFolderAvailable = checkModelFiles(mainModelFolder)
+    isBackupFolderAvailable = checkModelFiles(backupModelFolder)
+
+    global response_API
+    response_API = requests.get(apiUrl)
     
-    if isMainFolderAvailable:
-        global response_API
-        response_API = requests.get(apiUrl)
-        
-        global data
-        data = response_API.json()
+    global data
+    data = response_API.json()
     
+    if not isMainFolderAvailable:
         words, labels, training, output = init(data, mainModelFolder)
         model = modelLoad(training, output, mainModelFolder)
+
+    if not isBackupFolderAvailable:
+        words, labels, training, output = init(data, backupModelFolder)
+        model = modelLoad(training, output, backupModelFolder)
     
 mainInit()
 
@@ -164,18 +172,14 @@ def messageChatBot(message):
     words, labels, training, output = init(data, mainModelFolder)
     model = modelLoad(training, output, mainModelFolder)
 
-    # isMainFolderAvailable = checkModelFiles(mainModelFolder)
+    isMainFolderAvailable = checkModelFiles(mainModelFolder)
 
-    # if isMainFolderAvailable:
-    #     words, labels, training, output = init(data, mainModelFolder)
-    #     model = modelLoad(training, output, mainModelFolder)
-    #     _, _, trainingBackup, outputBackup = init(data, backupModelFolder)
-    #     modelLoad(trainingBackup, outputBackup, backupModelFolder)
-    # else:
-    #     words, labels, training, output = init(data, backupModelFolder)
-    #     model = modelLoad(training, output, backupModelFolder)
-    #     _, _, trainingMain, outputMain = init(data, mainModelFolder)
-    #     modelLoad(trainingMain, outputMain, mainModelFolder)
+    if isMainFolderAvailable:
+        words, labels, training, output = init(data, mainModelFolder)
+        model = modelLoad(training, output, mainModelFolder)
+    else:
+        words, labels, training, output = init(data, backupModelFolder)
+        model = modelLoad(training, output, backupModelFolder)
 
     returnMessages = ""
     results = model.predict([bag_of_words(message, words)])
