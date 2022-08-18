@@ -4,7 +4,8 @@ let ChatBot = {
         chatBot: "http://localhost:5649/Chatbot/message",//"https://pythonclusters-84676-0.cloudclusters.net/endpoint",
         messageApi: "http://localhost:5649/Message",//"https://aspnetclusters-84691-0.cloudclusters.net/Message",
         generateSession: "http://localhost:5649/SessionInfo/generate",//"https://aspnetclusters-84691-0.cloudclusters.net/SessionInfo/generate",
-        endSession: "http://localhost:5649/SessionInfo/end"//"https://aspnetclusters-84691-0.cloudclusters.net/SessionInfo/end"
+        endSession: "http://localhost:5649/SessionInfo/end",//"https://aspnetclusters-84691-0.cloudclusters.net/SessionInfo/end"
+        submitFeedback: "http://localhost:5649/Feedback"
     },
 
     cache: {
@@ -111,7 +112,8 @@ let ChatBot = {
     },
 
     chat: {
-        modal: $("<div>").addClass("chatbot-modal"),
+        endSessionModal: $("<div>").addClass("chatbot-modal"),
+        feedbackModal: $("<div>").addClass("chatbot-modal"),
         helpModal: $("<div>").addClass("chatbot-modal"),
         form: $("<div>").addClass("bootstrap chat-popup"),
         textBox: $("<textarea>")
@@ -169,6 +171,9 @@ let ChatBot = {
         functions: {
             reset: () => {
                 ChatBot.chat.session.expiration = null;
+                ChatBot.chat.isPreviousMessageAQuestion = false;
+                ChatBot.chat.previousIntent = "";
+                ChatBot.chat.yesAnswerCount = 0;
                 ChatBot.chat.messages.html(null);
                 ChatBot.chat.history = [];
                 ChatBot.chat.textBox.val("");
@@ -494,8 +499,9 @@ let ChatBot = {
             }
         },
 
-        buildModal: () => {
-            let modal = ChatBot.chat.modal;
+        buildEndSessionModal: () => {
+            let modal = ChatBot.chat.endSessionModal;
+            let feedbackModal = ChatBot.chat.feedbackModal;
             let modalContent = $("<div>").addClass("chatbot-modal-content");
             let modalButtonsContainer = $("<div>").css("float", "right");
 
@@ -513,15 +519,12 @@ let ChatBot = {
                 modal.css("display", "none");
             }
 
+            let showFeedbackModal = () => {
+                feedbackModal.css("display", "block");
+            }
+
             btnYes.on('click', () => {
-                let closeEvents = () => {
-                    ChatBot.chat.functions.closeChat();
-                    ChatBot.chat.functions.reset();
-                    ChatBot.cache.functions.reset();
-                };
-
-                ChatBot.chat.session.functions.end(closeEvents);
-
+                showFeedbackModal();
                 hideModal();
             });
 
@@ -540,9 +543,177 @@ let ChatBot = {
             ChatBot.chat.form.append(modal);
         },
 
+        buildFeedbackModal: () => {
+            let feedback = {
+                SessionId: '',
+                Score: 0,
+                Comment: ""
+            };
+
+            let modal = ChatBot.chat.feedbackModal;
+            let modalContent = $("<div>").addClass("chatbot-modal-content feedback-react");
+            let modalButtonsContainer = $("<div>").addClass("row modal-container reacts");
+            let messageReact = $("<h5>").css("text-align", "center").append("How would you rate your experience with ABot?");
+
+            let btn1 = $("<button>")
+                .attr("value", "1")
+                .addClass("btn btn-primary bot-feedback feedback-angry")
+                .append("&nbsp;");
+            let react1 = $("<div>")
+                .addClass("col-sm-2 chatbot-react-div")
+                .append(btn1)
+                .append($("<span>").append("Angry"));
+
+            let btn2 = $("<button>")
+                .attr("value", "2")
+                .addClass("btn btn-primary bot-feedback feedback-dislike")
+                .append("&nbsp;");
+            let react2 = $("<div>")
+                .addClass("col-sm-2 chatbot-react-div")
+                .append(btn2)
+                .append($("<span>").append("Dislike"));
+
+            let btn3 = $("<button>")
+                .attr("value", "3")
+                .addClass("btn btn-primary bot-feedback feedback-neutral")
+                .append("&nbsp;");
+            let react3 = $("<div>")
+                .addClass("col-sm-2 chatbot-react-div")
+                .append(btn3)
+                .append($("<span>").append("Neutral"));
+
+            let btn4 = $("<button>")
+                .attr("value", "4")
+                .addClass("btn btn-primary bot-feedback feedback-like")
+                .append("&nbsp;");
+            let react4 = $("<div>")
+                .addClass("col-sm-2 chatbot-react-div")
+                .append(btn4)
+                .append($("<span>").append("Like"));
+
+            let btn5 = $("<button>")
+                .attr("value", "5")
+                .addClass("btn btn-primary bot-feedback feedback-love")
+                .append("&nbsp;");
+            let react5 = $("<div>")
+                .addClass("col-sm-2 chatbot-react-div")
+                .append(btn5)
+                .append($("<span>").append("Love"));
+
+            modalContent.append(messageReact);
+            modalContent.append($("<br/>"));
+
+            modalButtonsContainer.append(react1);
+            modalButtonsContainer.append(react2);
+            modalButtonsContainer.append(react3);
+            modalButtonsContainer.append(react4);
+            modalButtonsContainer.append(react5);
+            modalContent.append(modalButtonsContainer);
+
+            let modalCommentContainer = $("<div>").addClass("row modal-container comments hidden");
+            let messageComment = $("<h6>").addClass("hidden").css("text-align", "center").append("Tell us about your experience.");
+
+            let txtComment = $("<textarea>").css("height", "110px");
+
+            let btnSubmitFeedback = $("<button>")
+                .addClass("btn btn-primary hidden")
+                .append("Submit");
+
+            let btnFeedbackButtonContainer = $("<div>")
+                .css("float", "right")
+                .css("margin", "20px")
+                .append(btnSubmitFeedback);
+
+            modalContent.append(messageComment);
+            modalContent.append($("<br/>"));
+
+            modalCommentContainer.append(txtComment);
+            modalContent.append(modalCommentContainer);
+            modalContent.append(btnFeedbackButtonContainer);
+
+            modalButtonsContainer.append(react5);
+            modal.append(modalContent);
+            ChatBot.chat.form.append(modal);
+
+            let hideReactMessageAndOptions = () => {
+                messageReact.addClass("hidden");
+                modalButtonsContainer.addClass("hidden");
+                modalContent
+                    .removeClass("feedback-react")
+                    .addClass("feedback-comment");
+            };
+
+            let showCommentAndSubmitButton = () => {
+                messageComment.removeClass("hidden");
+                modalCommentContainer.removeClass("hidden");
+                btnSubmitFeedback.removeClass("hidden");
+            };
+
+            let resetFeedback = () => {
+                messageReact.removeClass("hidden");
+                modalButtonsContainer.removeClass("hidden");
+                modalContent
+                    .removeClass("feedback-comment")
+                    .addClass("feedback-react");
+
+                messageComment.addClass("hidden");
+                modalCommentContainer.addClass("hidden");
+                btnSubmitFeedback.addClass("hidden");
+            };
+
+            let feedbackBtns = $(".bot-feedback");
+
+            if (feedbackBtns.length > 0) {
+                feedbackBtns.each((_, button) => {
+                    let btn = $(button);
+                    btn.off("click").on("click", () => {
+                        let buttonVal = btn.val();
+                        feedback.SessionId = ChatBot.chat.session.id;
+                        feedback.Score = parseInt(buttonVal);
+                        hideReactMessageAndOptions();
+                        showCommentAndSubmitButton();
+                    });
+                });
+            }
+
+            txtComment.on('input', () => {
+                feedback.Comment = txtComment.val();
+            });
+
+            let hideModal = () => {
+                modal.css("display", "none");
+            };
+
+            let closeEvents = () => {
+                hideModal();
+                resetFeedback();
+                ChatBot.chat.functions.closeChat();
+                ChatBot.chat.functions.reset();
+                ChatBot.cache.functions.reset();
+            };
+
+            btnSubmitFeedback.on('click', () => {
+                $.ajax({
+                    type: "POST",
+                    url: ChatBot.urls.submitFeedback,
+                    data: JSON.stringify(feedback),
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json' 
+                    },
+                    success: (result) => {
+                        closeEvents();
+                    },
+                    error: (xhr, ajaxOptions, thrownError) => {
+                        
+                    }
+                });
+            });
+        },
+
         buildHelpModal: () => {
             let modal = ChatBot.chat.helpModal;
-            let modalContent = $("<div>").addClass("chatbot-modal-content-help");
+            let modalContent = $("<div>").addClass("chatbot-modal-content help");
             let modalButtonsContainer = $("<div>").css("float", "right");
             let messageString = "Hey there, klasmeyt! I am Amity Bot or ABot for short. ";
             messageString += "I am a wellness chatbot designed for the physical and psychological concerns of college students. ";
@@ -690,7 +861,7 @@ let ChatBot = {
             });
 
             cardActionClose.on("click", () => {
-                let modal = ChatBot.chat.modal;
+                let modal = ChatBot.chat.endSessionModal;
                 modal.css("display", "block");
             });
 
@@ -721,7 +892,8 @@ let ChatBot = {
         initialize: () => {
             let chat = ChatBot.chat;
             chat.buildForm();
-            chat.buildModal();
+            chat.buildEndSessionModal();
+            chat.buildFeedbackModal();
             chat.buildHelpModal();
             
             chat.textBox.keypress((e) => { 
