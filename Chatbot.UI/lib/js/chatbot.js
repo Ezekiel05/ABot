@@ -65,13 +65,11 @@ let ChatBot = {
                         } else {
                             ChatBot.chat.session.functions.generate();
                             ChatBot.chat.isOpen = false;
-                            ChatBot.chat.session.id = null;
                             ChatBot.chat.session.expiration = null;
                         }
                     } else {
                         ChatBot.chat.session.functions.generate();
                         ChatBot.chat.isOpen = false;
-                        ChatBot.chat.session.id = null;
                         ChatBot.chat.session.expiration = null;
                     }
 
@@ -114,6 +112,7 @@ let ChatBot = {
 
     chat: {
         modal: $("<div>").addClass("chatbot-modal"),
+        helpModal: $("<div>").addClass("chatbot-modal"),
         form: $("<div>").addClass("bootstrap chat-popup"),
         textBox: $("<textarea>")
             .attr("type","text")
@@ -519,10 +518,11 @@ let ChatBot = {
                     ChatBot.chat.functions.closeChat();
                     ChatBot.chat.functions.reset();
                     ChatBot.cache.functions.reset();
-                    hideModal();
                 };
 
                 ChatBot.chat.session.functions.end(closeEvents);
+
+                hideModal();
             });
 
             btnNo.on('click', () => {
@@ -534,6 +534,43 @@ let ChatBot = {
 
             modalButtonsContainer.append(btnYes);
             modalButtonsContainer.append(btnNo);
+            modalContent.append(modalButtonsContainer);
+
+            modal.append(modalContent);
+            ChatBot.chat.form.append(modal);
+        },
+
+        buildHelpModal: () => {
+            let modal = ChatBot.chat.helpModal;
+            let modalContent = $("<div>").addClass("chatbot-modal-content-help");
+            let modalButtonsContainer = $("<div>").css("float", "right");
+            let messageString = "Hey there, klasmeyt! I am Amity Bot or ABot for short. ";
+            messageString += "I am a wellness chatbot designed for the physical and psychological concerns of college students. ";
+            messageString += "Since I am still in the development process, for you to maximize my service, you are encouraged to chat with me in the English language. \n";
+
+            messageString += "I am still in the process of learning therefore, my scope of physical discomfort and psychological distress are very limited. ";
+            messageString += "For the physical scope, I am limited in answering queries about Physical Exhaustion, Neck Pain, Shoulder Pain, Back Pain, Muscle Pain, Headache, and Eye Strain. ";
+            messageString += "On the other hand, my scope regarding psychological wellbeing only ranges from Stress, Anxiety, Panic Attack, Depression, and Suicidal Thoughts.";
+
+            let message = $("<span>").append(messageString);
+
+            let btnClose = $("<button>")
+                .addClass("btn btn-secondary")
+                .css("margin", "5px")
+                .append("Close");
+
+            let hideModal = () => {
+                modal.css("display", "none");
+            }
+
+            btnClose.on('click', () => {
+                hideModal();
+            });
+
+            modalContent.append(message);
+            modalContent.append($("<br/>"));
+
+            modalButtonsContainer.append(btnClose);
             modalContent.append(modalButtonsContainer);
 
             modal.append(modalContent);
@@ -588,24 +625,18 @@ let ChatBot = {
                 .attr("href", "#")
                 .append("Help");
 
-            /************** FOR DEVELOPMENT PURPOSES **************/
-            let optionSessionResetDev = $("<a>")
-                .attr("href", "#")
-                .append("Reset Session (Dev)");
+            optionHelp.on('click', () => {
+                console.log("HEEELLPP");
+                let modal = ChatBot.chat.helpModal;
+                modal.css("display", "block");
 
-            optionSessionResetDev.on('click', () => {
-                console.log("RESET!!!");
-                ChatBot.chat.functions.closeChat();
-                ChatBot.chat.functions.reset();
-                ChatBot.cache.functions.reset();
+                focusOutEvent();
             });
-            /******************************************************/
 
             let cardActionToggleContent = $("<div>")
                 .attr("id", "chatDropdown")
                 .addClass("chatbot-dropdown-content")
-                .append(optionHelp)
-                .append(optionSessionResetDev);
+                .append(optionHelp);
 
             let cardActionToggleDiv = $("<div>")
                 .addClass("chatbot-header-action-dropdown chatbot-dropdown")
@@ -678,8 +709,10 @@ let ChatBot = {
                 }
             };
 
-            optionHelp.on("focusout", focusOutEvent);
-            optionSessionResetDev.on("focusout", focusOutEvent);
+            let dropdownContent = $(".chatbot-dropdown-content");
+
+            dropdownContent.on("focusout", focusOutEvent);
+            //optionSessionResetDev.on("focusout", focusOutEvent);
 
             form.append(formCard);
             body.append(form);
@@ -689,6 +722,7 @@ let ChatBot = {
             let chat = ChatBot.chat;
             chat.buildForm();
             chat.buildModal();
+            chat.buildHelpModal();
             
             chat.textBox.keypress((e) => { 
                 var key = e.which;
