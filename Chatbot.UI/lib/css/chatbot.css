@@ -293,14 +293,116 @@ body {font-family: Arial, Helvetica, sans-serif;}
   border-radius: 20px;
 }
 
-.chatbot-modal-content-help {
-  background-color: #fefefe;
-  margin: auto;
-  padding: 20px;
-  border: 1px solid #888;
-  width: 80%;
+.chatbot-modal-content.help {
+  width: 90%;
   height: 88%;
-  border-radius: 20px;
+}
+
+.chatbot-modal-content.feedback-react {
+  width: 90%;
+  height: 30%;
+}
+
+.chatbot-modal-content.feedback-comment {
+  width: 90%;
+  height: 50%;
+}
+
+@media (max-height: 500px), (max-width: 600px) {
+  .chatbot-modal-content {
+    height: 13%;
+  }
+
+  .chatbot-modal-content.help {
+    height: 44%;
+  }
+
+  .chatbot-modal-content.feedback-react {
+    height: 25%;
+  }
+
+  .chatbot-modal-content.feedback-comment {
+    height: 40%;
+  }
+
+  .chatbot-react-div.row > *{
+    margin: 0% 20% 0% 0%;
+    flex-shrink: 1;
+  }
+
+  .chatbot-modal-content > .modal-container {
+    width: max-content;
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+
+  .row.modal-container.comments {
+    width: auto;
+  }
+}
+
+.chatbot-react-div {
+  padding: 0px;
+  text-align: -webkit-center;
+  margin: 0% 4% 0% 0%;
+  flex-shrink: 1;
+}
+
+.chatbot-modal-content > .modal-container {
+  text-align: -webkit-center;
+  flex-wrap: nowrap;
+  margin-left: 2%;
+  margin-right: 2%;
+}
+
+.feedback-angry {
+  background-image: url("/abot/lib/img/feedback-angry.png");
+  background-repeat: no-repeat;
+  background-size: 100%;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.feedback-dislike {
+  background-image: url("/abot/lib/img/feedback-dislike.png");
+  background-repeat: no-repeat;
+  background-size: 100%;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.feedback-neutral {
+  background-image: url("/abot/lib/img/feedback-neutral.png");
+  background-repeat: no-repeat;
+  background-size: 100%;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.feedback-like {
+  background-image: url("/abot/lib/img/feedback-like.png");
+  background-repeat: no-repeat;
+  background-size: 100%;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.feedback-love {
+  background-image: url("/abot/lib/img/feedback-love.png");
+  background-repeat: no-repeat;
+  background-size: 100%;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  display: inline-block;
 }
 
 iframe {
