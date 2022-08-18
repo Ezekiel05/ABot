@@ -13,6 +13,7 @@ namespace Chatbot.Service
             services.AddScoped<IPatternService, PatternService>();
             services.AddScoped<IChatbotService, ChatbotService>();
             services.AddScoped<ISessionInfoService, SessionInfoService>();
+            services.AddScoped<IFeedbackService, FeedbackService>();
         }
     }
 }
