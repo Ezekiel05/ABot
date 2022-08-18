@@ -13,5 +13,6 @@ namespace Chatbot.DatabaseMigration
         public virtual DbSet<ResponseContent> ResponseContents { get; set; }
         public virtual DbSet<Pattern> Patterns { get; set; }
         public virtual DbSet<SessionInfo> SessionInfos { get; set; }
+        public virtual DbSet<Feedback> Feedbacks { get; set; }
     }
 }
