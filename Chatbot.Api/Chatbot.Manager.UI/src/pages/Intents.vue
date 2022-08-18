@@ -11,6 +11,7 @@
             </div>
             <div class="col-6">
               <div class="float-right">
+                <!-- <v-btn color="warning" @click="checkstuff()">TEST i118n</v-btn> -->
                 <v-btn color="primary" @click="showAddNewIntent()">+ Add</v-btn>
                 <v-btn
                   :loading="restartChatbotButton.loading"
@@ -1226,8 +1227,13 @@ export default {
         this.responseContentEdit.editedItem = Object.assign({}, this.responseContentEdit.defaultItem);
         this.responseContentEdit.editedIndex = -1;
       });
-    }
+    },
     /*******************************************************************/
+
+    // checkstuff(){
+    //   this.i18n = this.$i18n;
+    //   alert("this.i18n.locale: " + this.i18n.locale + "\nthis.$rtl.isRTL: " + this.$rtl.isRTL);
+    // }
   }
 }
 </script>

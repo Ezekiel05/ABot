@@ -6,7 +6,8 @@ import '@mdi/font/css/materialdesignicons.css'
 Vue.use(Vuetify)
 
 const opts = {
-    theme: { dark: true },
+    //theme: { dark: true },
+    rtl: false,
 }
 
-export default new Vuetify()
+export default new Vuetify(opts)
