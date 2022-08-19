@@ -4,7 +4,7 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "apple-icon.png"
   },
   {
-    "revision": "3874e086ec61b702afb5",
+    "revision": "531e2947c64787849acf",
     "url": "css/app.5c92b623.css"
   },
   {
@@ -12,7 +12,7 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "css/chunk-vendors.12c4252d.css"
   },
   {
-    "revision": "7f2250dcab87b58bb293",
+    "revision": "eff05219c3a439d3aa00",
     "url": "css/dashboard.2189b852.css"
   },
   {
@@ -108,12 +108,12 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "img/mike.jpg"
   },
   {
-    "revision": "646f889c7cdd54991a390fc9b2a42d82",
+    "revision": "5c73c0b2b2b1d4571f9e1e56bf49e9aa",
     "url": "index.html"
   },
   {
-    "revision": "3874e086ec61b702afb5",
-    "url": "js/app.db84bb1f.js"
+    "revision": "531e2947c64787849acf",
+    "url": "js/app.5850011e.js"
   },
   {
     "revision": "24a9004db8a7cb216447",
@@ -124,8 +124,8 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "js/common.f1e5fd84.js"
   },
   {
-    "revision": "7f2250dcab87b58bb293",
-    "url": "js/dashboard.f66b9e06.js"
+    "revision": "eff05219c3a439d3aa00",
+    "url": "js/dashboard.b460b532.js"
   },
   {
     "revision": "1a167cfd82a1a7480ea601fccc8d7e18",
