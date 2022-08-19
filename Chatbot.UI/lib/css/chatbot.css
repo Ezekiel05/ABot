@@ -296,6 +296,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
 .chatbot-modal-content.help {
   width: 90%;
   height: 88%;
+  overflow: auto;
 }
 
 .chatbot-modal-content.feedback-react {
@@ -322,7 +323,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
   }
 
   .chatbot-modal-content.feedback-comment {
-    height: 40%;
+    height: 60%;
   }
 
   .chatbot-react-div.row > *{
@@ -338,6 +339,42 @@ body {font-family: Arial, Helvetica, sans-serif;}
 
   .row.modal-container.comments {
     width: auto;
+  }
+}
+
+@media (max-height: 600px), (max-width: 300px) {
+  .chatbot-modal-content {
+    height: 20%;
+  }
+
+  .chatbot-modal-content > .modal-container {
+    width: auto;
+  }
+
+  .chatbot-modal-content.feedback-comment {
+    height: 50%;
+  }
+}
+
+@media (max-height: 900px), (max-width: 500px) {
+  .chatbot-modal-content.help {
+    height: 70%;
+  }
+
+  .chatbot-modal-content {
+    height: 20%;
+  }
+
+  .chatbot-modal-content > .modal-container {
+    width: auto;
+  }
+
+  .chatbot-modal-content.feedback-react {
+    height: 30%;
+  }
+
+  .chatbot-modal-content.feedback-comment {
+    height: 50%;
   }
 }
 

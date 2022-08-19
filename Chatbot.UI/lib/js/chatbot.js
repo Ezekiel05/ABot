@@ -550,6 +550,8 @@ let ChatBot = {
                 Comment: ""
             };
 
+            //Reacts
+            /************************************************************************/
             let modal = ChatBot.chat.feedbackModal;
             let modalContent = $("<div>").addClass("chatbot-modal-content feedback-react");
             let modalButtonsContainer = $("<div>").addClass("row modal-container reacts");
@@ -610,6 +612,8 @@ let ChatBot = {
             modalButtonsContainer.append(react5);
             modalContent.append(modalButtonsContainer);
 
+            //Comment
+            /************************************************************************/
             let modalCommentContainer = $("<div>").addClass("row modal-container comments hidden");
             let messageComment = $("<h6>").addClass("hidden").css("text-align", "center").append("Tell us about your experience.");
 
@@ -630,8 +634,15 @@ let ChatBot = {
             modalCommentContainer.append(txtComment);
             modalContent.append(modalCommentContainer);
             modalContent.append(btnFeedbackButtonContainer);
+    
+            //Thank you message
+            /************************************************************************/
 
-            modalButtonsContainer.append(react5);
+
+
+
+
+            /************************************************************************/
             modal.append(modalContent);
             ChatBot.chat.form.append(modal);
 
@@ -682,11 +693,25 @@ let ChatBot = {
 
             let hideModal = () => {
                 modal.css("display", "none");
+                resetFeedback();
             };
+
+            document.addEventListener('click', function(e) {
+                let endSessionContainer = ChatBot.chat.endSessionModal[0].getElementsByClassName("chatbot-modal-content")[0];
+                let feedbackContainer = modalContent[0];
+                let commentContainer = modalCommentContainer[0];
+
+                if (
+                    !endSessionContainer.contains(e.target) &&
+                    !feedbackContainer.contains(e.target) &&
+                    !commentContainer.contains(e.target) 
+                ) {
+                    hideModal();
+                }
+            });
 
             let closeEvents = () => {
                 hideModal();
-                resetFeedback();
                 ChatBot.chat.functions.closeChat();
                 ChatBot.chat.functions.reset();
                 ChatBot.cache.functions.reset();
@@ -746,6 +771,17 @@ let ChatBot = {
 
             modal.append(modalContent);
             ChatBot.chat.form.append(modal);
+
+            document.addEventListener('click', function(e) {
+                let helpContainer = modalContent[0];
+                let helpButton = $(".chatbot-dropdown-content").children()[0];
+                if (
+                    !helpContainer.contains(e.target) &&
+                    !helpButton.contains(e.target) 
+                ) {
+                    hideModal();
+                }
+            });
         },
 
         buildForm: () => {
@@ -797,7 +833,6 @@ let ChatBot = {
                 .append("Help");
 
             optionHelp.on('click', () => {
-                console.log("HEEELLPP");
                 let modal = ChatBot.chat.helpModal;
                 modal.css("display", "block");
 
@@ -880,10 +915,16 @@ let ChatBot = {
                 }
             };
 
-            let dropdownContent = $(".chatbot-dropdown-content");
-
-            dropdownContent.on("focusout", focusOutEvent);
-            //optionSessionResetDev.on("focusout", focusOutEvent);
+            document.addEventListener('click', function(e) {
+                let dropdownContent = $(".chatbot-dropdown-content")[0];
+                
+                if (
+                    !dropdownContent.contains(e.target) && 
+                    !cardActionToggle[0].contains(e.target)
+                ){
+                    focusOutEvent();
+                }
+            });
 
             form.append(formCard);
             body.append(form);
