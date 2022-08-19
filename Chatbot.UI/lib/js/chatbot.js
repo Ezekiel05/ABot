@@ -617,7 +617,9 @@ let ChatBot = {
             let modalCommentContainer = $("<div>").addClass("row modal-container comments hidden");
             let messageComment = $("<h6>").addClass("hidden").css("text-align", "center").append("Tell us about your experience.");
 
-            let txtComment = $("<textarea>").css("height", "110px");
+            let txtComment = $("<textarea>")
+                .css("height", "110px")
+                .attr("placeholder", "Type your comment..");
 
             let btnSubmitFeedback = $("<button>")
                 .addClass("btn btn-primary hidden")
@@ -637,11 +639,18 @@ let ChatBot = {
     
             //Thank you message
             /************************************************************************/
+            let modalThankYouContainer = $("<div>").addClass("row modal-container message hidden");
+            let messageThankYou = $("<h5>").css("text-align", "center").append("Thank you!");
+            let messageThankYouExt = $("<h7>")
+                .addClass("hidden")
+                .css("text-align", "center")
+                .append("Your feedback is highly appreciated! \nThis will help us to further improve ABot.");
 
-
-
-
-
+            modalThankYouContainer.append(messageThankYou);
+            modalContent.append($("<br/>"));
+            modalContent.append($("<br/>"));
+            modalContent.append(modalThankYouContainer);
+            modalContent.append(messageThankYouExt);
             /************************************************************************/
             modal.append(modalContent);
             ChatBot.chat.form.append(modal);
@@ -660,6 +669,18 @@ let ChatBot = {
                 btnSubmitFeedback.removeClass("hidden");
             };
 
+            let hideCommentAndSubmitButton = () => {
+                messageComment.addClass("hidden");
+                modalCommentContainer.addClass("hidden");
+                btnSubmitFeedback.addClass("hidden");
+            };
+
+            let showThankYouMessage = () => {
+                hideCommentAndSubmitButton();
+                modalThankYouContainer.removeClass("hidden");
+                messageThankYouExt.removeClass("hidden");
+            };
+
             let resetFeedback = () => {
                 messageReact.removeClass("hidden");
                 modalButtonsContainer.removeClass("hidden");
@@ -670,6 +691,8 @@ let ChatBot = {
                 messageComment.addClass("hidden");
                 modalCommentContainer.addClass("hidden");
                 btnSubmitFeedback.addClass("hidden");
+                modalThankYouContainer.addClass("hidden");
+                messageThankYouExt.addClass("hidden");
             };
 
             let feedbackBtns = $(".bot-feedback");
@@ -712,9 +735,9 @@ let ChatBot = {
 
             let closeEvents = () => {
                 hideModal();
+                txtComment.val("");
                 ChatBot.chat.functions.closeChat();
                 ChatBot.chat.functions.reset();
-                ChatBot.cache.functions.reset();
             };
 
             btnSubmitFeedback.on('click', () => {
@@ -727,7 +750,13 @@ let ChatBot = {
                         'Content-Type': 'application/json' 
                     },
                     success: (result) => {
-                        closeEvents();
+                        showThankYouMessage();
+                        ChatBot.cache.functions.reset();
+                        let delayInMilliseconds = 3000;
+
+                        setTimeout(() => {
+                            closeEvents();
+                        }, delayInMilliseconds);
                     },
                     error: (xhr, ajaxOptions, thrownError) => {
                         
