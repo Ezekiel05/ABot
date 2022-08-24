@@ -769,13 +769,21 @@ let ChatBot = {
             let modal = ChatBot.chat.helpModal;
             let modalContent = $("<div>").addClass("chatbot-modal-content help");
             let modalButtonsContainer = $("<div>").css("float", "right");
-            let messageString = "Hey there, klasmeyt! I am Amity Bot or ABot for short. ";
+            let messageString = "<b>About Me</b><br/>";
+            messageString += "Hey there, klasmeyt! I am Amity Bot or ABot for short. ";
             messageString += "I am a wellness chatbot designed for the physical and psychological concerns of college students. ";
-            messageString += "Since I am still in the development process, for you to maximize my service, you are encouraged to chat with me in the English language. \n";
+            messageString += "Since I am still in the development phase, for you to maximize my service, you are expected to chat with me in the English language throughout the conversation. <br/><br/>";
 
+            messageString += "<b>Features</b><br/>";
+            messageString += "As an artificially intelligent bot, I am capable of giving real-time guidance and health advice 24/7. ";
+            messageString += "The wellness advices stored in my memory were validated by a registered nurse, physician, and psychologist. ";
+            messageString += "I am also able to help you in scheduling online consultations with our university doctors and guidance counselors. ";
+            messageString += "I adopt Kaizen principles in my system by asking for feedback from users.<br/><br/>";
+
+            messageString += "<b>Limitations</b><br/>";
             messageString += "I am still in the process of learning therefore, my scope of physical discomfort and psychological distress are very limited. ";
             messageString += "For the physical scope, I am limited in answering queries about Physical Exhaustion, Neck Pain, Shoulder Pain, Back Pain, Muscle Pain, Headache, and Eye Strain. ";
-            messageString += "On the other hand, my scope regarding psychological wellbeing only ranges from Stress, Anxiety, Panic Attack, Depression, and Suicidal Thoughts.";
+            messageString += "On the other hand, my scope regarding psychological well-being only ranges from Stress, Anxiety, Panic Attack, Depression, and Suicidal Thoughts.";
 
             let message = $("<span>").append(messageString);
 
