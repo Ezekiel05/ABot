@@ -446,7 +446,14 @@ let ChatBot = {
                 };
 
                 let parseUrl = () => {
-                    let urlList = buildMessageParams.displayMessage.split(" ").filter(u => !u.includes("</a>") && u.includes(urlIndicator));
+                    let urlList = buildMessageParams
+                        .displayMessage
+                        .split(" ")
+                        .filter(u => 
+                            !u.includes("</a>") && 
+                            !u.includes("src=") && 
+                            u.includes(urlIndicator)
+                        );
 
                     urlList.forEach(url => {
                         let urlHtml = $("<a>")
