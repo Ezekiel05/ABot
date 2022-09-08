@@ -3,6 +3,17 @@
   <PropertyGroup>
     <TargetFramework>netcoreapp3.1</TargetFramework>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Migrations\20220908064452_AddIntentForeignKeyInResponseModel.cs" />
+    <Compile Remove="Migrations\20220908064452_AddIntentForeignKeyInResponseModel.Designer.cs" />
+    <Compile Remove="Migrations\20220908064551_AddIntentForeignKeyInResponseModel.cs" />
+    <Compile Remove="Migrations\20220908064551_AddIntentForeignKeyInResponseModel.Designer.cs" />
+    <Compile Remove="Migrations\20220908064722_AddIntentForeignKeyInResponseModel.cs" />
+    <Compile Remove="Migrations\20220908064722_AddIntentForeignKeyInResponseModel.Designer.cs" />
+    <Compile Remove="Migrations\20220908064841_AddIntentForeignKeyInResponseModel.cs" />
+    <Compile Remove="Migrations\20220908064841_AddIntentForeignKeyInResponseModel.Designer.cs" />
+  </ItemGroup>
 	
 	<ItemGroup>
 		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.1.26" />

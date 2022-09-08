@@ -97,6 +97,8 @@ namespace Chatbot.DatabaseMigration.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("IntentId");
+
                     b.ToTable("Patterns");
                 });
 
@@ -114,6 +116,8 @@ namespace Chatbot.DatabaseMigration.Migrations
                         .HasColumnType("bit");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IntentId");
 
                     b.ToTable("Responses");
                 });
@@ -154,6 +158,24 @@ namespace Chatbot.DatabaseMigration.Migrations
                     b.HasKey("SessionId");
 
                     b.ToTable("SessionInfos");
+                });
+
+            modelBuilder.Entity("Chatbot.Model.Pattern", b =>
+                {
+                    b.HasOne("Chatbot.Model.Intent", null)
+                        .WithMany("Patterns")
+                        .HasForeignKey("IntentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Chatbot.Model.Response", b =>
+                {
+                    b.HasOne("Chatbot.Model.Intent", null)
+                        .WithMany("Responses")
+                        .HasForeignKey("IntentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
