@@ -140,6 +140,8 @@ namespace Chatbot.DatabaseMigration.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ResponseId");
+
                     b.ToTable("ResponseContents");
                 });
 
@@ -174,6 +176,15 @@ namespace Chatbot.DatabaseMigration.Migrations
                     b.HasOne("Chatbot.Model.Intent", null)
                         .WithMany("Responses")
                         .HasForeignKey("IntentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Chatbot.Model.ResponseContent", b =>
+                {
+                    b.HasOne("Chatbot.Model.Response", null)
+                        .WithMany("ResponseContents")
+                        .HasForeignKey("ResponseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
