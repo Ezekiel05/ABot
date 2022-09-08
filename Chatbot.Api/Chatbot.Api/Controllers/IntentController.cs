@@ -1,6 +1,7 @@
 ﻿using Chatbot.Model;
 using Chatbot.Service;
 using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -44,6 +45,15 @@ namespace Chatbot.Api.Controllers
             return Ok(intent);
         }
 
+        [HttpGet]
+        [Route("key/{guid}")]
+        public async Task<IActionResult> GetByGuid(Guid guid)
+        {
+            Intent intent = await _intentService.Get(guid);
+
+            return Ok(intent);
+        }
+
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] Intent intent)
         {
@@ -57,6 +67,15 @@ namespace Chatbot.Api.Controllers
         public async Task<IActionResult> Delete(int id)
         {
             bool isDeleted = await _intentService.Delete(id);
+
+            return Ok(isDeleted);
+        }
+
+        [HttpDelete]
+        [Route("key/{guid}")]
+        public async Task<IActionResult> DeleteByGuid(Guid guid)
+        {
+            bool isDeleted = await _intentService.Delete(guid);
 
             return Ok(isDeleted);
         }

@@ -84,6 +84,11 @@ namespace Chatbot.Service
             return await _context.Intents.FindAsync(intentId);
         }
 
+        public async Task<Intent> Get(Guid intentGuid)
+        {
+            return await _context.Intents.FirstOrDefaultAsync(intent => intent.Guid == intentGuid);
+        }
+
         public async Task<Intent> Save(Intent intentToSave)
         {
             Intent existingIntent = await _context.Intents.FindAsync(intentToSave.Id);
