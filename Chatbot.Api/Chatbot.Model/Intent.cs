@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Chatbot.Model
 {
@@ -7,5 +8,7 @@ namespace Chatbot.Model
         public int Id { get; set; }
         public Guid Guid { get; set; }
         public string Tag { get; set; }
+        public ICollection<Pattern> Patterns { get; set; }
+        public ICollection<Response> Responses { get; set; }
     }
 }
