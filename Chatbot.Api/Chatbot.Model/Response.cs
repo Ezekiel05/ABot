@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Chatbot.Model
 {
@@ -9,5 +10,6 @@ namespace Chatbot.Model
         [ForeignKey("Intent")]
         public int IntentId { get; set; }
         public bool IsQuestion { get; set; }
+        public ICollection<ResponseContent> ResponseContents { get; set; }
     }
 }
