@@ -23,7 +23,7 @@ import json
 #    with open("intents.json", encoding="utf8") as file:
 #        data = json.load(file)
 
-apiUrl = 'https://aspnetclusters-84691-0.cloudclusters.net/IntentAndResponse'
+apiUrl = 'http://localhost/chatbotapi/IntentAndResponse' #'https://aspnetclusters-84691-0.cloudclusters.net/IntentAndResponse'
 mainModelFolder = "modelAndDataFiles"
 backupModelFolder = "backupModelAndDataFiles"
 
