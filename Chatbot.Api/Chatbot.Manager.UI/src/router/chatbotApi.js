@@ -1,6 +1,6 @@
 import { apiConnect } from '../router/apiConnect'
 
-const chatbotApiURL = "https://aspnetclusters-84691-0.cloudclusters.net";
+const chatbotApiURL = "http://localhost/chatbotapi";//"https://aspnetclusters-84691-0.cloudclusters.net";
 
 const chatbotApi = {
   Chatbot: {

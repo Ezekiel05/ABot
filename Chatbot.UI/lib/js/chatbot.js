@@ -4,7 +4,7 @@ let ChatBot = {
         chatBot: "http://localhost/chatbotapi/chatbot/message",//"https://pythonclusters-84676-0.cloudclusters.net/endpoint",
         messageApi: "http://localhost/chatbotapi/Message",//"https://aspnetclusters-84691-0.cloudclusters.net/Message",
         generateSession: "http://localhost/chatbotapi/SessionInfo/generate",//"https://aspnetclusters-84691-0.cloudclusters.net/SessionInfo/generate",
-        endSession: "http://localhost:5649/chatbotapi/SessionInfo/end",//"https://aspnetclusters-84691-0.cloudclusters.net/SessionInfo/end"
+        endSession: "http://localhost/chatbotapi/SessionInfo/end",//"https://aspnetclusters-84691-0.cloudclusters.net/SessionInfo/end"
         submitFeedback: "http://localhost/chatbotapi/Feedback"
     },
 
