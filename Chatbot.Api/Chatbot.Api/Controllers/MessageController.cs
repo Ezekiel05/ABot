@@ -53,24 +53,9 @@ namespace Chatbot.Api.Controllers
 
         [HttpPost]
         [Route("paginated")]
-        public async Task<IActionResult> PaginationAll([FromBody] DTO.Pagination.PaginationOptions options)
+        public async Task<IActionResult> Paginated([FromBody] DTO.Pagination.MessageOptions options)
         {
-            DTO.Pagination.PaginationResult result = await _messageService.GetAllPaginated(options);
-
-            return Ok(result);
-        }
-
-        [HttpPost]
-        [Route("({startDate})-({endDate})")]
-        public async Task<IActionResult> Pagination(string startDate, string endDate, [FromBody] DTO.Pagination.PaginationOptions options)
-        {
-            string decodedStartDate = HttpUtility.UrlDecode(startDate);
-            DateTime parsedStartDate = DateTime.Parse(decodedStartDate);
-
-            string decodedEndDate = HttpUtility.UrlDecode(endDate);
-            DateTime parsedEndDate = DateTime.Parse(decodedEndDate).AddDays(1).AddMilliseconds(-1);
-
-            DTO.Pagination.PaginationResult result = await _messageService.GetByDateRangePaginated(parsedStartDate, parsedEndDate, options);
+            DTO.Pagination.PaginationResult result = await _messageService.GetPaginated(options);
 
             return Ok(result);
         }

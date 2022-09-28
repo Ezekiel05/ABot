@@ -23,15 +23,10 @@ const chatbotApi = {
       let endpoint = "/Message";
       return apiConnect.Get(chatbotApiURL + endpoint);
     },
-    GetByPaginatedDateRange: (startDate, endDate, options) => {
-      let endpoint = "/Message/";
+    GetByPaginated: (options) => {
+      let endpoint = "/Message/paginated";
 
-      if (startDate && endDate) {
-        let range = "(" + startDate + ')-(' + endDate + ")";
-        return apiConnect.Post(chatbotApiURL + endpoint + range, options);
-      }
-
-      return apiConnect.Post(chatbotApiURL + endpoint + "paginated", options);
+      return apiConnect.Post(chatbotApiURL + endpoint, options);
     }
   },
 

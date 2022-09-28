@@ -140,9 +140,10 @@ export default {
   methods: {
     initializeTable() {
       this.table.loading = true;
-      chatbotApi.Message.GetByPaginatedDateRange(
-        this.table_options.startDate,
-        this.table_options.endDate,
+      this.pagination_options.startDate = this.table_options.startDate;
+      this.pagination_options.endDate = this.table_options.endDate;
+
+      chatbotApi.Message.GetByPaginated(
         this.pagination_options
       ).then(data => {
         if (data === undefined) {
