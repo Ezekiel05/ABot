@@ -25,9 +25,17 @@ namespace Chatbot.Service
             return await _context.Messages.ToListAsync();
         }
 
-        public async Task<Api.DTO.Pagination.PaginationResult> GetAllPaginated(Api.DTO.Pagination.PaginationOptions options)
+        public async Task<Api.DTO.Pagination.PaginationResult> GetPaginated(Api.DTO.Pagination.MessageOptions options)
         {
             IQueryable<Message> messages = _context.Messages;
+
+            if (options.StartDate.HasValue && options.EndDate.HasValue)
+            {
+                messages = messages.Where(m =>
+                    m.MessageDate > options.StartDate.Value &&
+                    m.MessageDate < options.EndDate.Value.AddDays(1).AddMilliseconds(-1)
+                );
+            }
 
             return await PaginationResult(messages, options);
         }
@@ -37,14 +45,7 @@ namespace Chatbot.Service
             return await _context.Messages.Where(m => m.MessageDate > startDate && m.MessageDate < endDate).ToListAsync();
         }
 
-        public async Task<Api.DTO.Pagination.PaginationResult> GetByDateRangePaginated(DateTime startDate, DateTime endDate, Api.DTO.Pagination.PaginationOptions options)
-        {
-            IQueryable<Message> messages = _context.Messages.Where(m => m.MessageDate > startDate && m.MessageDate < endDate);
-
-            return await PaginationResult(messages, options);
-        }
-
-        private async Task<Api.DTO.Pagination.PaginationResult> PaginationResult(IQueryable<Message> messages, Api.DTO.Pagination.PaginationOptions options)
+        private async Task<Api.DTO.Pagination.PaginationResult> PaginationResult(IQueryable<Message> messages, Api.DTO.Pagination.MessageOptions options)
         {
             int count = messages.Count();
 
