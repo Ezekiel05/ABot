@@ -10,7 +10,7 @@
               </v-card-title>
             </div>
           </div>
-          <div class="row col-6">
+          <div class="row col-10">
             <v-card-title>
               <v-menu
                 v-model="dateRangePicker"
@@ -34,6 +34,16 @@
                   range
                 ></v-date-picker>
               </v-menu>
+              <v-col cols="6">
+                <v-select
+                  prepend-icon="mdi-message"
+                  label="Show Messages From"
+                  v-model="from_select"
+                  :items="from_select_items"
+                  item-text="state"
+                  return-object
+                ></v-select>
+              </v-col>
             </v-card-title>
             <div class="col-1"></div>
             <v-btn
@@ -66,6 +76,7 @@
 </template>
 
 <script>
+import moment from 'moment';
 import { chatbotApi } from '../router/chatbotApi';
 
 export default {
@@ -79,6 +90,12 @@ export default {
         startDate: "",
         endDate: ""
       },
+      from_select: { state: 'All', value: null },
+      from_select_items: [
+        { state: 'All', value: null },
+        { state: 'User', value: false },
+        { state: 'Bot', value: true }
+      ],
       pagination_options: {
         itemsPerPage: 10,
         sortBy: ["id"],
@@ -135,6 +152,9 @@ export default {
     }
   },
   created() {
+    let dateNow = moment(new Date()).format("yyyy-MM-DD");
+    this.table_options.dates.push(dateNow);
+    this.table_options.dates.push(dateNow);
     this.initializeTable();
   },
   methods: {
@@ -142,6 +162,7 @@ export default {
       this.table.loading = true;
       this.pagination_options.startDate = this.table_options.startDate;
       this.pagination_options.endDate = this.table_options.endDate;
+      this.pagination_options.showBotMessages = this.from_select.value;
 
       chatbotApi.Message.GetByPaginated(
         this.pagination_options
