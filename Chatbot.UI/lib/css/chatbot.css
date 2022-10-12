@@ -124,6 +124,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
   white-space: pre-wrap;
   max-width: 80%;
   font-weight: initial;
+  border-radius: 10px;
 }
 
 .chat-message .dot1 {
