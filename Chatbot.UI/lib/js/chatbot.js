@@ -64,12 +64,10 @@ let ChatBot = {
                             ChatBot.chat.isOpen = parsedObject.isChatbotOpen;
                             ChatBot.chat.session.expiration = sessionExpiration;
                         } else {
-                            ChatBot.chat.session.functions.generate();
                             ChatBot.chat.isOpen = false;
                             ChatBot.chat.session.expiration = null;
                         }
                     } else {
-                        ChatBot.chat.session.functions.generate();
                         ChatBot.chat.isOpen = false;
                         ChatBot.chat.session.expiration = null;
                     }
