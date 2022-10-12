@@ -37,6 +37,11 @@ namespace Chatbot.Service
                 );
             }
 
+            if (options.ShowBotMessages.HasValue)
+            {
+                messages = messages.Where(m => m.IsBot == options.ShowBotMessages.Value);
+            }
+
             return await PaginationResult(messages, options);
         }
 
