@@ -116,7 +116,7 @@
         return this.capitalizeFirstLetter(name);
       },
       isRTL() {
-        return this.$rtl.isRTL;
+        return false;//this.$rtl.isRTL;
       }
     },
     data() {

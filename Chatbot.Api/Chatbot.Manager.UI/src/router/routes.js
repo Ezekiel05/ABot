@@ -5,7 +5,7 @@ import NotFound from "@/pages/NotFoundPage.vue";
 // Admin pages
 const Messages = () => import(/* webpackChunkName: "dashboard" */"@/pages/Messages.vue");
 const Intents = () => import(/* webpackChunkName: "dashboard" */"@/pages/Intents.vue");
-const Currency = () => import(/* webpackChunkName: "dashboard" */"@/pages/Currency.vue");
+const Feedback = () => import(/* webpackChunkName: "dashboard" */"@/pages/Feedback.vue");
 const Price = () => import(/* webpackChunkName: "dashboard" */"@/pages/Price.vue");
 const Dashboard = () => import(/* webpackChunkName: "dashboard" */"@/pages/Dashboard.vue");
 const Icons = () => import(/* webpackChunkName: "common" */ "@/pages/Icons.vue");
@@ -25,6 +25,11 @@ const routes = [
         path: "Intents",
         name: "Intents",
         component: Intents
+      },
+      {
+        path: "Feedback",
+        name: "Feedback",
+        component: Feedback
       },
       // {
       //   path: "token",

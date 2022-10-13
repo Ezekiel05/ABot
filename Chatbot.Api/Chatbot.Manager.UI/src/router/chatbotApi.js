@@ -1,7 +1,7 @@
 import { apiConnect } from '../router/apiConnect'
 
-const chatbotApiURL = "http://localhost:5649"; //Debug
-//const chatbotApiURL = "http://localhost/chatbotapi"; //"Local Deploy
+//const chatbotApiURL = "http://localhost:5649"; //Debug
+const chatbotApiURL = "http://localhost/chatbotapi"; //"Local Deploy
 //const chatbotApiURL = "https://aspnetclusters-84691-0.cloudclusters.net"; //Prod
 
 const chatbotApi = {
@@ -120,6 +120,18 @@ const chatbotApi = {
     Delete: (id) => {
       let endpoint = "/Response/content/";
       return apiConnect.Delete(chatbotApiURL + endpoint + id);
+    }
+  },
+
+  Feedback: {
+    GetAll: () => {
+      let endpoint = "/Feedback";
+      return apiConnect.Get(chatbotApiURL + endpoint);
+    },
+    GetByPaginated: (options) => {
+      let endpoint = "/Feedback/paginated";
+
+      return apiConnect.Post(chatbotApiURL + endpoint, options);
     }
   }
 };
