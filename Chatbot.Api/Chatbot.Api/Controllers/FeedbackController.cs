@@ -28,7 +28,7 @@ namespace Chatbot.Api.Controllers
 
         [HttpPost]
         [Route("paginated")]
-        public async Task<IActionResult> GetAllPaginated([FromBody] DTO.Pagination.PaginationOptions options)
+        public async Task<IActionResult> GetAllPaginated([FromBody] DTO.Pagination.FeedbackOptions options)
         {
             DTO.Pagination.PaginationResult results = await _feedbackService.GetAllPaginated(options);
 

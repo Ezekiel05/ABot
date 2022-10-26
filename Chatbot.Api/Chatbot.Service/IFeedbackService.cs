@@ -7,7 +7,7 @@ namespace Chatbot.Service
     public interface IFeedbackService
     {
         Task<IList<Feedback>> GetAll();
-        Task<Api.DTO.Pagination.PaginationResult> GetAllPaginated(Api.DTO.Pagination.PaginationOptions options);
+        Task<Api.DTO.Pagination.PaginationResult> GetAllPaginated(Api.DTO.Pagination.FeedbackOptions options);
         Task<Feedback> Get(int id);
         Task<Feedback> Save(Feedback feedback);
         Task<bool> Delete(int intentId);

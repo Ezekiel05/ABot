@@ -40,8 +40,7 @@
                     label="Feedback Score"
                     v-model="feedback_select"
                     :items="feedback_select_items"
-                    item-text="state"
-                    return-object
+                    multiple
                   ></v-select>
                 </v-col>
               </v-card-title>
@@ -90,15 +89,8 @@
           startDate: "",
           endDate: ""
         },
-        feedback_select: { state: 'All', value: null },
-        feedback_select_items: [
-          { state: 'All', value: null },
-          { state: '5', value: 5 },
-          { state: '4', value: 4 },
-          { state: '3', value: 3 },
-          { state: '2', value: 2 },
-          { state: '1', value: 1 }
-        ],
+        feedback_select: ['5', '4', '3', '2', '1'],
+        feedback_select_items: ['5', '4', '3', '2', '1'],
         pagination_options: {
           itemsPerPage: 10,
           sortBy: ["id"],
@@ -109,10 +101,9 @@
           totalCount: 0,
           headers: [
             { text: 'ID', value: 'id',  },
-            { text: 'Session Info Id', value: 'sessionInfoId' },
-            { text: 'Chat Message', value: 'chatMessage' },
-            { text: 'From Bot', value: 'isBot' },
-            { text: 'Message Date', value: 'messageDateString' }
+            { text: 'Session Info Id', value: 'sessionId' },
+            { text: 'Score', value: 'score' },
+            { text: 'Comment', value: 'comment' }
           ],
           values: []
         }
@@ -165,9 +156,9 @@
         this.table.loading = true;
         this.pagination_options.startDate = this.table_options.startDate;
         this.pagination_options.endDate = this.table_options.endDate;
-        this.pagination_options.showBotMessages = this.from_select.value;
+        this.pagination_options.scores = this.feedback_select;
   
-        chatbotApi.Message.GetByPaginated(
+        chatbotApi.Feedback.GetByPaginated(
           this.pagination_options
         ).then(data => {
           if (data === undefined) {

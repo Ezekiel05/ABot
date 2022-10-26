@@ -25,15 +25,31 @@ namespace Chatbot.Service
             return await _context.Feedbacks.ToListAsync();
         }
 
-        public async Task<PaginationResult> GetAllPaginated(PaginationOptions options)
+        public async Task<PaginationResult> GetAllPaginated(FeedbackOptions options)
         {
             IQueryable<Feedback> feedbacks = _context.Feedbacks;
 
-            string search = options.Search.ToLower();
-
-            if (!string.IsNullOrEmpty(search))
+            if (!string.IsNullOrEmpty(options.Search))
             {
+                string search = options.Search.ToLower();
                 feedbacks = feedbacks.Where(p => p.Comment.ToLower().Contains(search));
+            }
+
+            if (options.StartDate.HasValue && options.EndDate.HasValue)
+            {
+                IQueryable<Message> messages = _context.Messages;
+
+                messages = messages.Where(m =>
+                    m.MessageDate > options.StartDate.Value &&
+                    m.MessageDate < options.EndDate.Value.AddDays(1).AddMilliseconds(-1)
+                );
+
+                feedbacks = feedbacks.Where(fb => messages.Select(m => m.SessionInfoId).Contains(fb.SessionId));
+            }
+
+            if (options.Scores != null && options.Scores.Any())
+            {
+                feedbacks = feedbacks.Where(p => options.Scores.Contains(p.Score));
             }
 
             return await PaginationResult(feedbacks, options);
